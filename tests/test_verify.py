@@ -354,6 +354,73 @@ def test_results_that_claim_more_model_calls_than_the_trace_holds_fail(tmp_path)
     assert "results claim" in failures(verify(layout))
 
 
+class WindowRefused(FakeAdapter):
+    """The first episode's last request crossed the registered window: the proxy refused it with a 400 before any
+    generation (no trace event), the adapter counted it in n_model_calls and recorded the window end (Decision 15)."""
+
+    extra = 1                    # calls claimed beyond the trace
+    log_refusal = True           # the proxy logged the refusal
+    flag = {"context_window_exceeded": True}      # BFCL's record of it; tau2 writes termination_reason
+
+    def run(self, endpoint, items, seed, run_id, out_dir):
+        out = super().run(endpoint, items, seed, run_id, out_dir)
+        res = out_dir / "results.jsonl"
+        lines = [json.loads(x) for x in res.read_text(encoding="utf-8").splitlines()]
+        first, traced = lines[0], lines[0]["n_model_calls"]
+        first["n_model_calls"] = traced + self.extra
+        first.setdefault("meta", {}).update(self.flag)
+        res.write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        with open(out_dir / "proxy.log", "a", encoding="utf-8") as log:
+            log.write("INFO proxy started\n")
+            if self.log_refusal:
+                log.write(f"WARNING context_window_exceeded: prompt 64000 + max_tokens 2048 = 66048 tokens cross the "
+                          f"registered fake window of 65536 (episode {first['episode_id']}, turn {traced}): the "
+                          "conversation ends, scored as failed\n")
+        return out
+
+
+def _verify_with(tmp_path, adapter):
+    layout = make_repo(tmp_path / "r", items=ITEMS[:2])
+    run(layout, make_spec(configs=[CONFIG_GGUF], seeds=[0], adapters={"fake": adapter}))
+    write_items(layout)
+    return verify(layout)
+
+
+def test_a_logged_context_window_refusal_may_claim_one_untraced_call(tmp_path):
+    rep = _verify_with(tmp_path, WindowRefused())
+    assert rep.ok, failures(rep)
+    assert any("1 episode(s) ended on a context-window refusal" in n for c in rep.checks for n in c.notes)
+
+
+def test_a_tau2_window_end_is_recognised_too(tmp_path):
+    class Tau2Style(WindowRefused):
+        flag = {"termination_reason": "context_window_exceeded"}
+
+    rep = _verify_with(tmp_path, Tau2Style())
+    assert rep.ok, failures(rep)
+
+
+def test_a_window_end_without_the_refusal_in_proxy_log_fails(tmp_path):
+    class Unlogged(WindowRefused):
+        log_refusal = False
+
+    assert "proxy.log has no such refusal" in failures(_verify_with(tmp_path, Unlogged()))
+
+
+def test_a_window_end_claiming_two_untraced_calls_fails(tmp_path):
+    class TwoMissing(WindowRefused):
+        extra = 2
+
+    assert "results claim" in failures(_verify_with(tmp_path, TwoMissing()))
+
+
+def test_an_extra_call_without_a_window_end_still_fails(tmp_path):
+    class NoFlag(WindowRefused):
+        flag: dict = {}
+
+    assert "results claim" in failures(_verify_with(tmp_path, NoFlag()))
+
+
 def test_an_unclosed_run_is_a_warning_not_evidence(repo):
     layout, rid = repo
     ghost = layout.runs / "20261202T235959-qwen35-4b_gguf_Q4_K_M-s9-fake"

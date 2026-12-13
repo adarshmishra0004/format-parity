@@ -238,6 +238,61 @@ def test_thinking_tokens_are_billed_as_output(tmp_path):
     assert r.tokens_out == 50
 
 
+# ------------------------------------------------------------------ empty replies (deviation of 2026-12-06)
+def empty_body(tin=3634, tout=13, thoughts=40):
+    """What Gemini sent in the main study: finish STOP, thinking tokens, no text part and no function call."""
+    body = {"candidates": [{"content": {"role": "model", "parts": []}, "finishReason": "STOP"}],
+            "usageMetadata": {"promptTokenCount": tin, "candidatesTokenCount": tout, "thoughtsTokenCount": thoughts}}
+    return body
+
+
+def test_empty_reply_is_retried_ledgered_and_never_cached(tmp_path):
+    net = Net(httpx.Response(200, json=empty_body()), httpx.Response(200, json=ok_body("I reseated it.")))
+    g = real(tmp_path, net)
+    r = g.generate(MSGS)
+    assert r.text == "I reseated it." and len(net.requests) == 2
+    assert net.requests[0].content == net.requests[1].content          # the same request, sent again
+    a, b = ledger(tmp_path)
+    assert a["empty_reply"] is True and a["cost_usd"] > 0 and "empty_reply" not in b
+    assert g.spend_usd() == pytest.approx(a["cost_usd"] + b["cost_usd"])   # the empty try is paid and counted
+    hit = real(tmp_path, net).generate(MSGS)                             # the cache holds the good reply only
+    assert hit.cache_hit and hit.text == "I reseated it." and len(net.requests) == 2
+
+
+def test_always_empty_reply_is_an_infrastructure_failure(tmp_path):
+    from samebits.errors import exit_code_for, is_infrastructure_exception, EX_TEMPFAIL
+    net = Net(httpx.Response(200, json=empty_body()))
+    g = real(tmp_path, net)
+    with pytest.raises(GeminiError, match="empty reply") as ei:
+        g.generate(MSGS)
+    assert len(net.requests) == gemini.EMPTY_REPLY_TRIES
+    assert is_infrastructure_exception(ei.value) and exit_code_for(ei.value) == EX_TEMPFAIL
+    assert len(ledger(tmp_path)) == gemini.EMPTY_REPLY_TRIES and all(r["empty_reply"] for r in ledger(tmp_path))
+    assert not list((tmp_path / "cache" / "gemini").rglob("*.json"))
+
+
+def test_empty_retries_respect_the_cap(tmp_path):
+    # each try costs ~$0.0013; the worst case of one try is ~$0.0026 (2 x 512 output tokens at $2.50/M)
+    net = Net(httpx.Response(200, json=empty_body(tin=100, tout=500, thoughts=0)))
+    g = real(tmp_path, net, budget=make_budget(tmp_path, caps_usd={"dev_smoke": 0.004, "pilot": 2.0, "main": None}))
+    with pytest.raises(BudgetExceeded):
+        g.generate(MSGS)
+    assert len(net.requests) == 2                                        # the third try would cross the cap
+    assert g.spend_usd() <= 0.004
+
+
+def test_an_empty_reply_already_in_the_cache_is_a_miss(tmp_path):
+    net = Net(httpx.Response(200, json=ok_body("fresh")))
+    g = real(tmp_path, net)
+    g.generate(MSGS)                                                     # writes the cache file
+    (f,) = (tmp_path / "cache" / "gemini").rglob("*.json")
+    f.write_text(json.dumps({"text": "", "tool_calls": [], "finish_reason": "STOP", "tokens_in": 1, "tokens_out": 1,
+                             "cost_usd": 0.001}))                         # as cached before the fix
+    r = real(tmp_path, net).generate(MSGS)
+    assert not r.cache_hit and r.text == "fresh" and len(net.requests) == 2
+    assert json.loads(f.read_text())["text"] == "fresh"
+
+
 # ------------------------------------------------------------------ the key
 def test_key_goes_in_the_header_only(tmp_path):
     net = Net()

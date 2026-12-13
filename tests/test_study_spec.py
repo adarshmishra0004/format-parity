@@ -186,7 +186,8 @@ def test_a_dwq_file_that_is_being_rebuilt_is_skipped_and_a_built_one_runs(tmp_pa
 
 def test_the_dry_run_on_the_real_repository_starts_nothing():
     res, text, _ = dry_run(LAYOUT)
-    assert {c.config_id for c in res.unbuilt} <= DWQ and f"{88 - len(res.unbuilt)} runs to do" in text and "720 tau2 episodes" in text
+    todo = 88 - len(res.unbuilt) - len(res.skipped)                     # closed runs of the live study are skipped
+    assert {c.config_id for c in res.unbuilt} <= DWQ and f"{todo} runs to do" in text
 
 
 # ------------------------------------------------------------------ llama.cpp: a window that is too small is refused, never truncated

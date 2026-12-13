@@ -61,6 +61,10 @@ ENV_SIM = "SAMEBITS_SIM"
 ENV_PHASE = "SAMEBITS_API_PHASE"
 ENV_KEY = "GEMINI_API_KEY"
 DUMMY_SIGNATURE = "skip_thought_signature_validator"  # documented escape hatch for Gemini 3 replay
+# A reply with no text and no tool call is a simulator failure, not a turn (deviation of 2026-12-06, PREREGISTRATION
+# §8): it is never cached or served from the cache, and the same request is sent again, up to this many tries in all.
+# Every try is a real, ledgered call under the cap. If all are empty: GeminiError, an infrastructure failure.
+EMPTY_REPLY_TRIES = 5
 
 
 # --------------------------------------------------------------------------- errors
@@ -332,6 +336,10 @@ class GeminiReply:
     cache_hit: bool = False
     mock: bool = False
 
+    def is_empty(self) -> bool:
+        """No text and no tool call: tau2 rejects such a user message (``UserMessage.validate``)."""
+        return not self.text.strip() and not self.tool_calls
+
     def to_cache(self) -> dict[str, Any]:
         return {"text": self.text, "tool_calls": self.tool_calls, "finish_reason": self.finish_reason,
                 "tokens_in": self.tokens_in, "tokens_out": self.tokens_out, "cost_usd": self.cost_usd}
@@ -527,34 +535,45 @@ class GuardedGemini:
         cache_file = b.cache_dir / key[:2] / f"{key}.json"
         if b.reuse_cache and cache_file.is_file():
             reply = GeminiReply.from_cache(json.loads(cache_file.read_text(encoding="utf-8")))
-            self.stats.cache_hits += 1
-            with self._locked():
-                self._append_ledger(self._ledger_rec(reply, cache_key=key))
-            return reply
+            if not reply.is_empty():          # an empty reply cached before 2026-12-06 is treated as a miss
+                self.stats.cache_hits += 1
+                with self._locked():
+                    self._append_ledger(self._ledger_rec(reply, cache_key=key))
+                return reply
 
         request_json = _canonical(body)
         with self._locked():
-            # 2. cap check (cumulative spend + worst case of this call)
             cap = self._cap()
             worst = self.worst_case_usd(request_json)
-            spent = self.spend_usd()
-            if spent + worst > cap + 1e-12:
-                raise BudgetExceeded(
-                    f"refused: phase {self.phase!r} cap ${cap:.4f}; spent ${spent:.4f} + worst case of this call "
-                    f"${worst:.4f} would cross it")
-            # 3. the call
-            reply = self._post_with_retries(body)
-            reply.cost_usd = self._actual_usd(reply.tokens_in, reply.tokens_out)
-            self.stats.real_calls += 1
-            self.stats.cost_usd += reply.cost_usd
-            # 4. cache write
+            for attempt in range(1, EMPTY_REPLY_TRIES + 1):
+                # 2. cap check (cumulative spend + worst case of this call), before every try
+                spent = self.spend_usd()
+                if spent + worst > cap + 1e-12:
+                    raise BudgetExceeded(
+                        f"refused: phase {self.phase!r} cap ${cap:.4f}; spent ${spent:.4f} + worst case of this call "
+                        f"${worst:.4f} would cross it")
+                # 3. the call, ledgered at once (spend is counted before any retry)
+                reply = self._post_with_retries(body)
+                reply.cost_usd = self._actual_usd(reply.tokens_in, reply.tokens_out)
+                self.stats.real_calls += 1
+                self.stats.cost_usd += reply.cost_usd
+                rec = self._ledger_rec(reply, cache_key=key, worst=worst)
+                if reply.is_empty():
+                    rec["empty_reply"] = True
+                self._append_ledger(rec)
+                if not reply.is_empty():
+                    break
+                log.warning("Gemini returned an empty reply (finish %s, %d output tokens); try %d of %d",
+                            reply.finish_reason, reply.tokens_out, attempt, EMPTY_REPLY_TRIES)
+            else:
+                raise GeminiError(f"user simulator returned an empty reply (no text, no tool call) "
+                                  f"{EMPTY_REPLY_TRIES} times in a row; last finish {reply.finish_reason}")
+            # 4. cache write (never an empty reply)
             if b.reuse_cache:
                 cache_file.parent.mkdir(parents=True, exist_ok=True)
                 tmp = cache_file.with_suffix(".tmp")
                 tmp.write_text(json.dumps(reply.to_cache(), sort_keys=True), encoding="utf-8")
                 tmp.replace(cache_file)
-            # 5. ledger line
-            self._append_ledger(self._ledger_rec(reply, cache_key=key, worst=worst))
         return reply
 
     def _ledger_rec(self, reply: GeminiReply, *, cache_key: str, worst: float | None = None) -> dict[str, Any]:

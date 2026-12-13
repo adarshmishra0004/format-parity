@@ -13,7 +13,11 @@ Checks, in this order (every check runs; failures are collected, not fatal):
    * the canary hashes in ``run.json`` equal the hashes recomputed from the trace, start equals end,
      and both equal the stored expectation;
    * the artifact manifest and the item list still hash to what ``run.json`` recorded;
-   * every episode in ``results.jsonl`` has the trace events it claims (``n_model_calls``);
+   * every episode in ``results.jsonl`` has the trace events it claims (``n_model_calls``). One exception: an episode
+     that ended because its next request crossed the registered window (Decision 15) claims that refused request too,
+     which the proxy answered with a 400 before any generation and so never traced. It may claim exactly one call more
+     than the trace holds, and the refusal must be in the run's ``proxy.log`` when that file exists (deviation of
+     2026-12-12, PREREGISTRATION §8);
    * no (episode, turn) occurs twice; every event carries the run's config, its pinned sampler, and a
      ``backend_prompt_tokens`` equal to ``prompt_tokens`` (gate G2 at full scale);
    * ``trace/2`` runs also: every prompt rebuilds from the request exactly as sent (``prompt_sha256``, and the seed
@@ -39,6 +43,7 @@ from typing import Any, Callable
 
 from . import canary as canary_mod
 from . import manifest as mf
+from .errors import CONTEXT_WINDOW_EXCEEDED
 from .ledger import (ChainReport, Layout, canonical, check_ledger_chain, find_trace, iter_checked, parse_ledger,
                      sha256_file, split_config_id)
 from .score import ScoreError, read_results, write_items
@@ -355,15 +360,48 @@ def _check_run(layout: Layout, run_dir: Path, ledger_entry: Any, store: canary_m
             return err(str(ex))
         if il.get("n") is not None and il["n"] != len(results):
             warn(f"item list has {il['n']} items, results.jsonl has {len(results)} episodes")
+        refusals = _window_refusals(run_dir / "proxy.log")
         for r in results:
             n_trace, claimed = per_episode.get(r["episode_id"], 0), r.get("n_model_calls")
-            if isinstance(claimed, int) and n_trace < claimed:
+            if isinstance(claimed, int) and claimed == n_trace + 1 and _ended_on_window(r):
+                # the last request crossed the window: the proxy refused it untraced and the adapter counted it
+                if refusals is not None and (r["episode_id"], n_trace) not in refusals:
+                    err(f"{r['episode_id']}: results say the episode ended on a context-window refusal at turn {n_trace}, "
+                        "but proxy.log has no such refusal")
+                else:
+                    tally["window_refusals"] += 1
+            elif isinstance(claimed, int) and n_trace < claimed:
                 err(f"{r['episode_id']}: results claim {claimed} model calls, the trace holds {n_trace}")
             elif isinstance(claimed, int) and n_trace > claimed:
                 warn(f"{r['episode_id']}: trace holds {n_trace} model calls, results claim {claimed}")
         orphans = sorted(set(per_episode) - {r["episode_id"] for r in results})
         if orphans:
             warn(f"{len(orphans)} episode(s) in the trace have no results line, e.g. {orphans[0]}")
+
+
+def _ended_on_window(r: dict[str, Any]) -> bool:
+    """The episode ended because its next request crossed the registered window: BFCL records it as
+    ``meta.context_window_exceeded``, tau2 as ``meta.termination_reason``."""
+    meta = r.get("meta") or {}
+    return meta.get("context_window_exceeded") is True or meta.get("termination_reason") == CONTEXT_WINDOW_EXCEEDED
+
+
+def _window_refusals(proxy_log: Path) -> set[tuple[str, int]] | None:
+    """(episode, turn) of every window refusal in a run's proxy.log; None when the run has no proxy.log (a copy of
+    the evidence without logs), where the results line, which the ledger hashes, is the only record."""
+    if not proxy_log.exists():
+        return None
+    found: set[tuple[str, int]] = set()
+    marker = f"{CONTEXT_WINDOW_EXCEEDED}: prompt "
+    for line in proxy_log.read_text(encoding="utf-8", errors="replace").splitlines():
+        if marker not in line or "(episode " not in line:
+            continue
+        tail = line.rsplit("(episode ", 1)[1]
+        episode, _, rest = tail.partition(", turn ")
+        turn = rest.split(")", 1)[0]
+        if turn.isdigit():
+            found.add((episode, int(turn)))
+    return found
 
 
 def _check_simulators(closed_dirs: list[Path], chk: Check) -> None:
@@ -398,6 +436,9 @@ def _tally_notes(t: Counter[str]) -> list[str]:
         notes.append(f"trace/2: {t['rebuilt']}/{t['trace2_events']} prompts rebuilt, cache_n == 0 on {t['cache_n0']} GGUF events, "
                      f"canary_expected.json unchanged for {t['expected_file_ok']}/{t['trace2_runs']} runs, "
                      f"peak memory in {t['memory_ok']}/{t['trace2_runs']} runs")
+    if t["window_refusals"]:
+        notes.append(f"{t['window_refusals']} episode(s) ended on a context-window refusal: the refused request is counted "
+                     "in results.jsonl and is not in the trace (deviation of 2026-12-12)")
     if t["trace1_runs"]:
         notes.append(f"trace/1: {t['trace1_runs']} runs ({t['trace1_events']} events): cache_n, the request as sent, the sampled "
                      "canary and peak memory not recorded")
