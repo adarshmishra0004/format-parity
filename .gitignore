@@ -33,3 +33,6 @@ pilot-recheck2/data/
 # StateCarry version 2's development run (Decision 19): its items and batch.sh are committed, the raw data is not
 dev-statecarry2/runs/
 dev-statecarry2/data/
+
+# the staged data set for release (scripts/pack_dataset.py); published separately, never in git
+release/

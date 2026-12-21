@@ -1,0 +1,352 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:05.321
+During our parity check, Qwen3.5, 4B, at BF16,
+
+00:00:05.341 --> 00:00:12.762
+was asked to book the cheapest flight: $189, or $212.
+
+00:00:12.782 --> 00:00:15.917
+On both runtimes, llama.cpp and MLX,
+
+00:00:15.937 --> 00:00:19.642
+it booked the $212 one.
+
+00:00:19.662 --> 00:00:21.916
+Same wrong booking, at full precision:
+
+00:00:21.936 --> 00:00:24.375
+that's what parity should look like.
+
+00:00:24.395 --> 00:00:26.698
+So it's not a quantization result.
+
+00:00:26.718 --> 00:00:28.843
+It's the kind of decision we measure.
+
+00:00:30.413 --> 00:00:32.366
+The question: once you quantize,
+
+00:00:32.386 --> 00:00:35.525
+does the format change decisions like this one?
+
+00:00:37.095 --> 00:00:41.103
+A model is its weights, and our 4B has over 4 billion.
+
+00:00:41.123 --> 00:00:46.314
+At BF16, 16 bits per weight, that's about 8.5 gigabytes.
+
+00:00:46.334 --> 00:00:50.160
+Quantize to about 5 bits per weight, and it's under 3.
+
+00:00:50.180 --> 00:00:53.009
+Each weight is rounded to a small grid of values,
+
+00:00:53.029 --> 00:00:56.048
+with a scale stored for every group of weights.
+
+00:00:56.068 --> 00:00:58.226
+Fewer bits, more rounding error.
+
+00:00:58.246 --> 00:01:00.696
+The question is where that error lands.
+
+00:01:02.266 --> 00:01:04.038
+Chat tolerates noise.
+
+00:01:04.058 --> 00:01:05.634
+Tool calling doesn't.
+
+00:01:05.654 --> 00:01:07.834
+A tool call is structured output:
+
+00:01:07.854 --> 00:01:10.524
+a function name and typed arguments.
+
+00:01:10.544 --> 00:01:13.207
+A few decision tokens carry the outcome:
+
+00:01:13.227 --> 00:01:16.837
+the call opener, the tool name, an argument value.
+
+00:01:16.857 --> 00:01:19.605
+Flip one, and the agent does the wrong thing,
+
+00:01:19.625 --> 00:01:20.677
+confidently.
+
+00:01:22.247 --> 00:01:25.213
+On Apple Silicon, there are two main stacks.
+
+00:01:25.233 --> 00:01:28.515
+GGUF, run by llama.cpp on Metal:
+
+00:01:28.535 --> 00:01:33.043
+one file holding the weights, metadata and tokenizer.
+
+00:01:33.063 --> 00:01:35.590
+And MLX, Apple's array framework,
+
+00:01:35.610 --> 00:01:39.840
+run through mlx-lm: a folder of weights plus config.
+
+00:01:39.860 --> 00:01:40.924
+Same base model,
+
+00:01:40.944 --> 00:01:44.016
+different quantization recipes and kernels.
+
+00:01:45.586 --> 00:01:47.657
+Same label, different size.
+
+00:01:47.677 --> 00:01:52.482
+Q4_K_M measures about 5.2 bits per weight on our 4B,
+
+00:01:52.502 --> 00:01:54.626
+because it keeps the embeddings
+
+00:01:54.646 --> 00:01:57.063
+and the output head at Q6_K.
+
+00:01:57.083 --> 00:02:01.863
+MLX 4-bit, at group size 64, measures 4.5.
+
+00:02:01.883 --> 00:02:04.800
+So our primary pair is Q4_K_M against
+
+00:02:04.820 --> 00:02:09.764
+MLX 4-bit at group size 32, which measures 5.0,
+
+00:02:09.784 --> 00:02:12.501
+and we report the gap that's left.
+
+00:02:12.521 --> 00:02:14.691
+The default-recipe pair stays in,
+
+00:02:14.711 --> 00:02:16.715
+as a secondary comparison.
+
+00:02:18.285 --> 00:02:20.574
+We pre-registered six questions.
+
+00:02:20.594 --> 00:02:23.761
+Do the runtimes differ even before quantization?
+
+00:02:23.781 --> 00:02:26.358
+At matched size, does the format matter?
+
+00:02:26.378 --> 00:02:28.083
+Does calibration help:
+
+00:02:28.103 --> 00:02:31.667
+imatrix on one side, DWQ on the other?
+
+00:02:31.687 --> 00:02:35.055
+Is the damage concentrated on decision tokens?
+
+00:02:35.075 --> 00:02:37.107
+Does it grow with context length,
+
+00:02:37.127 --> 00:02:39.036
+or shrink with model size?
+
+00:02:39.056 --> 00:02:42.377
+These are the questions, and the main runs answer them.
+
+00:02:42.397 --> 00:02:45.867
+A null result gets the same prominence as any other.
+
+00:02:47.437 --> 00:02:52.388
+The models: Qwen3.5 at 2, 4 and 9 billion parameters,
+
+00:02:52.408 --> 00:02:54.841
+Apache-2.0, at pinned revisions.
+
+00:02:54.861 --> 00:02:57.147
+They're hybrids: three in every four
+
+00:02:57.167 --> 00:03:00.188
+layers use Gated DeltaNet linear attention.
+
+00:03:00.208 --> 00:03:02.877
+Each size gets up to 19 recipes.
+
+00:03:02.897 --> 00:03:10.179
+On the 4B: 8 GGUF, from BF16 down to Q3_K_M, and 11 MLX,
+
+00:03:10.199 --> 00:03:16.652
+including group sizes 32 and 64, DWQ and MXFP4.
+
+00:03:16.672 --> 00:03:20.629
+The references are BF16, except for the 9B,
+
+00:03:20.649 --> 00:03:24.968
+which uses 8-bit: at BF16, it doesn't fit in our
+
+00:03:24.988 --> 00:03:29.512
+24 gigabytes of unified memory, on an M5 Pro.
+
+00:03:31.081 --> 00:03:34.959
+There are three benchmarks, starting with BFCL v4:
+
+00:03:34.979 --> 00:03:38.613
+a 216-item stratified subset.
+
+00:03:38.633 --> 00:03:41.767
+τ²-bench: 60 tasks across retail,
+
+00:03:41.787 --> 00:03:44.996
+airline and telecom, with a simulated user
+
+00:03:45.016 --> 00:03:49.261
+and judge-free scoring, run on the 2B and 4B.
+
+00:03:49.281 --> 00:03:53.862
+And StateCarry, our own: 150 tasks where the final
+
+00:03:53.882 --> 00:03:57.042
+call needs three current values of one record,
+
+00:03:57.062 --> 00:04:01.054
+buried under filler, at 4k to 64k tokens.
+
+00:04:01.074 --> 00:04:03.432
+The 9B stops at 32k.
+
+00:04:05.003 --> 00:04:06.809
+Fairness is engineered.
+
+00:04:06.829 --> 00:04:09.719
+One proxy applies the original Hugging
+
+00:04:09.739 --> 00:04:12.255
+Face chat template and tokenizer,
+
+00:04:12.275 --> 00:04:15.674
+so both runtimes get identical token IDs.
+
+00:04:15.694 --> 00:04:18.418
+Outputs are decoded by the same tokenizer,
+
+00:04:18.438 --> 00:04:20.820
+and parsed by one shared parser.
+
+00:04:20.840 --> 00:04:23.951
+The sampler is the same, in the same order:
+
+00:04:23.971 --> 00:04:28.790
+temperature 0.7, top-k 20, top-p 0.8,
+
+00:04:28.810 --> 00:04:31.000
+with the same stop tokens.
+
+00:04:31.020 --> 00:04:33.703
+Thinking is off, tool choice is never forced,
+
+00:04:33.723 --> 00:04:36.179
+and there's no constrained decoding.
+
+00:04:36.199 --> 00:04:38.049
+Seeds are derived per prompt,
+
+00:04:38.069 --> 00:04:41.826
+so every config gets the same seed for the same prompt.
+
+00:04:43.396 --> 00:04:46.758
+The parity gate, on the 4B at BF16,
+
+00:04:46.778 --> 00:04:50.284
+passed: same tool on 15 of 15 prompts,
+
+00:04:50.304 --> 00:04:54.530
+same arguments on 14, token-identical on 11.
+
+00:04:54.550 --> 00:04:56.847
+Every divergence was an exact
+
+00:04:56.867 --> 00:05:00.054
+tie in MLX's bfloat16 logits.
+
+00:05:01.624 --> 00:05:03.940
+Damage is measured within a runtime:
+
+00:05:03.960 --> 00:05:06.700
+reference score minus quantized score.
+
+00:05:06.720 --> 00:05:10.357
+The format effect is a difference in differences:
+
+00:05:10.377 --> 00:05:13.496
+MLX's damage minus GGUF's damage.
+
+00:05:13.516 --> 00:05:16.684
+The noise floor is a placebo: the same reference,
+
+00:05:16.704 --> 00:05:19.467
+run with two seeds, on half the items.
+
+00:05:19.487 --> 00:05:23.082
+An effect counts only if its paired bootstrap interval,
+
+00:05:23.102 --> 00:05:26.826
+from 10,000 resamples, excludes zero and clears the
+
+00:05:26.846 --> 00:05:30.598
+floor, with Holm correction across 12 core tests.
+
+00:05:33.468 --> 00:05:37.961
+All of this was frozen on 5 December 2026,
+
+00:05:37.981 --> 00:05:41.413
+at git tag prereg-v1, before any main-run data:
+
+00:05:41.433 --> 00:05:45.158
+the protocol, the item lists and the analysis code.
+
+00:05:45.178 --> 00:05:47.466
+Changes since are dated amendments,
+
+00:05:47.486 --> 00:05:51.222
+each saying whether it came before or after the data.
+
+00:05:51.242 --> 00:05:53.146
+Every model file, item list,
+
+00:05:53.166 --> 00:05:55.894
+prompt and config is content-hashed.
+
+00:05:55.914 --> 00:05:57.456
+Traces are hash-chained,
+
+00:05:57.476 --> 00:06:00.753
+and each run's final hash goes into the ledger.
+
+00:06:00.773 --> 00:06:03.547
+formatparity verify checks the chains,
+
+00:06:03.567 --> 00:06:07.110
+rescores every item, and rebuilds claims.json,
+
+00:06:07.130 --> 00:06:09.626
+which must match byte for byte.
+
+00:06:11.196 --> 00:06:14.651
+So the payoff is a practical answer: at the same memory
+
+00:06:14.671 --> 00:06:18.002
+budget, does your choice of format matter for agents,
+
+00:06:18.022 --> 00:06:20.720
+and if it does, which decisions break?
+
+00:06:20.740 --> 00:06:21.684
+The runs are done,
+
+00:06:21.704 --> 00:06:24.224
+and you won't have to take our word for it.
+
+00:06:24.244 --> 00:06:26.096
+The results film is next.
+
+00:06:26.116 --> 00:06:27.837
+This is Format Parity.

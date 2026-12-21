@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:03.148
+Your laptop can now run an AI agent,
+
+00:00:03.168 --> 00:00:06.730
+one that searches, fills in forms and books things,
+
+00:00:06.750 --> 00:00:09.225
+with nothing sent to the cloud.
+
+00:00:09.245 --> 00:00:13.585
+But on a Mac, you first pick a file: MLX, or GGUF.
+
+00:00:13.605 --> 00:00:15.698
+Same model, packed two ways.
+
+00:00:15.718 --> 00:00:17.296
+Does that choice change how
+
+00:00:17.316 --> 00:00:19.301
+well your agent does its job?
+
+00:00:20.771 --> 00:00:22.521
+We found out the slow way.
+
+00:00:22.541 --> 00:00:24.548
+We sealed our rules and our tests
+
+00:00:24.568 --> 00:00:26.815
+before the first result came in.
+
+00:00:26.835 --> 00:00:31.253
+Then we graded 13,396 attempts,
+
+00:00:31.273 --> 00:00:34.448
+from 33 model files, on 3 exams.
+
+00:00:34.468 --> 00:00:38.878
+All on one Mac, with one family of models, Qwen3.5,
+
+00:00:38.898 --> 00:00:42.652
+in 3 sizes, on pinned versions of both engines.
+
+00:00:44.122 --> 00:00:46.329
+Here's what we found, in one line.
+
+00:00:46.349 --> 00:00:47.866
+It's not the format.
+
+00:00:47.886 --> 00:00:49.117
+It's the bits.
+
+00:00:51.987 --> 00:00:54.238
+Packed to nearly the same real size,
+
+00:00:54.258 --> 00:00:56.685
+neither copy pulled clearly ahead.
+
+00:00:56.705 --> 00:00:59.782
+We fixed 8 head-to-head comparisons in advance.
+
+00:00:59.802 --> 00:01:03.335
+None found a gap bigger than ordinary run-to-run luck.
+
+00:01:03.355 --> 00:01:05.963
+And at full size, the two engines agreed,
+
+00:01:05.983 --> 00:01:09.326
+within that same luck, on 6 checks out of 6.
+
+00:01:09.346 --> 00:01:11.919
+A smaller gap could still be hiding in there.
+
+00:01:13.488 --> 00:01:15.483
+So what does change an agent?
+
+00:01:15.503 --> 00:01:17.894
+First, the size label is loose.
+
+00:01:17.914 --> 00:01:21.754
+In our mid-sized model, files sold as 4-bit really keep
+
+00:01:21.774 --> 00:01:27.674
+anywhere from 4.25 to 5.19 bits for each number inside.
+
+00:01:27.694 --> 00:01:30.136
+Compare two files with the same label,
+
+00:01:30.156 --> 00:01:33.264
+and you may be comparing sizes, not formats.
+
+00:01:34.834 --> 00:01:37.825
+Second, a popular test can miss the damage.
+
+00:01:37.845 --> 00:01:40.297
+With its three common 4-bit files,
+
+00:01:40.317 --> 00:01:42.834
+our mid-sized model still called tools
+
+00:01:42.854 --> 00:01:47.812
+about as well as the original: 96 to 102%.
+
+00:01:47.832 --> 00:01:49.439
+But keeping track of details
+
+00:01:49.459 --> 00:01:51.539
+that change during a long chat?
+
+00:01:51.559 --> 00:01:55.639
+One file kept just 75.5% of that skill.
+
+00:01:55.659 --> 00:01:57.245
+About a quarter, gone.
+
+00:01:57.265 --> 00:02:00.294
+A tool-calling test alone would have called it fine.
+
+00:02:01.864 --> 00:02:04.259
+Third, careful shrinking pays off.
+
+00:02:04.279 --> 00:02:07.709
+Files made with a calibration step kept more skill
+
+00:02:07.729 --> 00:02:11.024
+than plain ones in all 8 of our comparisons,
+
+00:02:11.044 --> 00:02:13.075
+at the same size on disk.
+
+00:02:13.095 --> 00:02:15.465
+In the biggest case, the small model kept
+
+00:02:15.485 --> 00:02:19.514
+71% of its memory skill, instead of 38%.
+
+00:02:21.084 --> 00:02:23.956
+Fourth, on our Mac, MLX is quicker.
+
+00:02:23.976 --> 00:02:27.807
+The mid-sized model wrote 86 word pieces a second
+
+00:02:27.827 --> 00:02:33.346
+with MLX, against 69, and read its prompts 61% faster.
+
+00:02:33.366 --> 00:02:36.350
+Our agents reread the whole prompt at every step,
+
+00:02:36.370 --> 00:02:38.923
+so that gain came back on every turn.
+
+00:02:40.393 --> 00:02:42.898
+Fifth, luck is as big as the effects.
+
+00:02:42.918 --> 00:02:45.662
+Run the very same full-size model again,
+
+00:02:45.682 --> 00:02:47.280
+with a new random seed,
+
+00:02:47.300 --> 00:02:50.943
+and about 1 tool-calling answer in 10 changes.
+
+00:02:50.963 --> 00:02:53.934
+Squeezing it to 4 bits changes about as many,
+
+00:02:53.954 --> 00:02:55.149
+or a few more.
+
+00:02:55.169 --> 00:02:58.420
+So when two agents score a few points apart on tests
+
+00:02:58.440 --> 00:03:02.226
+like these, from a single run, the gap can be pure luck.
+
+00:03:03.796 --> 00:03:07.497
+One last test looked inside the model, word by word.
+
+00:03:07.517 --> 00:03:10.615
+When a file is squeezed, do its choices change
+
+00:03:10.635 --> 00:03:13.866
+more on decisions, like a tool's name or a date,
+
+00:03:13.886 --> 00:03:17.943
+than on ordinary words the original was just as sure of?
+
+00:03:17.963 --> 00:03:19.299
+Overall, no.
+
+00:03:19.319 --> 00:03:21.782
+In the smallest model, squeezing did hit
+
+00:03:21.802 --> 00:03:24.747
+the decision words harder, in both formats.
+
+00:03:24.767 --> 00:03:27.544
+In the larger ones, it didn't hold in both.
+
+00:03:27.564 --> 00:03:29.997
+So it isn't a story about one format.
+
+00:03:31.667 --> 00:03:33.230
+What can you do with this?
+
+00:03:33.250 --> 00:03:36.273
+If your business runs AI privately on Macs,
+
+00:03:36.293 --> 00:03:40.299
+a mid-sized model is a file of under 3 gigabytes.
+
+00:03:40.319 --> 00:03:43.242
+A calibrated file, of about 5 real bits,
+
+00:03:43.262 --> 00:03:47.280
+kept almost all its skill on our tool and memory exams.
+
+00:03:47.300 --> 00:03:49.174
+Use MLX for speed.
+
+00:03:49.194 --> 00:03:51.861
+And before you trust it, test it on long,
+
+00:03:51.881 --> 00:03:55.025
+multi-step tasks like yours, more than once.
+
+00:03:56.495 --> 00:03:59.600
+If you make AI apps, show each file's real bits,
+
+00:03:59.620 --> 00:04:03.404
+not just "4-bit", and offer calibrated files first.
+
+00:04:03.424 --> 00:04:07.151
+And if you simply use AI on a Mac, pick by real size,
+
+00:04:07.171 --> 00:04:08.680
+not by the label.
+
+00:04:10.150 --> 00:04:11.667
+It's not the format.
+
+00:04:11.687 --> 00:04:12.927
+It's the bits.
+
+00:04:12.947 --> 00:04:16.215
+Every number here was worked out by rules we sealed in
+
+00:04:16.235 --> 00:04:19.684
+advance, and anyone can rebuild it with one command.
+
+00:04:19.704 --> 00:04:21.469
+This was Format Parity.

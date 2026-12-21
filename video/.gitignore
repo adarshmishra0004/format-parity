@@ -1,0 +1,17 @@
+# rendered output and caches never go in the repo
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+renders/
+stills/
+**/hyperframes/node_modules/
+**/hyperframes/.media/
+**/hyperframes/.hyperframes/cache/
+**/audio/vo/
+**/build/
+**/hyperframes/.hyperframes/
+**/hyperframes/assets/gsap.min.js
+__pycache__/
+site/

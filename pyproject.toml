@@ -13,6 +13,7 @@ test = ["pytest"]
 samebits-proxy = "samebits.proxy:main"
 samebits-parity = "samebits.parity:main"
 samebits = "samebits.cli:main"
+formatparity = "samebits.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]

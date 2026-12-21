@@ -1,0 +1,27 @@
+{
+  "about": "One real patch of weights from the study's Qwen3.5-4B files, cut by tools/weight_patch.py. GGUF value = gguf_scale * gguf_code - gguf_offset; MLX value = mlx_scale * mlx_code + mlx_bias; one scale and offset per 32 weights along a row in both files.",
+  "tensor": "model.language_model.layers.24.mlp.up_proj.weight",
+  "layer": 24,
+  "row0": 4608,
+  "col0": 1280,
+  "rows": 72,
+  "cols": 160,
+  "group": 32,
+  "files": {
+    "original": "Qwen/Qwen3.5-4B (BF16), revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "gguf": "qwen35-4b-Q4_K_M.gguf (llama.cpp Q4_K_M), tensor blk.24.ffn_up.weight, type Q4_K",
+    "mlx": "qwen35-4b-4bit-gs32 (MLX affine 4-bit, group size 32)"
+  },
+  "picked": "the layer, row window and column window (of those tried) where the two copies differ by at least half a step most often",
+  "layout": [
+    "gguf_scale f32[rows*cols/32]",
+    "gguf_offset f32[...]",
+    "mlx_scale f32[...]",
+    "mlx_bias f32[...]",
+    "original bf16 as u16[rows*cols]",
+    "gguf_code u8[rows*cols]",
+    "mlx_code u8[rows*cols]"
+  ],
+  "bytes": 51840,
+  "sha256": "30c7299047f9c81bcd91ee38578c65fe871748f1fd8cf780b42939c5b2212da7"
+}

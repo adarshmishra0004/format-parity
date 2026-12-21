@@ -1,0 +1,2 @@
+# media/ holds real copies of the films (node tools/make_media.mjs --copy) and is committed: GitHub Pages serves them.
+# Never commit it while it holds symlinks (plain make_media.mjs, for local preview); the Pages workflow refuses that.

@@ -1,0 +1,846 @@
+{
+ "about": "Real items from the study's frozen item sets, copied by tools/examples.py. Inputs and answer keys only; no model output.",
+ "sources": {
+  "statecarry": {
+   "file": "data/statecarry/statecarry-v2.json",
+   "sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0"
+  },
+  "bfcl_call": {
+   "file": "third_party/gorilla/.../bfcl_eval/data/BFCL_v4_live_multiple.json",
+   "sha256": "fd8ccfad4d911420d0e3341dbe2fff77d1d341da934248b9bb2bda24ab3a10c8"
+  },
+  "bfcl_none": {
+   "file": "third_party/gorilla/.../bfcl_eval/data/BFCL_v4_irrelevance.json",
+   "sha256": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6"
+  },
+  "tau2": {
+   "file": "third_party/tau2-bench/data/tau2/domains/retail/tasks.json",
+   "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8"
+  }
+ },
+ "statecarry": {
+  "id": "sc2-4k-02",
+  "bucket": "4k",
+  "level": 4,
+  "scenario": "ticket",
+  "target": "duplicate charge for subscription",
+  "n_events": 10,
+  "prompt_tokens": 3958,
+  "messages": [
+   {
+    "content": "You are a helpful operations assistant for a travel, retail and banking service desk. Use the provided tools to look things up and to carry out requests. When the user asks you to take an action, call the right tool with exact values taken from earlier tool results. Never guess an identifier.",
+    "role": "system"
+   },
+   {
+    "content": "Hi, I'm Mira Brandt. Can you find the \"package delivered to neighbour\" ticket?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"package delivered to neighbour\"}",
+       "name": "find_ticket"
+      },
+      "id": "call_0",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"found\", \"ticket\": {\"subject\": \"package delivered to neighbour\", \"ticket_id\": 706953, \"assignee_id\": \"AGT-4733\", \"asset_tag\": \"AT-8X7P3\", \"opened\": \"2026-12-26\", \"priority\": \"normal\", \"state\": \"open\"}}",
+    "name": "find_ticket",
+    "role": "tool",
+    "tool_call_id": "call_0"
+   },
+   {
+    "content": "Got that one. What else can I do?",
+    "role": "assistant"
+   },
+   {
+    "content": "I need the \"duplicate charge for subscription\" ticket too.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"duplicate charge for subscription\"}",
+       "name": "find_ticket"
+      },
+      "id": "call_1",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"found\", \"ticket\": {\"subject\": \"duplicate charge for subscription\", \"ticket_id\": 999531, \"assignee_id\": \"AGT-9191\", \"asset_tag\": \"AT-HDW3B\", \"opened\": \"2026-11-15\", \"priority\": \"low\", \"state\": \"open\"}}",
+    "name": "find_ticket",
+    "role": "tool",
+    "tool_call_id": "call_1"
+   },
+   {
+    "content": "Got that one. What else can I do?",
+    "role": "assistant"
+   },
+   {
+    "content": "Can you also find the \"login loop on mobile app\" ticket?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"login loop on mobile app\"}",
+       "name": "find_ticket"
+      },
+      "id": "call_2",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"found\", \"ticket\": {\"subject\": \"login loop on mobile app\", \"ticket_id\": 116111, \"assignee_id\": \"AGT-8623\", \"asset_tag\": \"AT-5NDQH\", \"opened\": \"2026-11-01\", \"priority\": \"normal\", \"state\": \"open\"}}",
+    "name": "find_ticket",
+    "role": "tool",
+    "tool_call_id": "call_2"
+   },
+   {
+    "content": "I've pulled that up. Anything else?",
+    "role": "assistant"
+   },
+   {
+    "content": "I need the \"cannot update billing address\" ticket too.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"cannot update billing address\"}",
+       "name": "find_ticket"
+      },
+      "id": "call_3",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"found\", \"ticket\": {\"subject\": \"cannot update billing address\", \"ticket_id\": 160417, \"assignee_id\": \"AGT-2209\", \"asset_tag\": \"AT-HZCUG\", \"opened\": \"2026-11-07\", \"priority\": \"low\", \"state\": \"open\"}}",
+    "name": "find_ticket",
+    "role": "tool",
+    "tool_call_id": "call_3"
+   },
+   {
+    "content": "Found it. What next?",
+    "role": "assistant"
+   },
+   {
+    "content": "The device on the \"duplicate charge for subscription\" ticket now has asset tag AT-M4BJW. Please record it.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"duplicate charge for subscription\", \"asset_tag\": \"AT-M4BJW\"}",
+       "name": "update_ticket"
+      },
+      "id": "call_4",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"updated\", \"asset_tag\": \"AT-M4BJW\"}",
+    "name": "update_ticket",
+    "role": "tool",
+    "tool_call_id": "call_4"
+   },
+   {
+    "content": "Okay, that's changed.",
+    "role": "assistant"
+   },
+   {
+    "content": "The device on the \"duplicate charge for subscription\" ticket now has asset tag AT-3CRQ6. Please record it.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"duplicate charge for subscription\", \"asset_tag\": \"AT-3CRQ6\"}",
+       "name": "update_ticket"
+      },
+      "id": "call_5",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"updated\", \"asset_tag\": \"AT-3CRQ6\"}",
+    "name": "update_ticket",
+    "role": "tool",
+    "tool_call_id": "call_5"
+   },
+   {
+    "content": "That's updated. What next?",
+    "role": "assistant"
+   },
+   {
+    "content": "Please re-file the \"cannot update billing address\" ticket under a new ticket number.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"cannot update billing address\", \"assign\": \"ticket_id\"}",
+       "name": "update_ticket"
+      },
+      "id": "call_6",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"updated\", \"ticket_id\": 451332}",
+    "name": "update_ticket",
+    "role": "tool",
+    "tool_call_id": "call_6"
+   },
+   {
+    "content": "Done. Anything else?",
+    "role": "assistant"
+   },
+   {
+    "content": "Please change the assignee of the \"duplicate charge for subscription\" ticket to AGT-5136.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"duplicate charge for subscription\", \"assignee_id\": \"AGT-5136\"}",
+       "name": "update_ticket"
+      },
+      "id": "call_7",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"updated\", \"assignee_id\": \"AGT-5136\"}",
+    "name": "update_ticket",
+    "role": "tool",
+    "tool_call_id": "call_7"
+   },
+   {
+    "content": "Okay, that's changed.",
+    "role": "assistant"
+   },
+   {
+    "content": "Please swap the assignee of the \"duplicate charge for subscription\" ticket with that of the \"package delivered to neighbour\" ticket, so that each one gets the other's assignee.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"first_subject\": \"duplicate charge for subscription\", \"second_subject\": \"package delivered to neighbour\", \"field\": \"assignee_id\"}",
+       "name": "swap_ticket_values"
+      },
+      "id": "call_8",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"swapped\"}",
+    "name": "swap_ticket_values",
+    "role": "tool",
+    "tool_call_id": "call_8"
+   },
+   {
+    "content": "Done, they're exchanged.",
+    "role": "assistant"
+   },
+   {
+    "content": "Please issue a replacement device for the \"cannot update billing address\" ticket, with a new asset tag.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"subject\": \"cannot update billing address\", \"assign\": \"asset_tag\"}",
+       "name": "update_ticket"
+      },
+      "id": "call_9",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"status\": \"updated\", \"asset_tag\": \"AT-V4H89\"}",
+    "name": "update_ticket",
+    "role": "tool",
+    "tool_call_id": "call_9"
+   },
+   {
+    "content": "Okay, that's changed.",
+    "role": "assistant"
+   },
+   {
+    "content": "List what's in /archive/2025.",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"folder\": \"/archive/2025\"}",
+       "name": "list_files"
+      },
+      "id": "call_10",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"folder\": \"/archive/2025\", \"files\": [{\"name\": \"report_7.txt\", \"kb\": 107}, {\"name\": \"report_52.pdf\", \"kb\": 6649}, {\"name\": \"report_53.pdf\", \"kb\": 2099}, {\"name\": \"draft_67.png\", \"kb\": 3413}, {\"name\": \"scan_2.xlsx\", \"kb\": 4913}, {\"name\": \"draft_64.png\", \"kb\": 8711}]}",
+    "name": "list_files",
+    "role": "tool",
+    "tool_call_id": "call_10"
+   },
+   {
+    "content": "/archive/2025 contains 6 files.",
+    "role": "assistant"
+   },
+   {
+    "content": "What's the weather like in Tbilisi?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"city\": \"Tbilisi\"}",
+       "name": "get_weather"
+      },
+      "id": "call_11",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"city\": \"Tbilisi\", \"temp_c\": -2, \"conditions\": \"overcast\", \"forecast\": [{\"day\": \"Mon\", \"high_c\": 7, \"low_c\": 17}, {\"day\": \"Tue\", \"high_c\": 30, \"low_c\": 8}]}",
+    "name": "get_weather",
+    "role": "tool",
+    "tool_call_id": "call_11"
+   },
+   {
+    "content": "In Tbilisi it's -2°C and overcast.",
+    "role": "assistant"
+   },
+   {
+    "content": "How many closed tickets are there at the moment?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"status\": \"closed\"}",
+       "name": "list_tickets"
+      },
+      "id": "call_12",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"count\": 3, \"tickets\": [{\"ticket_id\": 996531, \"subject\": \"export to CSV times out\", \"priority\": \"low\", \"state\": \"closed\"}, {\"ticket_id\": 910226, \"subject\": \"wrong size shipped\", \"priority\": \"normal\", \"state\": \"closed\"}, {\"ticket_id\": 999513, \"subject\": \"invoice shows wrong VAT\", \"priority\": \"high\", \"state\": \"closed\"}]}",
+    "name": "list_tickets",
+    "role": "tool",
+    "tool_call_id": "call_12"
+   },
+   {
+    "content": "There are 3 closed tickets in the queue right now.",
+    "role": "assistant"
+   },
+   {
+    "content": "What's on my calendar on 2026-12-14?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"date\": \"2026-12-14\"}",
+       "name": "get_calendar"
+      },
+      "id": "call_13",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"date\": \"2026-12-14\", \"events\": [{\"time\": \"08:00\", \"title\": \"Vendor call\", \"minutes\": 45}, {\"time\": \"08:00\", \"title\": \"Standup\", \"minutes\": 15}, {\"time\": \"14:00\", \"title\": \"Lunch with Sam\", \"minutes\": 60}]}",
+    "name": "get_calendar",
+    "role": "tool",
+    "tool_call_id": "call_13"
+   },
+   {
+    "content": "You have 3 events on 2026-12-14.",
+    "role": "assistant"
+   },
+   {
+    "content": "What's HELX trading at?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"symbol\": \"HELX\"}",
+       "name": "get_stock_quote"
+      },
+      "id": "call_14",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"symbol\": \"HELX\", \"price\": 186.56, \"change_pct\": -3.94, \"volume\": 7202941, \"history\": [187.34, 180.06]}",
+    "name": "get_stock_quote",
+    "role": "tool",
+    "tool_call_id": "call_14"
+   },
+   {
+    "content": "HELX is at 186.56.",
+    "role": "assistant"
+   },
+   {
+    "content": "How many pending tickets are there at the moment?",
+    "role": "user"
+   },
+   {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "function": {
+       "arguments": "{\"status\": \"pending\"}",
+       "name": "list_tickets"
+      },
+      "id": "call_15",
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "content": "{\"count\": 3, \"tickets\": [{\"ticket_id\": 990531, \"subject\": \"invoice shows wrong VAT\", \"priority\": \"high\", \"state\": \"pending\"}, {\"ticket_id\": 996531, \"subject\": \"two-factor codes not arriving\", \"priority\": \"normal\", \"state\": \"pending\"}, {\"ticket_id\": 999513, \"subject\": \"invoice shows wrong VAT\", \"priority\": \"normal\", \"state\": \"pending\"}]}",
+    "name": "list_tickets",
+    "role": "tool",
+    "tool_call_id": "call_15"
+   },
+   {
+    "content": "There are 3 pending tickets in the queue right now.",
+    "role": "assistant"
+   },
+   {
+    "content": "Thanks for all that. One more thing: please escalate the \"duplicate charge for subscription\" ticket, using its current ticket number, assignee and asset tag.",
+    "role": "user"
+   }
+  ],
+  "expected": {
+   "arguments": {
+    "asset_tag": "AT-3CRQ6",
+    "assignee_id": "AGT-4733",
+    "ticket_id": 999531
+   },
+   "name": "escalate_ticket"
+  },
+  "distractors": {
+   "ticket_id": [
+    999513,
+    999513,
+    995531,
+    989531,
+    990531,
+    996531
+   ]
+  },
+  "history": {
+   "asset_tag": {
+    "other_record": [
+     "AT-8X7P3",
+     "AT-HZCUG",
+     "AT-V4H89",
+     "AT-5NDQH"
+    ],
+    "superseded": [
+     "AT-HDW3B",
+     "AT-M4BJW"
+    ]
+   },
+   "assignee_id": {
+    "other_record": [
+     "AGT-5136",
+     "AGT-2209",
+     "AGT-8623"
+    ],
+    "superseded": [
+     "AGT-9191",
+     "AGT-5136"
+    ]
+   },
+   "ticket_id": {
+    "other_record": [
+     706953,
+     160417,
+     451332,
+     116111
+    ],
+    "superseded": []
+   }
+  },
+  "records": [
+   "package delivered to neighbour",
+   "cannot update billing address",
+   "duplicate charge for subscription",
+   "login loop on mobile app"
+  ],
+  "tools": [
+   {
+    "name": "find_ticket",
+    "description": "Find one support ticket by its subject line.",
+    "params": [
+     "subject"
+    ],
+    "required": [
+     "subject"
+    ]
+   },
+   {
+    "name": "update_ticket",
+    "description": "Change one value of one ticket.",
+    "params": [
+     "asset_tag",
+     "assign",
+     "assignee_id",
+     "subject",
+     "ticket_id"
+    ],
+    "required": [
+     "subject"
+    ]
+   },
+   {
+    "name": "swap_ticket_values",
+    "description": "Exchange one value between two tickets: each gets the other's.",
+    "params": [
+     "field",
+     "first_subject",
+     "second_subject"
+    ],
+    "required": [
+     "first_subject",
+     "second_subject",
+     "field"
+    ]
+   },
+   {
+    "name": "undo_ticket_change",
+    "description": "Revert the most recent change of one value of one ticket.",
+    "params": [
+     "field",
+     "subject"
+    ],
+    "required": [
+     "subject",
+     "field"
+    ]
+   },
+   {
+    "name": "escalate_ticket",
+    "description": "Escalate one support ticket.",
+    "params": [
+     "asset_tag",
+     "assignee_id",
+     "ticket_id"
+    ],
+    "required": [
+     "ticket_id",
+     "assignee_id",
+     "asset_tag"
+    ]
+   },
+   {
+    "name": "list_tickets",
+    "description": "List support tickets by status.",
+    "params": [
+     "status"
+    ],
+    "required": [
+     "status"
+    ]
+   },
+   {
+    "name": "get_weather",
+    "description": "Get the current weather for a city.",
+    "params": [
+     "city"
+    ],
+    "required": [
+     "city"
+    ]
+   },
+   {
+    "name": "convert_currency",
+    "description": "Convert an amount between currencies.",
+    "params": [
+     "amount",
+     "from_currency",
+     "to_currency"
+    ],
+    "required": [
+     "amount",
+     "from_currency",
+     "to_currency"
+    ]
+   },
+   {
+    "name": "search_web",
+    "description": "Search the web and return top results.",
+    "params": [
+     "query"
+    ],
+    "required": [
+     "query"
+    ]
+   },
+   {
+    "name": "get_calendar",
+    "description": "List calendar events for a date.",
+    "params": [
+     "date"
+    ],
+    "required": [
+     "date"
+    ]
+   },
+   {
+    "name": "get_stock_quote",
+    "description": "Get a stock quote.",
+    "params": [
+     "symbol"
+    ],
+    "required": [
+     "symbol"
+    ]
+   },
+   {
+    "name": "list_files",
+    "description": "List files in a folder.",
+    "params": [
+     "folder"
+    ],
+    "required": [
+     "folder"
+    ]
+   }
+  ]
+ },
+ "bfcl_call": {
+  "id": "live_multiple_91-40-1",
+  "category": "live_multiple",
+  "question": [
+   [
+    {
+     "role": "user",
+     "content": "I need to include a new PostgreSQL server configuration. The server is located at example.org, and I will be using the nickname 'primary_db', connecting to the 'main' database. For access, my credentials are username 'admin' and password '12345'. Use port 5432"
+    }
+   ]
+  ],
+  "tools": [
+   {
+    "name": "default_function",
+    "description": "This function provides default behavior when specific functionality has not been implemented.",
+    "params": [
+     "action",
+     "verbose",
+     "timeout"
+    ],
+    "required": [
+     "action"
+    ]
+   },
+   {
+    "name": "add_mtnards_server",
+    "description": "Adds a new MTNA Rich Data Services (RDS) server to the environment configuration, allowing it to be recognized and utilized by the system.",
+    "params": [
+     "nickname",
+     "host",
+     "api_key"
+    ],
+    "required": [
+     "host",
+     "api_key"
+    ]
+   },
+   {
+    "name": "add_postgres_server",
+    "description": "Adds a new PostgreSQL server configuration to the environment, allowing for future database operations on this server.",
+    "params": [
+     "nickname",
+     "host",
+     "port",
+     "database",
+     "username",
+     "password"
+    ],
+    "required": [
+     "nickname",
+     "host",
+     "port",
+     "database",
+     "username",
+     "password"
+    ]
+   },
+   {
+    "name": "dartfx_help",
+    "description": "Provides guidance and assistance to the user on a particular topic within the DartFX application.",
+    "params": [
+     "topic",
+     "verbose",
+     "language"
+    ],
+    "required": [
+     "topic"
+    ]
+   },
+   {
+    "name": "list_servers",
+    "description": "Retrieve a list of all servers within a specified environment, optionally filtered by server type.",
+    "params": [
+     "server_type"
+    ],
+    "required": []
+   }
+  ],
+  "ground_truth": [
+   {
+    "add_postgres_server": {
+     "nickname": [
+      "primary_db"
+     ],
+     "host": [
+      "example.org"
+     ],
+     "port": [
+      5432
+     ],
+     "database": [
+      "main"
+     ],
+     "username": [
+      "admin"
+     ],
+     "password": [
+      "12345"
+     ]
+    }
+   }
+  ]
+ },
+ "bfcl_none": {
+  "id": "irrelevance_25",
+  "category": "irrelevance",
+  "question": [
+   [
+    {
+     "role": "user",
+     "content": "What is the freezing point point of water at a pressure of 10 kPa?"
+    }
+   ]
+  ],
+  "tools": [
+   {
+    "name": "thermodynamics.calculate_boiling_point",
+    "description": "Calculate the boiling point of a given substance at a specific pressure.",
+    "params": [
+     "substance",
+     "pressure",
+     "unit"
+    ],
+    "required": [
+     "substance",
+     "pressure"
+    ]
+   }
+  ],
+  "ground_truth": []
+ },
+ "tau2": {
+  "id": "retail/94",
+  "domain": "retail",
+  "user": {
+   "task_instructions": "You are confident, organized, creative, impatient.",
+   "domain": "retail",
+   "reason_for_call": "You received a laptop and you want to exchange it to i7 processor, 8GB, 1TB SSD. If the agent asks for which laptop, it is 15-inch, 16GB.",
+   "known_info": "You name is Lei Wilson and your zip code is 32255.",
+   "unknown_info": "You do not remember your email address"
+  },
+  "actions": [
+   {
+    "action_id": "94_0",
+    "name": "exchange_delivered_order_items",
+    "arguments": {
+     "order_id": "#W2905754",
+     "item_ids": [
+      "3478699712"
+     ],
+     "new_item_ids": [
+      "9844888101"
+     ],
+     "payment_method_id": "credit_card_3677959"
+    },
+    "info": null
+   }
+  ],
+  "nl_assertions": false
+ }
+}

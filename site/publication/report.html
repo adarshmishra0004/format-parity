@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en" data-detail="full" data-detail-lock="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It’s Not the Format, It’s the Bits. MLX vs GGUF quantization for local tool-using agents (full report)</title>
+<meta name="description" content="A pre-registered study of Qwen3.5 on Apple Silicon: at the same real size, MLX and GGUF files showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster. What changed an agent was its real bits per weight, careful (calibrated) shrinking, and which skill was tested.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Format Parity">
+<meta property="og:title" content="It’s Not the Format, It’s the Bits">
+<meta property="og:description" content="A pre-registered study of Qwen3.5 on Apple Silicon: at the same real size, MLX and GGUF files showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster.">
+<meta property="og:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta property="og:url" content="https://adarshmishra0004.github.io/format-parity/report.html">
+<link rel="canonical" href="https://adarshmishra0004.github.io/format-parity/report.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="It’s Not the Format, It’s the Bits">
+<meta name="twitter:description" content="A pre-registered study of Qwen3.5 on Apple Silicon: at the same real size, MLX and GGUF files showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster.">
+<meta name="twitter:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta name="twitter:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/reader.js"></script>
+<script type="module" src="assets/scenes.js"></script>
+<script type="module" src="assets/paper.js"></script>
+<script type="module" src="assets/films.js"></script>
+<script type="module" src="assets/share.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body class="report paper">
+<a class="skip" href="#abstract">Skip to the abstract</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Format Parity, the front page"><i></i><i></i><span>Format Parity</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Visual tour</a>
+      <a href="summary.html">Short report</a>
+      <a href="report.html" aria-current="page">Full report</a>
+      <a href="lab.html">Try it yourself</a>
+      <a href="preregistration.html">Pre-registration</a>
+      <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+    </nav>
+    <button type="button" class="share-btn" data-share-open>Share</button>
+    <button id="theme-toggle" type="button" aria-label="Colour theme">Auto</button>
+  </div>
+</div>
+<div id="data-banner" class="data-banner" hidden></div>
+<nav class="toc" aria-label="Contents">
+  <a href="#abstract">Abstract</a>
+  <a href="#intro">1 Introduction</a>
+  <a href="#background">2 Background</a>
+  <a href="#design">3 Study design</a>
+  <a href="#analysis">4 Analysis plan</a>
+  <a href="#results">5 Results</a>
+  <a href="#discussion">6 Discussion</a>
+  <a href="#practice">7 In practice</a>
+  <a href="#limitations">8 Limitations</a>
+  <a href="#conclusion">9 Conclusion</a>
+  <a href="#reproduce">10 Reproducibility</a>
+  <a href="#declarations">Declarations</a>
+  <a href="#references">References</a>
+  <a href="#app-setup">A Files and settings</a>
+  <a href="#faq">B Common questions</a>
+  <a href="#glossary">C Glossary</a>
+</nav>
+<noscript><p class="data-banner error">The figures, tables and interactive examples need JavaScript. The text reads without it.</p></noscript>
+
+<main id="top">
+<article class="paper-body">
+
+<!-- ================================================================== title block -->
+<header class="paper-head">
+  <p class="kicker">Pre-registered study. Results analysed 13–14 December 2026.</p>
+  <h1>It’s Not the Format, It’s the Bits</h1>
+  <p class="subtitle">Same weights, same bits, different agent? MLX vs GGUF quantization for local tool-using agents
+    on Apple Silicon</p>
+  <p class="authors">By Adarsh Mishra</p>
+  <p class="paper-links">
+    <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+    <a href="https://github.com/adarshmishra0004/format-parity/tree/prereg-v1">Pre-registration, tag <code>prereg-v1</code></a>
+    <a href="summary.html">Short report, five minutes</a>
+    <a href="index.html">Visual tour</a>
+    <a href="lab.html">Try it yourself</a>
+  </p>
+  <div class="report-films">
+    <button data-film="start-here-impact"></button>
+    <button data-film="start-here-technical"></button>
+  </div>
+</header>
+
+<!-- ================================================================== abstract -->
+<section id="abstract" class="abstract">
+  <h2>Abstract</h2>
+  <p>On Apple Silicon Macs, the same open-weight model is often offered as two compressed files of about the same
+    size: a GGUF file for llama.cpp and an MLX file for Apple’s MLX framework. Both round the weights to about four
+    bits, each with its own recipe. We ask whether this choice of format changes how well the model works as a
+    tool-using agent. We compare the formats on the Qwen3.5 dense models at 2B, 4B and 9B parameters, pairing the
+    GGUF Q4_K_M and MLX 4-bit (group size 32) files whose measured bits per weight are closest, and measuring each
+    against its own reference in the same runtime (uncompressed at 2B and 4B, 8-bit at 9B). Three benchmarks probe different skills: function
+    calling (BFCL v4), multi-turn customer service with a simulated user (τ²-bench), and carrying the current values
+    of a changing record through conversations of 4k to 64k tokens (StateCarry, introduced here). Both runtimes
+    receive identical token IDs from one proxy with a shared chat template, sampler order and tool-call parser. All
+    runs use one Mac (M5 Pro, 24 GB) and pinned runtime versions. The hypotheses, item lists and analysis code were
+    frozen before the main runs (5 December 2026).</p>
+  <p><b>It is not the format; it is the bits.</b> At matched size, we found no format gap beyond run-to-run noise:
+    <span data-calc="h1Tally" data-case="lower"></span> registered format tests found a gap that cleared its noise
+    floor and the Holm correction. The largest, on the 9B’s StateCarry, was
+    <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span> (Holm p
+    <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>). Its noise floor is borrowed from the 2B, as the 9B had no second run.
+    Uncompressed, the two runtimes agreed within noise (<span data-calc="h0Tally"></span> checks). What did change an agent was how many bits it
+    kept, how it was shrunk, and which skill was tested. In our measurements, files sold as “4-bit” keep
+    <span data-calc="fourBitRange"></span> bits per weight at 4B, and along the 4B’s size curves the two formats did not
+    differ beyond noise at equal real bits; at 2B and 9B, with fewer files, more bits did not always mean more kept. The three common plain 4-bit files kept
+    <span data-calc="bfclPlainRange"></span> of the original’s function-calling score but as little as
+    <span data-claim="retention/qwen35-4b/mlx/4bit-gs64/statecarry" data-format="ratio"></span> of its StateCarry
+    score, so a function-calling test alone misses the damage. Calibrated files kept more than plain files of the same size in
+    <span data-calc="calibWins"></span> comparisons, each difference within noise. At matched quality, MLX generated
+    tokens <span data-calc="decodeGainRange"></span> faster and read prompts <span data-calc="prefillGainRange"></span>
+    faster. Re-running an unchanged original changed the outcome of <span data-calc="rerunRange"></span> of
+    function-calling items, close to the <span data-calc="quantFlipRange"></span> that 4-bit compression changed. The
+    format gap did not grow with conversation length (H4), and damage did not shrink steadily with model size (H5).
+    Inside the model, compression changed decision tokens more than equally sure prose tokens
+    <span data-calc="h3BySize"></span>, so the registered test of where decisions break (H3) was
+    <span data-claim="H3" data-field="verdict"></span> overall. Beyond the
+    registered tests, every result is a measurement or an exploratory pattern, and is labelled as one.</p>
+</section>
+
+<aside class="digest" aria-labelledby="digest-h">
+  <h2 id="digest-h">In plain words</h2>
+  <p><b>It’s not the format. It’s the bits.</b> When you download an AI model to run on a Mac, you often choose
+    between two files of the same model: GGUF or MLX. We tested whether that choice changes how well the model does
+    jobs that need tools: looking things up, changing a booking, keeping track of details. The rules for judging the
+    answer were written down before the experiment. At the same real size, we found no difference between the two files
+    that beat run-to-run noise, and the MLX file ran faster. What mattered was how much the model was shrunk (the “4-bit” label does not tell you
+    exactly), whether it was shrunk carefully, and which skill you test: the files kept their tool calling but lost
+    some of their memory for facts in a long chat. Short on time? Read the <a href="summary.html">short report</a>. Prefer pictures? Take the <a href="index.html">visual tour</a> or
+    <a href="lab.html">try it yourself</a>. Section 7 says what this means for businesses, app makers and everyday
+    users.</p>
+</aside>
+
+<!-- ================================================================== 1 -->
+<section id="intro">
+  <h2><span class="sn">1</span>Introduction</h2>
+  <p>Running language models on a laptop has become ordinary, and on Macs two toolchains dominate: llama.cpp with
+    its <a class="term" href="#g-gguf">GGUF</a> files, which Ollama and LM Studio build on, and Apple’s
+    <a class="term" href="#g-mlx">MLX</a>. Apps such as LM Studio offer the same checkpoint in both formats at
+    similar sizes, and people pick one by habit or by speed. Both formats compress the model the same basic way: they
+    round each <a class="term" href="#g-weights">weight</a> to one of a few allowed values. But each has its own
+    recipe for choosing those values. Figure 1 shows 32 real weights of Qwen3.5-4B and where each format puts them:
+    both give the group 16 allowed values, but not the same 16, so many weights land in different places.</p>
+
+  <figure id="fig1" class="wide">
+    <div data-paper="weights"><p class="muted small">Loading the weights…</p></div>
+    <figcaption><b>Figure 1.</b> One group of 32 real weights from Qwen3.5-4B (layer 24, feed-forward up-projection),
+      and where each of the study’s two matched files puts them. Middle line: the original 16-bit values. Top: the 16
+      values the GGUF Q4_K_M file allows for this group (ticks) and where each weight lands (dots, larger where several
+      land together). Bottom: the same for the MLX 4bit-gs32 file. Both formats spend four bits on each of the same 32
+      weights, but they place their 16 values differently. Values are read from the study’s own files by
+      <code>tools/weight_patch.py</code>; the groups shown are those where the two files differ most often. This is a
+      fact about the files, not a result: whether it changes what the model <em>does</em> is the study’s question.</figcaption>
+  </figure>
+
+  <p>Small numerical differences matter more for agents than for chat. An <a class="term" href="#g-agent">agent</a>
+    gets work done by calling tools with exact values, and one wrong character in a tool name or an order number can
+    fail the whole task (Figure 2). Recent studies find that quantization damages agent behaviour in ways aggregate
+    scores hide: decisions about whether to call a tool drift at 3 bits, hallucinated tool calls rise at 4 bits
+    <a class="cite" href="#ref-1">[1]</a>, <a class="cite" href="#ref-2">[2]</a>, and there is a drop-off between the
+    GGUF Q4_K_M and Q5_K_M recipes <a class="cite" href="#ref-3">[3]</a>. The damage depends on model size
+    <a class="cite" href="#ref-5">[5]</a>, and failure modes do not replicate across models
+    <a class="cite" href="#ref-7">[7]</a>. None of these studies compares MLX and GGUF quantizations of the same
+    weights on agent tasks. The closest work, on Apple Silicon, is not agentic and found differences within noise
+    <a class="cite" href="#ref-4">[4]</a>, and a public claim that MLX’s 4-bit format breaks long-context agent work
+    has not been tested <a class="cite" href="#ref-8">[8]</a>.</p>
+
+  <figure id="fig2">
+    <div class="sc" data-scene="agent"></div>
+    <figcaption><b>Figure 2.</b> What a single slip looks like: an illustration with made-up values, not study data.
+      Two copies of a model get the same request and the same tools; one copies the order number with one digit wrong,
+      and the lookup fails. Real items from the three benchmarks, with their answer keys and every file’s real answers,
+      are in Figure 5; two real slips are in Figure 15.</figcaption>
+  </figure>
+
+  <p class="question"><b>Research question.</b> At the same effective bits per weight, does the quantization
+    <em>format</em>, Apple MLX or llama.cpp GGUF, of the same checkpoint change how well a local model works as a
+    tool-using agent? If it does, which decisions break?</p>
+
+  <p>We answer it with a pre-registered experiment. Our contributions are:</p>
+  <ul class="contrib">
+    <li>a paired comparison of MLX and GGUF quantizations of the same checkpoints at three sizes, at matched
+      <em>measured</em> bits per weight, with each file judged against its own runtime’s reference
+      (Sections 3 and 4);</li>
+    <li>a harness that feeds both runtimes identical token IDs through one proxy, with one chat template, sampler order
+      and tool-call parser, checked by four parity gates before any benchmark ran (Section 3.4);</li>
+    <li>StateCarry, a benchmark that asks for the current values of one record after changes, swaps and undos, buried
+      under filler, at five lengths from 4k to 64k tokens (Section 3.3);</li>
+    <li>an evidence chain that lets anyone check the work: hash-chained traces, a public run ledger, and one command
+      that rebuilds every number in this report from the raw records (Section 10).</li>
+  </ul>
+  <p class="status-note"><b>Status.</b> The last main run closed on 13 December 2026, and the frozen analysis code ran on
+    all of them that day. It ran again on 14 December to add the token-by-token replay that decides H3, which ran after
+    the main runs. <code>formatparity verify</code> rebuilds every number in Section 5 from the raw traces, byte for byte,
+    the replay included.</p>
+</section>
+
+<!-- ================================================================== 2 -->
+<section id="background">
+  <h2><span class="sn">2</span>Background and related work</h2>
+
+  <h3 id="bg-quant"><span class="sn">2.1</span>Quantization in brief</h3>
+  <p>A model’s weights are stored in the original files as 16-bit numbers (<a class="term" href="#g-bf16">BF16</a>).
+    <a class="term" href="#g-quantization">Quantization</a> stores each weight in fewer
+    <a class="term" href="#g-bit">bits</a>. With 4 bits a weight can take only 16 values, so every weight moves to the
+    nearest allowed one and carries a small rounding error. To keep that error small, the allowed values are not fixed
+    for the whole model: each small group of neighbouring weights gets its own scale and offset, which is extra
+    bookkeeping. A “4-bit” file therefore needs more than 4 bits per weight once the bookkeeping is counted, so we
+    measure every file’s real <a class="term" href="#g-bpw">bits per weight</a> rather than trusting its label.</p>
+
+  <figure id="fig3">
+    <div class="sc" data-scene="ruler"></div>
+    <figcaption><b>Figure 3.</b> Rounding to the nearest allowed value (interactive; made-up numbers). Fewer ticks
+      mean bigger errors; one large number stretches a shared ruler for everyone, which is why formats give each small
+      group of weights its own ruler.</figcaption>
+  </figure>
+
+  <h3 id="bg-formats"><span class="sn">2.2</span>The two formats</h3>
+  <p><b>GGUF k-quants.</b> llama.cpp’s Q4_K type splits each row into blocks of 256 weights, made of eight groups of
+    32. Each group has its own scale and minimum, stored in 6 bits and themselves scaled by two 16-bit numbers per
+    block. The Q4_K_M recipe keeps some tensors at a higher precision (Q6_K) and the rest at Q4_K.
+    <b>MLX affine quantization.</b> MLX gives each group of 32 or 64 weights (“gs32”, “gs64”) its own 16-bit scale and
+    offset; its plain recipes use one bit width for every quantized layer. For the tensors GGUF stores as Q4_K, the two
+    formats at group size 32 group the very same 32 weights, so they differ in how each picks its 16 values, and in
+    which tensors keep more precision (Figure 1).
+    The MLX default, group size 64, makes a smaller file and is compared as well.</p>
+
+  <figure id="fig4">
+    <div data-scene="recipes"></div>
+    <div class="pair">
+      <div class="gguf"><b>GGUF Q4_K_M</b>4B model, measured
+        <span class="big"><span data-claim="bpw/qwen35-4b/gguf/Q4_K_M" data-format="bpw">…</span> bits per weight</span></div>
+      <div class="mlx"><b>MLX 4bit-gs32</b>4B model, measured
+        <span class="big"><span data-claim="bpw/qwen35-4b/mlx/4bit-gs32" data-format="bpw">…</span> bits per weight</span></div>
+    </div>
+    <figcaption><b>Figure 4.</b> The two storage recipes, and the <a class="term" href="#g-matched-pair">matched
+      pair</a>: of all the files built, these two come out closest in measured size, so the main comparison (H1) pairs
+      them. Bits per weight are read from <code>claims.json</code>.</figcaption>
+  </figure>
+
+  <h3 id="bg-related"><span class="sn">2.3</span>Quantization and agents</h3>
+  <p>Work on quantized agents finds damage that flat scores hide. At 4 bits, overall scores can stay flat while
+    hallucinated tool calls rise <a class="cite" href="#ref-1">[1]</a>; at 3 bits, whether-to-call
+    decisions drift toward inaction, and the decisions that break can be predicted
+    <a class="cite" href="#ref-2">[2]</a>. A paired study of 19,200 results finds a drop-off between GGUF Q4_K_M and
+    Q5_K_M for agents <a class="cite" href="#ref-3">[3]</a>. Losses from MLX 4-bit files appear at small sizes but
+    not at 7B on code tasks <a class="cite" href="#ref-5">[5]</a>, and quantization thresholds replicate across models
+    while failure modes do not <a class="cite" href="#ref-7">[7]</a>. On method, rerunning the same configuration shows
+    how much scores move by chance, which sets a detection limit <a class="cite" href="#ref-6">[6]</a>; we build our
+    <a class="term" href="#g-noise-floor">noise floor</a> the same way. The only comparison of MLX and GGUF quality on
+    Apple Silicon uses an instruction-following benchmark and finds differences within noise
+    <a class="cite" href="#ref-4">[4]</a>. We extend it to agents, where a single wrong token can fail a task, and test
+    the open claim about long contexts <a class="cite" href="#ref-8">[8]</a> directly (H4).</p>
+</section>
+
+<!-- ================================================================== 3 -->
+<section id="design">
+  <h2><span class="sn">3</span>Study design</h2>
+
+  <h3 id="models"><span class="sn">3.1</span>Models, machine and runtimes</h3>
+  <p>One model family, so that size is the only thing that changes along the ladder: the Qwen3.5 dense instruct
+    models (Apache-2.0). They are hybrid models: three of every four layers use Gated-DeltaNet linear attention, which
+    makes long contexts cheap, and how quantization treats those layers is part of the question. Only the text model
+    is used, with thinking mode off.</p>
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><b>Table 1.</b> Models. Every compressed file is built by us from the pinned checkpoint, never taken
+        from a community upload.</caption>
+      <thead><tr><th>Size</th><th>Checkpoint</th><th>Pinned revision</th><th>Reference (GGUF / MLX)</th></tr></thead>
+      <tbody>
+        <tr><td>2B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen/Qwen3.5-2B</a></td><td><code title="15852e8c16360a2fea060d615a32b45270f8a8fc">15852e8</code></td><td><code>BF16</code> / <code>bf16</code></td></tr>
+        <tr><td>4B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-4B">Qwen/Qwen3.5-4B</a></td><td><code title="851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a">851bf6e</code></td><td><code>BF16</code> / <code>bf16</code></td></tr>
+        <tr><td>9B</td><td><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen/Qwen3.5-9B</a></td><td><code title="c202236235762e1c871ad0ccb60c8ee5ba337b9a">c202236</code></td><td><code>Q8_0</code> / <code>8bit</code> (BF16 does not fit in 24 GB)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Every run uses one MacBook M5 Pro with 24 GB of <a class="term" href="#g-apple-silicon">unified memory</a>,
+    macOS 27.0.1, on mains power. The runtimes are pinned for the whole study: llama.cpp commit <code>1715275</code>
+    (Metal build), mlx 0.32.5 and mlx-lm 0.32.2; the GGUF converter runs in a separate environment (transformers
+    4.57.6, torch 2.11.0). A forced change would be logged as a deviation.</p>
+
+  <h3 id="files"><span class="sn">3.2</span>Quantized files</h3>
+  <p>All files come from the same BF16 checkpoints. The calibrated recipes, imatrix for GGUF and DWQ for MLX, read
+    the same calibration corpus (allenai/tulu-3-sft-mixture, 512 samples, seed 0). Bits per weight are measured from
+    each file and are the x-axis of every plot. The primary pair is the nearest measured match, GGUF Q4_K_M and MLX
+    4bit-gs32. The more familiar pairing, Q4_K_M against 4bit-gs64, is reported as a secondary, clearly labelled
+    default-recipe comparison (Decision 7). Every file, with its measured size and run tier, is listed in
+    Appendix A.</p>
+
+  <h3 id="benchmarks"><span class="sn">3.3</span>Benchmarks</h3>
+  <p>Three <a class="term" href="#g-benchmark">benchmarks</a> ask for different agent skills (Table 2).
+    BFCL v4 <a class="cite" href="#ref-9">[9]</a> tests single- and multi-turn function calling, including knowing when
+    not to call. τ²-bench <a class="cite" href="#ref-10">[10]</a> tests whole customer-service conversations with a
+    simulated customer, under a company’s written policy. StateCarry, built for this study, tests whether the agent can
+    carry the current values of one record through a long conversation of changes, swaps and undos buried under
+    unrelated tool use, and use them in one final call. Figure 5 shows one real item from each, word for word, with
+    the answer its checker expects.</p>
+  <div class="table-wrap wide">
+    <table class="booktabs">
+      <caption><b>Table 2.</b> Benchmarks. Item subsets were drawn with seed 0, stratified, before the freeze.</caption>
+      <thead><tr><th>Benchmark</th><th>What it asks of the agent</th><th>Items</th><th>Sizes</th><th>Primary metric</th></tr></thead>
+      <tbody>
+        <tr><td><b>BFCL v4</b><br><span class="muted small">gorilla <code>6ea5797</code></span></td>
+          <td>Function calling: multi-turn (base, missing function, missing parameter, long context), irrelevance, and the live categories.</td>
+          <td>216, stratified by category</td><td>2B, 4B, 9B</td><td>official accuracy, BFCL’s own evaluator</td></tr>
+        <tr><td><b>τ²-bench</b><br><span class="muted small">sierra <code>4f1d4e1</code></span></td>
+          <td>Customer-service conversations with a simulated user: retail, airline and telecom.</td>
+          <td>60, 20 per domain</td><td>2B, 4B</td><td>pass^1; pass^2 for the references</td></tr>
+        <tr><td><b>StateCarry v2</b><br><span class="muted small">this study</span></td>
+          <td>One final tool call that needs the three <em>current</em> values of one record, after a conversation of changes, swaps and undos buried under filler tool turns.</td>
+          <td>150: 30 per length, 4k to 64k tokens (the 9B skips 64k)</td><td>2B, 4B, 9B</td><td>exact match of the call</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure id="fig5" class="wide">
+    <div data-paper="examples"><p class="muted small">Loading the examples…</p></div>
+    <figcaption><b>Figure 5.</b> Real items from the study’s frozen item sets, with the answers their checkers
+      expect. (a) A StateCarry conversation: the final request needs the ticket’s <em>current</em> number, assignee
+      and asset tag, after the tag changed twice, the assignee changed and was then swapped with another ticket’s, and
+      ticket numbers one or two digits away from the right one appeared in unrelated look-ups. Highlights mark the
+      traps. (b) Two BFCL items: one where the right function must be picked from look-alikes and filled with exact
+      values, and one where no offered function fits, so the right answer is no call. (c) A τ²-bench task: the brief
+      the simulated customer follows, and the database change the checker looks for. Under each item: what every file
+      answered, at each size (✓ passed, ✕ failed); click a mark to read that file’s own call. Items copied by
+      <code>tools/examples.py</code>, answers from the scored runs by <code>tools/answers.py</code>.</figcaption>
+  </figure>
+
+  <p>τ²-bench’s simulated customer is a pinned, dated Gemini model at temperature 0, the same for every
+    configuration; its replies are cached on the conversation so far, so identical conversations get identical
+    replies. Scoring is judge-free: no paid model grades anything (Decision 6), and natural-language assertions on 40
+    of the 114 retail tasks are skipped. These τ² scores are therefore not comparable with the public leaderboard;
+    comparisons inside the study are unaffected, because every configuration is scored the same way.</p>
+
+  <h3 id="fair"><span class="sn">3.4</span>Keeping the comparison fair</h3>
+  <p>Both formats get exactly the same input and are judged by exactly the same code (Figure 6), so that a difference
+    between two configurations comes from the quantized weights rather than from plumbing:</p>
+  <ul>
+    <li><b>Same prompt.</b> The original Hugging Face chat template and tokenizer render every prompt, so identical
+      token IDs reach both runtimes, never a runtime’s own template.</li>
+    <li><b>Same reading of the output.</b> Replies are decoded by the same tokenizer and parsed by one shared
+      tool-call parser.</li>
+    <li><b>Same sampler, in the same order.</b> The runtimes’ defaults differ (llama.cpp applies top-k first, mlx-lm
+      top-p first), so both are set to one order, temperature → top-k → top-p, with the same stop tokens
+      (Decision 18).</li>
+    <li><b>Raw behaviour.</b> No constrained decoding and no forced tool choice.</li>
+    <li><b>Reproducible calls.</b> The llama.cpp prompt cache stays off, so every call can be replayed on its own.</li>
+    <li><b>A known runtime difference.</b> MLX produces bfloat16 logits and llama.cpp float32. Damage is always
+      measured against the same runtime’s reference, which absorbs this offset; one 4B arm runs MLX with a float32
+      final norm and output layer to test its effect.</li>
+  </ul>
+  <p>Before any benchmark ran, a parity gate compared BF16 llama.cpp with BF16 MLX on fixed prompts: identical
+    tokenization (G1), the runtime evaluated exactly the tokens sent (G2), identical prompts (G3), and bit-identical
+    greedy reruns (G4). All four passed on Qwen3.5-4B on 1 December 2026
+    (<a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/results/parity/NOTES.md">notes</a>).
+    Sampling uses Qwen3.5’s recommended non-thinking settings in both runtimes, one sampled run per configuration
+    (seed 0), and a per-request seed derived from the run seed and the prompt, so every configuration gets the same seed
+    for the same prompt (Appendix A).</p>
+
+  <figure id="fig6">
+    <div class="sc" data-scene="fair"></div>
+    <figcaption><b>Figure 6.</b> The fair-comparison pipeline. One original model is compressed both ways; both
+      runtimes get the same token IDs from one proxy and return token IDs to it. Templating, sampling order, stop
+      tokens and tool-call parsing are shared code.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================== 4 -->
+<section id="analysis">
+  <h2><span class="sn">4</span>Analysis plan</h2>
+  <p>Everything in this section was fixed, and the analysis code frozen, before the main runs began. The full rules
+    and every later change are on the <a href="preregistration.html">pre-registration page</a>.</p>
+
+  <h3 id="defs"><span class="sn">4.1</span>Damage and the format effect</h3>
+  <p>For a model and a runtime, a quantized file’s <a class="term" href="#g-damage">damage</a> is the runtime’s own
+    <a class="term" href="#g-reference">reference</a> score minus the file’s score. The reference is BF16 for the 2B
+    and 4B and the 8-bit file for the 9B, always in the same runtime. The
+    <a class="term" href="#g-format-effect">format effect</a> of a matched pair is the MLX file’s damage minus the GGUF
+    file’s damage, computed per item and then averaged:</p>
+  <div class="eq" role="math" aria-label="format effect equals reference MLX minus quant MLX, minus, reference GGUF minus quant GGUF">
+    <span>format effect = (ref<sub>MLX</sub> − q<sub>MLX</sub>) − (ref<sub>GGUF</sub> − q<sub>GGUF</sub>)</span>
+    <span class="eqn">(1)</span>
+  </div>
+  <p>This difference of differences removes any constant offset between the two runtimes. It is above zero when the
+    MLX file loses more, and below zero when the GGUF file does. Figure 7 lets you try it with example numbers.</p>
+  <figure id="fig7">
+    <div class="sc" data-scene="damage"></div>
+    <figcaption><b>Figure 7.</b> Damage and the format effect, with made-up scores. Each file is compared only with
+      its own runtime’s reference; the format effect compares the two damages.</figcaption>
+  </figure>
+
+  <h3 id="hypotheses"><span class="sn">4.2</span>Hypotheses</h3>
+  <p>The study tests five hypotheses and one sanity check (Table 3). Null results are reported with the same
+    prominence as positive ones.</p>
+  <div class="table-wrap wide">
+    <table class="booktabs hyp">
+      <caption><b>Table 3.</b> The registered hypotheses, each with its question in plain words and the rule that
+        decides it.</caption>
+      <thead><tr><th>ID</th><th>Hypothesis</th><th>Supported if</th></tr></thead>
+      <tbody>
+        <tr><td><b>H1</b></td><td><b>Does the format matter at the same size?</b> At matched measured size (about 5 bpw), plain MLX 4-bit (group size 32) shows more agent damage than plain GGUF Q4_K_M.</td>
+          <td>On a benchmark: the format effect is above 0, its 95% CI excludes 0, it exceeds the noise floor, and its Holm-adjusted p is below 0.05. H1 holds for a size if this is true on at least 2 of its benchmarks, and is supported if it holds at 2 of the 3 sizes.</td></tr>
+        <tr><td><b>H2</b></td><td><b>Does careful rounding close the gap?</b> <a class="term" href="#g-calibration">Calibration</a> (imatrix for GGUF, DWQ for MLX) closes most of that gap. 2B and 4B.</td>
+          <td>The format × calibration interaction’s CI excludes 0 with a Holm-adjusted p below 0.05, and the calibrated format effect is below half the plain one (upper 95% bound of |e<sub>cal</sub>| − ½·e<sub>plain</sub> below 0).</td></tr>
+        <tr><td><b>H3</b></td><td><b>Where do the mistakes happen?</b> Damage concentrates on decision points: whether to call, which tool, the argument values and the call format.</td>
+          <td>Under teacher forcing, a quant’s top-1 flips at decision tokens exceed its flips at prose tokens the reference was equally sure of, beyond the noise floor, in both runtimes, at 2 of the 3 sizes.</td></tr>
+        <tr><td><b>H4</b></td><td><b>Does the gap grow in longer conversations?</b> The format effect grows with context length.</td>
+          <td>On StateCarry, the slope of the per-item format effect on log<sub>2</sub>(context length) is above 0 and its CI excludes 0.</td></tr>
+        <tr><td><b>H5</b></td><td><b>Do bigger models cope better?</b> Effects shrink with model size.</td>
+          <td>Damage at the matched 4-bit pair is ordered 2B &gt; 4B &gt; 9B in both runtimes, and the CI of the 2B − 9B difference excludes 0.</td></tr>
+        <tr><td><b>H0</b></td><td><b>Are the two programs a fair match?</b> BF16 llama.cpp and BF16 MLX are interchangeable (runtime parity).</td>
+          <td>Parity gates G1–G4 pass, and the 95% CI of the BF16-vs-BF16 difference lies within ± the single-configuration noise floor.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="headline"><span class="sn">4.3</span>Headline numbers</h3>
+  <dl class="defs">
+    <dt>Agent retention</dt><dd>How much of the original’s score a compressed file keeps: mean(quant) ÷ mean(reference), in the same runtime, with a ratio CI from the paired bootstrap.</dd>
+    <dt>Format gap</dt><dd>How much more one format’s file loses than the other’s: 100 × the H1 format effect, in <a class="term" href="#g-pp">percentage points</a>, at the matched pair.</dd>
+    <dt>Flips</dt><dd>Which tasks changed: per item, <em>broke</em> (the reference solved it, the quant failed), <em>fixed</em> (the reverse), and net damage = broke − fixed, shown beside the references’ own seed-to-seed flip rate.</dd>
+  </dl>
+
+  <h3 id="stats"><span class="sn">4.4</span>When does a difference count?</h3>
+  <p>Only when it passes three checks, all fixed in advance: its <a class="term" href="#g-ci">95% confidence
+    interval</a> leaves out zero, it is bigger than the <a class="term" href="#g-noise-floor">noise floor</a>, and,
+    for the core tests, its <a class="term" href="#g-holm">Holm-adjusted p-value</a> is below 0.05 (Figure 8).</p>
+  <ul>
+    <li><b>Unit.</b> The item, scored 0 or 1, one run per configuration. A comparison uses only the items present for every configuration it involves; dropped items are counted, never imputed.</li>
+    <li><b>Confidence intervals.</b> 95% percentile bootstrap with <span data-meta="n_bootstrap" data-format="int">…</span> resamples, resampling items within strata (the BFCL category, the τ² domain, the StateCarry context length).</li>
+    <li><b>p-values.</b> Two-sided sign-flip permutation test with <span data-meta="n_permutation" data-format="int">…</span> permutations. For a single quant-vs-reference contrast this is McNemar’s exact test up to Monte Carlo error.</li>
+    <li><b>Noise floor.</b> The same statistic computed between two runs (seed 0 and seed 1) of the same reference, on a seeded half of the items. The floor is the larger absolute end of that placebo’s 95% CI. The 9B has no second run and borrows the larger of the 2B and 4B floors.</li>
+    <li><b>Multiple comparisons.</b> Holm correction at α = <span data-meta="alpha" data-format="plain">…</span> over a family of <span data-meta="holm_family" data-format="int">…</span> core tests: H1 per size and benchmark, and the H2 interaction. Everything else is secondary, shown with unadjusted CIs and labelled exploratory.</li>
+    <li><b>Floor and ceiling rule.</b> A benchmark category whose reference score is below 10% or above 95% is still reported, but left out of the pooled tests (Decision 11). The rule reads reference data only, so it cannot favour either format.</li>
+    <li><b>Determinism.</b> Each claim has its own random stream (PCG64, study seed <span data-meta="study_seed" data-format="plain">…</span>), so <code>claims.json</code> is byte-identical on rebuild.</li>
+  </ul>
+  <p>Before the freeze, the analysis code was run on 5,000 synthetic data sets with no true effect, to check that each
+    rule keeps its stated error rate
+    (<a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/docs/calibration.md">calibration</a>).</p>
+  <figure id="fig8">
+    <div class="sc" data-scene="real"></div>
+    <figcaption><b>Figure 8.</b> The first two checks with made-up numbers: a gap counts only if its interval leaves
+      out zero and it clears the noise floor.</figcaption>
+  </figure>
+
+  <h3 id="mechanism"><span class="sn">4.5</span>Where decisions break: teacher forcing (H3)</h3>
+  <p>A behavioural comparison alone cannot say <em>where</em> a quant goes wrong, because one bad token early in an
+    episode changes everything after it. So each size’s reference episodes are replayed, one
+    <a class="term" href="#g-token">token</a> at a time, through every quant of the same runtime
+    (<a class="term" href="#g-teacher-forcing">teacher forcing</a>). At each position the quant’s top-1 token and its
+    distribution are compared with the reference’s. Positions are classed as <em>decision</em> (the call opener, the
+    tool name, argument values) or <em>prose</em>. The statistic D is the decision-token flip rate minus the flip rate
+    of prose tokens the reference was equally sure of, averaged over episodes. The replay route was checked against
+    real generation on all four 4B configurations before the freeze
+    (<a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/docs/mechanism.md">mechanism notes</a>).</p>
+
+  <h3 id="metrics"><span class="sn">4.6</span>Metrics</h3>
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><b>Table 4.</b> Every metric, from outcome to mechanism.</caption>
+      <thead><tr><th>Level</th><th>Metric</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Outcome</td><td>accuracy, pass^k</td><td>official benchmark scoring, lenient parse</td></tr>
+        <tr><td>Outcome (strict)</td><td>strict success</td><td>success and no format deviation on any turn</td></tr>
+        <tr><td>Decision</td><td>tool-call recall</td><td>called at least one tool on items that need one</td></tr>
+        <tr><td>Decision</td><td>abstention</td><td>made no call on items that need none</td></tr>
+        <tr><td>Decision</td><td>wrong or hallucinated tool</td><td>a name not expected, or a tool that does not exist</td></tr>
+        <tr><td>Decision</td><td>argument accuracy</td><td>exact match of typed arguments against the ground truth</td></tr>
+        <tr><td>Format</td><td>malformed rate</td><td>any parser diagnostic: unclosed tags, bad JSON, format drift, type errors</td></tr>
+        <tr><td>Process</td><td>loops, turns to finish, recovery</td><td>from the traces</td></tr>
+        <tr><td>Mechanism</td><td>decision-token divergence</td><td>top-1 flips and KL at decision tokens vs prose tokens, under teacher forcing</td></tr>
+        <tr><td>Cost</td><td>disk, peak memory, speed</td><td>GB on disk, peak memory, prefill and decode tokens per second</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== 5 -->
+<section id="results">
+  <h2><span class="sn">5</span>Results</h2>
+  <p>Every number in this section is read by id from <code>claims.json</code>, built once by the frozen analysis code
+    and rebuilt byte for byte by <code>formatparity verify</code>. Brackets are 95% paired bootstrap intervals
+    (<span data-meta="n_bootstrap" data-format="int"></span> resamples of items). A difference counts only if its
+    interval leaves out zero, it is larger than the <a class="term" href="#g-noise-floor">noise floor</a>, and, for the
+    twelve core tests, it survives the Holm correction (Section 4.4). Each subsection opens with its answer.</p>
+
+  <figure class="rfilm-fig">
+    <div data-feature="results" data-plain="true"></div>
+    <figcaption>The results film: what the study found, animated and narrated, with captions. The everyday cut tells
+      it for anyone; the technical cut adds the effects, intervals and noise floors.</figcaption>
+  </figure>
+
+  <h3 id="res-overview"><span class="sn">5.1</span>The answers at a glance</h3>
+  <p><b>No hypothesis is supported overall, and the sanity check holds.</b> At the same measured size, the MLX
+    and GGUF files of the same model showed no difference as agents beyond run-to-run noise. H2 had no gap to close, so it is not applicable. H3
+    passed at <span data-calc="h3Tally"></span> sizes, short of the two it needs (Section 5.5).</p>
+  <div class="wide-block" data-figure="questions"><p class="muted small">Loading…</p></div>
+  <div class="wide-block" data-figure="verdicts"><p class="muted small">Loading…</p></div>
+
+  <h3 id="res-h0"><span class="sn">5.2</span>The two programs, uncompressed (H0)</h3>
+  <p><b>H0 holds: with nothing compressed, llama.cpp and MLX agreed within run-to-run noise.</b> On all six checks the
+    difference between the two BF16 references lies inside the noise floor (Table 5). The largest is on the 2B’s
+    τ²-bench, <span data-claim="H0-runtime/2B/tau2" data-format="pp" data-ci="true"></span>, against a floor of
+    <span data-claim="H0-runtime/2B/tau2" data-field="floor" data-format="ppSize"></span>. Together with the four
+    parity gates that passed before any benchmark ran, this means any later gap would have come from the compressed
+    files, not from the programs that run them.</p>
+  <p class="tcap"><b>Table 5.</b> The two uncompressed references, benchmark by benchmark (H0).</p>
+  <div class="wide-block" data-figure="h0"><p class="muted small">Loading…</p></div>
+
+  <h3 id="res-format"><span class="sn">5.3</span>The format effect (H1)</h3>
+  <p><b>H1: not supported.</b> At matched size, the MLX 4bit-gs32 file did not lose measurably more agent skill than
+    GGUF Q4_K_M, at any size, on any benchmark (Figure 9). Point estimates fall on both sides of zero: the MLX file
+    lost more on the 2B’s BFCL (<span data-claim="H1/2B/bfcl" data-format="pp"></span>), the GGUF file on the 2B’s
+    StateCarry (<span data-claim="H1/2B/statecarry" data-format="pp"></span>). The strongest hint is the 9B’s
+    StateCarry: the MLX file lost <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span> more.
+    Its interval leaves out zero, but the effect is smaller than that cell’s noise floor
+    (<span data-claim="H1/9B/statecarry" data-field="floor" data-format="ppSize"></span>), and after the Holm
+    correction its p-value is <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>. By the
+    registered rule it does not count. That floor is borrowed from the 2B, because the 9B had no second run (Section
+    4.4); the 4B’s own StateCarry floor is <span data-claim="floor/format/4B/statecarry" data-field="floor" data-format="ppSize"></span>. Against that smaller floor the gap would clear the second check but
+    still fail the Holm correction, so a real gap of this size at 9B cannot be ruled out. For scale, the uncompressed 4B scored <span data-claim="score/qwen35-4b/gguf/BF16/bfcl" data-format="pct"></span> on BFCL in both programs, <span data-claim="score/qwen35-4b/gguf/BF16/statecarry" data-format="pct"></span> and <span data-claim="score/qwen35-4b/mlx/bf16/statecarry" data-format="pct"></span> on StateCarry, and <span data-claim="score/qwen35-4b/gguf/BF16/tau2" data-format="pct"></span> and <span data-claim="score/qwen35-4b/mlx/bf16/tau2" data-format="pct"></span> on τ²-bench (GGUF and MLX references). Table 6 gives the same comparison as retention: the share of its own
+    original’s score each file kept.</p>
+  <figure id="fig9" class="wide">
+    <div class="legend">
+      <span><i class="sw dot"></i>matched pair: Q4_K_M vs 4bit-gs32 (H1)</span>
+      <span><i class="sw diamond"></i>default recipe: Q4_K_M vs 4bit-gs64 (exploratory)</span>
+      <span><i class="sw band"></i>± noise floor</span>
+    </div>
+    <div data-figure="forest"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 9.</b> The format effect by size and benchmark: the MLX file’s damage minus the GGUF file’s,
+      each against its own runtime’s original, in percentage points, with 95% bootstrap intervals. Right of zero, the
+      MLX file loses more. An effect counts only if its interval leaves out zero, it lies outside the grey noise band,
+      and it survives the Holm correction. No dot passes all three. Hover a dot for its numbers.</figcaption>
+  </figure>
+  <p class="tcap"><b>Table 6.</b> Agent retention (the share of the original’s score a file keeps) and the format gap
+    at the matched pair.</p>
+  <div class="wide-block" data-figure="retention"><p class="muted small">Loading…</p></div>
+  <p>The secondary comparison, against MLX’s <em>default</em> 4-bit recipe (groups of 64), is exploratory and is
+    not matched in size: at 4B that file is <span data-claim="bpw_gap/4B/default_recipe" data-format="bpw"></span>
+    bits per weight smaller than Q4_K_M. On StateCarry it lost more than Q4_K_M at 4B
+    (<span data-claim="contrast/default_recipe/4B/statecarry" data-format="pp" data-ci="true"></span>) and 9B
+    (<span data-claim="contrast/default_recipe/9B/statecarry" data-format="pp" data-ci="true"></span>), but less at
+    2B (<span data-claim="contrast/default_recipe/2B/statecarry" data-format="pp" data-ci="true"></span>). We read
+    this as a question of bits, not format; Section 5.8 returns to it.</p>
+
+  <h3 id="res-calib"><span class="sn">5.4</span>Calibration (H2)</h3>
+  <p><b>H2: not applicable.</b> H2 asks whether calibration closes the H1 gap. As registered, it is tested only where
+    H1 found a gap, and H1 found none. Descriptively, the calibrated pair (GGUF Q4_K_M-imat against MLX DWQ-gs32)
+    shows no gap either (Table 7). Calibration did help in the one place compression hurt most, the 2B on StateCarry:
+    the plain Q4_K_M file kept
+    <span data-claim="retention/qwen35-2b/gguf/Q4_K_M/statecarry" data-format="ratio" data-ci="true"></span> of the
+    original’s score, the imatrix file
+    <span data-claim="retention/qwen35-2b/gguf/Q4_K_M-imat/statecarry" data-format="ratio" data-ci="true"></span>.</p>
+  <p class="tcap"><b>Table 7.</b> The format gap without and with calibration, 2B and 4B (descriptive; H2 is not
+    applicable).</p>
+  <div class="wide-block" data-figure="h2"><p class="muted small">Loading…</p></div>
+  <p><b>Calibrated files came out ahead in <span data-calc="calibWins"></span> comparisons (descriptive).</b> Set each
+    calibrated file beside the plain file of the same format and the same size on disk (Q4_K_M-imat beside Q4_K_M,
+    DWQ beside 4bit-gs32), and the calibrated one kept more of its original’s score at both sizes, in both formats and
+    on both benchmarks (Table 8). No single difference is large: <span data-calc="calibWithin"></span> are smaller than
+    the single-run noise floor, so any one of them could be luck, and the calibrated files are secondary
+    configurations whose intervals are unadjusted. The steady direction is the result. This is not the H2 test, which
+    asks a different question and is not applicable.</p>
+  <p class="builders">Difference in score = calibrated minus plain, same runtime, same items; compared with
+    <code>floor/single/&lt;size&gt;/&lt;bench&gt;</code>, the spread of the references against their own second run.
+    Retention intervals are the analysis code’s paired bootstrap; the differences themselves carry no interval in
+    <code>claims.json</code>, so we report only their sign and their size against the floor.</p>
+  <p class="tcap"><b>Table 8.</b> Calibrated against plain files of the same size, 2B and 4B (descriptive; secondary
+    files, unadjusted intervals).</p>
+  <div class="wide-block" data-figure="calib"><p class="muted small">Loading…</p></div>
+
+  <h3 id="res-where"><span class="sn">5.5</span>Where the mistakes happen (H3)</h3>
+  <p><b>H3: <span data-claim="H3" data-field="verdict"></span>.</b> The registered test asks whether compression
+    hits the tokens that decide an action harder than ordinary words. It does not compare the two formats with each
+    other. Each size has one shared set of conversations, taken from the two references’ main runs, half from each.
+    Each matched 4-bit file reads them one token at a time (teacher forcing, Section 4.5), and so does its own
+    runtime’s reference: BF16 at 2B and 4B, 8-bit at 9B. We count how often the
+    file’s first choice differs from the reference’s at decision tokens (the call opener, the tool name, argument
+    values) and at prose tokens the reference was equally sure of. D is the difference. A file passes if D clears its
+    noise floor and its interval excludes zero; a size passes if both formats’ files pass; H3 needs two of the three
+    sizes. Decision tokens changed more <span data-calc="h3BySize"></span> (Figure 10), so H3 passed at
+    <span data-calc="h3Tally"></span> sizes. Where a file passes, the excess is small: at most
+    <span data-calc="h3MaxExcess"></span> more flips at decision tokens than at matched prose. The answer is no
+    overall: at 2B, in both formats, the model’s decision tokens were more fragile than its prose, a small-model
+    effect.</p>
+  <p class="builders">D per file, with its 95% interval and noise floor: 2B GGUF
+    <span data-claim="H3/matched/2B/gguf" data-format="pp3" data-ci="true"></span> (floor
+    <span data-claim="H3/matched/2B/gguf" data-field="floor" data-format="ppSize3"></span>), 2B MLX
+    <span data-claim="H3/matched/2B/mlx" data-format="pp3" data-ci="true"></span>
+    (<span data-claim="H3/matched/2B/mlx" data-field="floor" data-format="ppSize3"></span>); 4B GGUF
+    <span data-claim="H3/matched/4B/gguf" data-format="pp3" data-ci="true"></span>
+    (<span data-claim="H3/matched/4B/gguf" data-field="floor" data-format="ppSize3"></span>), 4B MLX
+    <span data-claim="H3/matched/4B/mlx" data-format="pp3" data-ci="true"></span>
+    (<span data-claim="H3/matched/4B/mlx" data-field="floor" data-format="ppSize3"></span>); 9B GGUF
+    <span data-claim="H3/matched/9B/gguf" data-format="pp3" data-ci="true"></span>
+    (<span data-claim="H3/matched/9B/gguf" data-field="floor" data-format="ppSize3"></span>), 9B MLX
+    <span data-claim="H3/matched/9B/mlx" data-format="pp3" data-ci="true"></span>
+    (<span data-claim="H3/matched/9B/mlx" data-field="floor" data-format="ppSize3"></span>). Conversations per
+    size: <span data-claim="H3/matched/2B/gguf" data-field="n_items"></span> at 2B,
+    <span data-claim="H3/matched/4B/gguf" data-field="n_items"></span> at 4B and
+    <span data-claim="H3/matched/9B/gguf" data-field="n_items"></span> at 9B (BFCL only). The format difference in D,
+    MLX minus GGUF, is descriptive: 2B <span data-claim="H3/mlx_minus_gguf/2B" data-format="pp3" data-ci="true"></span>,
+    4B <span data-claim="H3/mlx_minus_gguf/4B" data-format="pp3" data-ci="true"></span>, 9B
+    <span data-claim="H3/mlx_minus_gguf/9B" data-format="pp3" data-ci="true"></span>; the interval includes zero at
+    <span data-calc="h3DiffZero"></span> sizes, so there is no format difference here either.</p>
+  <figure id="fig10" class="wide">
+    <div data-figure="h3"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 10.</b> Where decisions break (H3). For each size and format, how many more of the 4-bit
+      file’s first choices differ from its own reference’s at decision tokens than at prose tokens the reference was
+      equally sure of (D, percentage points), with 95% intervals. Grey bands: the noise floor. A file passes if its
+      point clears the floor and its interval misses zero; a size passes if both formats’ files pass.</figcaption>
+  </figure>
+  <p><b>What kind of mistake (descriptive).</b> Figure 11 takes every item the
+    original solved and a 4-bit file failed, and sorts it by the kind of mistake. In both formats and at every size,
+    the commonest mistake is the right tool with a wrong value: at 4B,
+    <span data-claim="H3/composition/qwen35-4b/gguf/Q4_K_M/all/wrong_args/share" data-format="pct"></span> of the
+    GGUF file’s broken items and
+    <span data-claim="H3/composition/qwen35-4b/mlx/4bit-gs32/all/wrong_args/share" data-format="pct"></span> of the
+    MLX file’s. When the unchanged 4B original is simply run a second time,
+    <span data-claim="H3/composition_baseline/qwen35-4b/gguf/BF16/all/wrong_args/share" data-format="pct"></span> of
+    the items it loses are wrong values too. Compression made these slips more frequent; we saw no new kind of slip
+    among broken items. Calls to a tool that does not exist were rare and confined to the smallest model: on τ²-bench at 2B, the MLX 4-bit files did so in <span data-claim="decision/qwen35-2b/mlx/4bit-gs32/tau2/hallucinated_tool" data-format="pct"></span> (groups of 32) and <span data-claim="decision/qwen35-2b/mlx/4bit-gs64/tau2/hallucinated_tool" data-format="pct"></span> (groups of 64) of conversations, the MLX original in <span data-claim="decision/qwen35-2b/mlx/bf16/tau2/hallucinated_tool" data-format="pct"></span> and Q4_K_M in <span data-claim="decision/qwen35-2b/gguf/Q4_K_M/tau2/hallucinated_tool" data-format="pct"></span>; at
+    4B and 9B the matched pair made none (descriptive).</p>
+  <figure id="fig11" class="wide">
+    <div data-figure="composition"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 11.</b> What kind of mistake each broken item was. Each bar is one file; its length is
+      split by the share of its broken items (the original solved them, the file did not) that each kind of mistake
+      accounts for. The number at the right is how many items broke. The “run again” rows are the originals against
+      their own second run, on the noise-floor half of the items: the mix that chance alone produces. All benchmarks
+      pooled; descriptive.</figcaption>
+  </figure>
+
+  <h3 id="res-length"><span class="sn">5.6</span>Longer conversations (H4)</h3>
+  <p><b>H4: not supported.</b> The format gap did not grow as StateCarry conversations got longer (4k to 64k tokens; 4k to 32k at 9B). Each time the length doubled, the gap changed by <span data-claim="H4/2B" data-format="slope" data-ci="true"></span> at 2B,
+    <span data-claim="H4/4B" data-format="slope" data-ci="true"></span> at 4B and
+    <span data-claim="H4/9B" data-format="slope" data-ci="true"></span> at 9B. Without the 4k bucket, whose layout
+    differs, the slopes stay near zero (at 4B,
+    <span data-claim="H4/4B/without_4k" data-format="slope" data-ci="true"></span>). Figure 12 shows why: the scores
+    of all four files move together from one length to the next.</p>
+  <figure id="fig12" class="wide">
+    <div class="legend">
+      <span><i class="sw gguf"></i>GGUF</span>
+      <span><i class="sw mlx"></i>MLX</span>
+      <span><i class="sw dash"></i>original</span>
+      <span><i class="sw solid"></i>4-bit matched file</span>
+    </div>
+    <div data-figure="context"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 12.</b> StateCarry score by conversation length, 30 tasks per length and file. Dashed:
+      each runtime’s original; solid: the matched 4-bit file. The line under each title gives H4’s verdict and the
+      slope of the format gap per doubling of length.</figcaption>
+  </figure>
+
+  <h3 id="res-size"><span class="sn">5.7</span>Model size (H5)</h3>
+  <p><b>H5: not supported.</b> Damage did not fall steadily from 2B to 4B to 9B. In both formats the 4B lost least
+    (Figure 13): <span data-claim="H5/damage/gguf/4B" data-format="ppSize"></span> for the GGUF file and
+    <span data-claim="H5/damage/mlx/4B" data-format="ppSize"></span> for the MLX file. The 9B lost about as much as
+    the 2B: the 2B-minus-9B difference is <span data-claim="H5/diff_2B_9B/gguf" data-format="pp" data-ci="true"></span>
+    for GGUF and <span data-claim="H5/diff_2B_9B/mlx" data-format="pp" data-ci="true"></span> for MLX.</p>
+  <figure id="fig13" class="wide">
+    <div data-figure="sizes"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 13.</b> Points lost by each matched 4-bit file against its own original, at each size, with
+      95% intervals. Items every size shares (BFCL and StateCarry, 4k to 32k), paired across sizes.</figcaption>
+  </figure>
+
+  <h3 id="res-frontier"><span class="sn">5.8</span>The bits, and the skill you test (exploratory)</h3>
+  <p><b>What did change the score was how many bits each weight kept.</b> Figure 14 follows the 4B down both formats’
+    bit-width curves. BFCL barely moves until the smallest files. StateCarry, which needs exact values carried
+    through a long chat, is the sensitive test. At about 5 bits per weight and above, both formats keep most of the
+    original’s StateCarry score: Q5_K_M kept
+    <span data-claim="retention/qwen35-4b/gguf/Q5_K_M/statecarry" data-format="ratio"></span> and MLX 5-bit
+    <span data-claim="retention/qwen35-4b/mlx/5bit/statecarry" data-format="ratio"></span>. Below that, scores fall
+    fast. MLX’s 3-bit file (<span data-claim="bpw/qwen35-4b/mlx/3bit-gs64" data-format="bpw"></span> bits per
+    weight) kept <span data-claim="retention/qwen35-4b/mlx/3bit-gs64/statecarry" data-format="ratio"></span> and mxfp4
+    (<span data-claim="bpw/qwen35-4b/mlx/mxfp4" data-format="bpw"></span>) kept
+    <span data-claim="retention/qwen35-4b/mlx/mxfp4/statecarry" data-format="ratio"></span>. GGUF’s only file in that
+    range is calibrated: Q3_K_M-imat (<span data-claim="bpw/qwen35-4b/gguf/Q3_K_M-imat" data-format="bpw"></span>)
+    kept <span data-claim="retention/qwen35-4b/gguf/Q3_K_M-imat/statecarry" data-format="ratio"></span>. Format
+    labels hide these sizes: at 4B, files sold as “4-bit” keep <span data-calc="fourBitRange"></span> bits per
+    weight, from mxfp4 to Q4_K_M. At equal real bits the two formats did not differ: comparing the curves every 0.25
+    bits per weight where both exist (Decision 16), the interval of the format difference included zero at
+    <span data-calc="curveNoDiff"></span> points, from <span data-calc="curveBpwRange"></span> bits per weight, on
+    BFCL and StateCarry (descriptive). The points lie along two smooth curves, so they are not independent, and each test leaned one way at every point: the MLX curve sat a little lower on StateCarry, the GGUF curve a little lower on BFCL. A small, test-specific format difference could hide inside the noise. The curves exist only at 4B. At 2B and 9B, with fewer files, more bits
+    did not always mean more kept: at 2B the GGUF Q4_K_M file (<span data-claim="bpw/qwen35-2b/gguf/Q4_K_M" data-format="bpw"></span> bits per weight) kept <span data-claim="retention/qwen35-2b/gguf/Q4_K_M/statecarry" data-format="ratio"></span> of its StateCarry score, against <span data-claim="retention/qwen35-2b/mlx/4bit-gs32/statecarry" data-format="ratio"></span> for MLX 4bit-gs32 (<span data-claim="bpw/qwen35-2b/mlx/4bit-gs32" data-format="bpw"></span>) and <span data-claim="retention/qwen35-2b/mlx/4bit-gs64/statecarry" data-format="ratio"></span> for 4bit-gs64 (<span data-claim="bpw/qwen35-2b/mlx/4bit-gs64" data-format="bpw"></span>). The float32
+    head arm made no difference: its scores matched plain 4bit-gs64 exactly on StateCarry
+    (<span data-claim="contrast/fp32head_minus_4bit-gs64/4B/statecarry" data-format="pp"></span>), so MLX’s 16-bit
+    output logits (Section 3.4) are not what costs skill.</p>
+  <p><b>Which skill you test matters as much as the bits.</b> The three common plain 4-bit files at 4B (GGUF
+    Q4_K_M, MLX 4bit-gs32 and 4bit-gs64) kept
+    <span data-calc="bfclPlainRange"></span> of the original’s BFCL score: on function calling they look
+    undamaged. The same files kept <span data-claim="retention/qwen35-4b/gguf/Q4_K_M/statecarry" data-format="ratio" data-ci="true"></span>
+    (Q4_K_M), <span data-claim="retention/qwen35-4b/mlx/4bit-gs32/statecarry" data-format="ratio" data-ci="true"></span>
+    (4bit-gs32) and <span data-claim="retention/qwen35-4b/mlx/4bit-gs64/statecarry" data-format="ratio" data-ci="true"></span>
+    (4bit-gs64) of its StateCarry score; the last two intervals leave out 100%. A function-calling test alone misses the
+    kind of damage that shows up when an agent must carry exact values through a long conversation. This comparison
+    is descriptive, and 4bit-gs64 is a secondary file, so its interval is exploratory.</p>
+  <figure id="fig14" class="wide">
+    <div class="legend">
+      <span><i class="sw gguf"></i>GGUF</span>
+      <span><i class="sw mlx"></i>MLX</span>
+      <span><i class="sw square"></i>uncompressed reference</span>
+      <span><i class="sw dot"></i>ringed: the matched pair</span>
+      <span><i class="sw band"></i>reference ± noise floor</span>
+    </div>
+    <div data-figure="frontier"><p class="muted small">Loading…</p></div>
+    <figcaption><b>Figure 14.</b> Score against measured bits per weight, Qwen3.5-4B. One line per format, with 95%
+      bootstrap intervals. The shaded band is each runtime’s reference score ± the single-configuration noise floor; a
+      file inside it cannot be told apart from its reference. The ringed dots are the matched pair. Exploratory: the
+      curve is not part of a registered test.</figcaption>
+  </figure>
+
+  <h3 id="res-cost"><span class="sn">5.9</span>Size, memory and speed (descriptive)</h3>
+  <p><b>At matched size, MLX was faster (descriptive).</b> The files differ in practical cost (Table 9). The 4B
+    MLX 4bit-gs32 file generated a median
+    <span data-claim="cost/decode_tps/qwen35-4b/mlx/4bit-gs32/bfcl/median" data-format="tps"></span> tokens per
+    second on BFCL, the GGUF Q4_K_M file
+    <span data-claim="cost/decode_tps/qwen35-4b/gguf/Q4_K_M/bfcl/median" data-format="tps"></span>, and it read
+    prompts <span data-calc="prefillGain4B"></span> faster. Across every size and benchmark, the MLX file of the
+    matched pair generated <span data-calc="decodeGainRange"></span> faster and read
+    <span data-calc="prefillGainRange"></span> faster (Table 10). Agents send long prompts on every turn, so reading
+    speed counts. Peak memory is not a like-for-like comparison: llama.cpp reserves its cache for the whole context
+    window at start, MLX grows it as needed.</p>
+  <p class="tcap"><b>Table 9.</b> Cost of the tier-1 files: size on disk, peak memory, and writing speed (median
+    tokens per second while generating, on the BFCL items).</p>
+  <div class="wide-block" data-figure="cost"><p class="muted small">Loading…</p></div>
+  <p class="tcap"><b>Table 10.</b> Speed of the matched pair at every size and benchmark: median tokens per second
+    while generating (with quartiles) and while reading the prompt (descriptive).</p>
+  <div class="wide-block" data-figure="speed"><p class="muted small">Loading…</p></div>
+
+  <h3 id="res-noise"><span class="sn">5.10</span>How much a second run changes (descriptive)</h3>
+  <p><b>Luck changes almost as many outcomes as compression.</b> Running an unchanged original a second time, with a
+    new random seed, changed the outcome of <span data-calc="rerunRange"></span> of BFCL items. Compressing the same
+    model to 4 bits changed <span data-calc="quantFlipRange"></span> (Table 11). On tests like these, a single-run
+    gap of a few points can be luck. This is why every gap in this study had to
+    clear a measured noise floor, and why each benchmark’s floor is several points wide.</p>
+  <p class="builders">“Changed” counts items that went from solved to failed or back. The re-run rate is each BF16
+    reference against its own seed-1 run, on the seeded noise-floor half of the items; the 4-bit rate is each
+    matched file against its reference, on all items. Only the 2B and 4B have a second run.</p>
+  <p class="tcap"><b>Table 11.</b> Share of items whose outcome changed: an original run twice, and a matched 4-bit
+    file against its original (descriptive).</p>
+  <div class="wide-block" data-figure="flips"><p class="muted small">Loading…</p></div>
+
+  <h3 id="res-records"><span class="sn">5.11</span>Real records</h3>
+  <p>Averages hide what a failure looks like, so Figure 5 (Section 3.3) now shows what every file answered on each
+    of its real items. Two things stand out. The originals fail too: on the StateCarry item, every original used the
+    assignee that had been swapped away. And outcomes flip in both directions: on the BFCL item where no tool fits,
+    the 2B originals called the wrong tool while the 2B GGUF Q4_K_M file correctly called nothing. Figure 15 shows
+    two items where the matched pair disagreed at 4B, one each way. Both slips are the classic StateCarry trap: an
+    overwritten seat number, and another record’s ticket number.</p>
+  <figure id="fig15" class="wide">
+    <div data-paper="slips"><p class="muted small">Loading the records…</p></div>
+    <figcaption><b>Figure 15.</b> Two real slips at 4B, word for word from the traces. (a) Both MLX 4-bit files used
+      the seat the passenger had since changed; the originals and GGUF Q4_K_M used the current one. (b) GGUF Q4_K_M
+      and MLX 4bit-gs64 used the ticket number of a different ticket; MLX 4bit-gs32 got it right. Highlights as in
+      Figure 5. Chosen after the analysis to illustrate; two items prove nothing on their own, and the rates are in
+      Figure 9. Copied by <code>tools/answers.py</code>.</figcaption>
+  </figure>
+
+  <h3 id="res-lead"><span class="sn">5.12</span>A lead: small models in long chats (exploratory)</h3>
+  <p><b>A pattern for a follow-up study, not a result.</b> On τ²-bench at 2B, the MLX 4-bit files broke the tool-call
+    format far more often than Q4_K_M did: in
+    <span data-claim="decision/qwen35-2b/mlx/4bit-gs32/tau2/malformed" data-format="pct" data-ci="true"></span> of
+    conversations for 4bit-gs32 and
+    <span data-claim="decision/qwen35-2b/mlx/4bit-gs64/tau2/malformed" data-format="pct" data-ci="true"></span> for
+    4bit-gs64, against
+    <span data-claim="decision/qwen35-2b/gguf/Q4_K_M/tau2/malformed" data-format="pct" data-ci="true"></span> for
+    Q4_K_M and <span data-claim="decision/qwen35-2b/mlx/bf16/tau2/malformed" data-format="pct"></span> for the MLX
+    original. They also got stuck repeating themselves more often
+    (<span data-claim="decision/qwen35-2b/mlx/4bit-gs32/tau2/loop" data-format="pct"></span> and
+    <span data-claim="decision/qwen35-2b/mlx/4bit-gs64/tau2/loop" data-format="pct"></span>, against
+    <span data-claim="decision/qwen35-2b/gguf/Q4_K_M/tau2/loop" data-format="pct"></span>). At 4B the pattern is gone:
+    the 4bit-gs32 file broke the format in
+    <span data-claim="decision/qwen35-4b/mlx/4bit-gs32/tau2/malformed" data-format="pct"></span> of conversations.
+    The decision metrics are exploratory in the pre-registration, this pattern was noticed after the data, and the
+    registered τ²-bench format test at 2B did not find a gap (Section 5.3). We report it so that a follow-up study can
+    test it.</p>
+</section>
+
+<!-- ================================================================== 6 -->
+<section id="discussion">
+  <h2><span class="sn">6</span>Discussion</h2>
+  <p>The findings follow one order on every page of this study: the registered answer first, then what does change an
+    agent, then what it means for the reader. Section 7 turns them into advice.</p>
+  <h3 id="disc-answer"><span class="sn">6.1</span>Same size, no format gap we could find</h3>
+  <p>The format is not the choice that matters. At the same measured size, we found no difference beyond run-to-run noise
+    between a GGUF file in llama.cpp and an MLX file in MLX, at three model sizes and on three kinds of task (Section
+    5.3), and the two runtimes agreed within noise before any compression (Section 5.2). A null result has limits: the
+    study rules out large format gaps, not small ones (Section 8). The closest call, the 9B’s StateCarry gap, failed
+    the Holm correction but would have cleared the 4B’s smaller noise floor (Section 5.3). On BFCL, where the intervals are narrowest, they rule out an MLX
+    penalty larger than <span data-calc="ciHi" data-of="H1/2B/bfcl" data-format="pp"></span> at 2B,
+    <span data-calc="ciHi" data-of="H1/4B/bfcl" data-format="pp"></span> at 4B and
+    <span data-calc="ciHi" data-of="H1/9B/bfcl" data-format="pp"></span> at 9B. All of this holds for one Mac, one
+    model family and the pinned runtime versions; we make no claim about other models, machines or versions.</p>
+  <h3 id="disc-bits"><span class="sn">6.2</span>It’s the bits, and the skill you test</h3>
+  <p>What changed an agent was how many bits each weight kept. The “4-bit” label covers files from
+    <span data-calc="fourBitRange"></span> real bits per weight at 4B (Section 5.8), so a comparison of two “4-bit”
+    files can be a comparison of sizes rather than formats. At equal real bits, the formats did not differ: along the
+    4B bit-width curves, the interval of the format difference included zero at <span data-calc="curveNoDiff"></span>
+    points, from <span data-calc="curveBpwRange"></span> bits per weight (descriptive, Section 5.8). Two cautions:
+    those points are not independent and each test leaned one way, and the curves exist only at 4B; at 2B, the larger
+    file of the matched pair kept less long-chat memory (Section 5.8). MLX’s default 4-bit recipe (groups of 64) keeps
+    <span data-calc="bpwGap4B"></span> fewer bits per weight than the matched one; on StateCarry it lost more than
+    Q4_K_M at 4B and 9B but less at 2B (exploratory, Section 5.3). Which skill is tested matters as much. The three common
+    plain 4-bit files kept their function calling but lost long-chat memory (Section 5.8): function-calling tests alone miss this
+    kind of damage, which shows up only when exact values must survive a long conversation.</p>
+  <h3 id="disc-calib"><span class="sn">6.3</span>Careful shrinking</h3>
+  <p>Calibrated files came out ahead of plain files of the same size in every comparison we can make
+    (<span data-calc="calibWins"></span>, Section 5.4). Each single difference is within noise, so we read the
+    direction, not any one gap. At the same size on disk, a calibrated file is the better default in our data; whether
+    the advantage holds for other models or other calibration data is untested.</p>
+  <h3 id="disc-speed"><span class="sn">6.4</span>Speed, and how much luck moves a score</h3>
+  <p>MLX generated and read faster at every size (Section 5.9). Because we found no quality difference at matched
+    size, that speed came with no measured quality cost for anyone whose app runs MLX. Luck, meanwhile, moves outcomes
+    almost as much as compression: an unchanged model run twice changed the outcome of
+    <span data-calc="rerunRange"></span> of function-calling items (Section 5.10). On tests like these, a single-run
+    gap of a few points can be luck; this study’s noise floors exist for that reason.</p>
+  <h3 id="disc-fail"><span class="sn">6.5</span>How the agents failed (exploratory)</h3>
+  <p>When the agents failed, they rarely called the wrong tool. Most often they called the right tool with a wrong
+    value, often an old one from earlier in the chat (Section 5.5, Figure 15). Both formats and the uncompressed
+    originals failed this way, so compression made these slips more frequent without making new kinds. One pattern
+    did differ by format: at 2B on τ²-bench, the MLX 4-bit files broke the tool-call format more often than Q4_K_M
+    (Section 5.12). It vanished at 4B, it was found after the data, and we report it only as a lead. The registered
+    token-level test points the same way about size, not about format: at 2B, compression changed decision tokens
+    more than prose in both formats (H3, Section 5.5). It does not single out MLX.</p>
+  <h3 id="disc-related"><span class="sn">6.6</span>Against the related work</h3>
+  <p>Two more registered answers bear on public claims. The format gap did not grow with conversation length (H4,
+    Section 5.6), and bigger was not steadily safer: the 4B lost least in both formats (H5, Section 5.7).</p>
+  <p>The null result agrees with the closest earlier study on Apple Silicon, which found format differences within
+    noise on instruction following <a class="cite" href="#ref-4">[4]</a>, and extends it to agent tasks. It does not
+    support the public claim that MLX’s 4-bit format breaks long-context agent work
+    <a class="cite" href="#ref-8">[8]</a>: at matched size the gap did not grow with length (H4). The claim may come
+    from comparing MLX’s smaller default file with Q4_K_M, where we too saw larger StateCarry losses at 4B and 9B
+    (exploratory, Section 5.3). Earlier reports of hallucinated tool calls rising at 4 bits
+    <a class="cite" href="#ref-1">[1]</a> are echoed only at 2B: on τ²-bench, the MLX 4-bit files there sometimes called a
+    tool that does not exist, Q4_K_M never did, and at 4B and 9B the matched pair never did (Section 5.5). As in <a class="cite" href="#ref-7">[7]</a>, which items fail is unstable: the two
+    formats broke different items at similar rates (Section 5.10; Figure 15 shows two).</p>
+  <h3 id="disc-why"><span class="sn">6.7</span>Why no gap?</h3>
+  <p>Figure 1 shows that the two files really do store different numbers: many weights land on different values.
+    The model’s behaviour changes too, item by item. But the changes look alike in size and in kind: compression
+    adds the same kind of slip that chance produces (Figure 11), and both recipes, at about five bits per weight,
+    add about as many. Inside the model the picture is the same: where compression hit decision tokens harder than
+    prose, it did so in both formats at 2B, and the difference between the formats’ D included zero at every size
+    (Section 5.5).</p>
+</section>
+
+<!-- ================================================================== 7 -->
+<section id="practice">
+  <h2><span class="sn">7</span>What this means in practice</h2>
+  <p>Each row is a kind of reader and what they can do with the findings. Every row points back to the discussion it
+    rests on, and none claims a saving in money or time that the study did not measure.</p>
+  <p class="builders">Scope for every row: one Mac (M5 Pro, 24 GB), Qwen3.5 at 2B, 4B and 9B, pinned runtime
+    versions. Only the format comparison is a registered test; the rest are measurements from these runs.</p>
+  <div class="table-wrap wide-block">
+    <table class="practice">
+      <caption><b>Table 12.</b> Who the findings matter to, and what they can do.</caption>
+      <thead><tr><th scope="col">Reader</th><th scope="col">What it means for them</th><th scope="col">Rests on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A business running AI privately on Macs <span class="note">clinics, law firms, field teams, support desks</span></th>
+          <td>A calibrated 4B file of about five real bits takes <span data-calc="diskCal4B"></span> on disk and kept
+            almost all its skill on our function-calling and memory tests (it was not run on τ²-bench). It runs on the
+            laptop itself, using about <span data-claim="cost/peak_mem_gb/qwen35-4b/mlx/dwq-4bit-gs32" data-format="gb"></span> GB of memory at its peak in MLX. Use MLX for speed. Before
+            trusting it, test it on long, multi-step tasks like yours, more than once.</td>
+          <td><a href="#disc-bits">6.2</a> <a href="#disc-calib">6.3</a> <a href="#disc-speed">6.4</a></td></tr>
+        <tr><th scope="row">App makers <span class="note">LM Studio, Ollama, anyone shipping a model picker</span></th>
+          <td>Show real bits per weight, not “4-bit”. Offer calibrated files first. For agent use, aim for about five
+            real bits or more, calibrated where you can: in our 4B runs, <span data-calc="scWorstThree"></span>.</td>
+          <td><a href="#disc-bits">6.2</a> <a href="#disc-calib">6.3</a></td></tr>
+        <tr><th scope="row">Model publishers <span class="note">mlx-community, bartowski, unsloth</span></th>
+          <td>Publish the measured bits per weight beside every file, and ship calibrated variants.</td>
+          <td><a href="#disc-bits">6.2</a> <a href="#disc-calib">6.3</a></td></tr>
+        <tr><th scope="row">Benchmark makers and researchers</th>
+          <td>Function-calling tests alone miss damage to state, and single runs sit inside the noise. The pre-registration,
+            hash-chained traces and one-command verify (Section 10) are a template anyone can copy.</td>
+          <td><a href="#disc-bits">6.2</a> <a href="#disc-speed">6.4</a></td></tr>
+        <tr><th scope="row">Everyday Mac users</th>
+          <td>Pick a file by its real size, not its label. In our runs, the commonest slip was the right tool with a wrong value,
+            often an old one from earlier in the chat, like a seat number changed halfway through.</td>
+          <td><a href="#disc-bits">6.2</a> <a href="#disc-fail">6.5</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="practice-file"><span class="sn">7.1</span>Which file should I use?</h3>
+  <p>Table 13 lists every Qwen3.5-4B file we tested, by real size. The calibrated files of about five real bits could not
+    be told apart from the original on either test, in <span data-calc="diskCal4B"></span> on disk, and the MLX ones were
+    faster. “≈ original” marks a score whose 95% interval includes 100%, so it cannot be told apart from the original; an unmarked score is measurably below the
+    original. GGUF Q4_K_M and MLX 4bit-gs32 are the registered pair: the test found no format difference between them,
+    so they are a tie with each other.</p>
+  <p class="builders">Retention is a file’s score over its own runtime’s BF16 score, with a 95% paired bootstrap
+    interval; speed is the median decode rate on the BFCL items; disk size is the sum of the file’s manifest
+    (1 GB = 10<sup>9</sup> bytes). Every row except the registered pair is a secondary file, exploratory in the
+    pre-registration, with an unadjusted interval.</p>
+  <p class="tcap"><b>Table 13.</b> Every Qwen3.5-4B file by real size: bits per weight, size on disk, the share of the
+    original’s score kept on BFCL and StateCarry, and writing speed.</p>
+  <div class="wide-block" data-figure="files"><p class="muted small">Loading…</p></div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section id="limitations">
+  <h2><span class="sn">8</span>Limitations</h2>
+  <p>Known before the main runs, from the pre-registration:</p>
+  <ul>
+    <li><b>One machine.</b> Every number comes from one MacBook M5 Pro (24 GB) with pinned runtime versions. Other chips, memory sizes or versions may differ.</li>
+    <li><b>One model family.</b> Qwen3.5 at three sizes, a hybrid architecture with linear-attention layers. Pure-transformer models may respond to quantization differently.</li>
+    <li><b>One sampled run per configuration.</b> Inference is over items; the noise floor comes from a second run of the 2B and 4B references only, on half the items, so the floors are wide: they make a gap harder to count, which favours a “no difference” answer.</li>
+    <li><b>The 9B.</b> Its reference is the 8-bit file, because BF16 does not fit; it has no noise-floor run (it borrows the larger of the 2B and 4B floors), no τ²-bench and no calibrated pair; its StateCarry runs to 32k tokens.</li>
+    <li><b>τ²-bench.</b> Scoring is judge-free, and the natural-language assertions on 40 of 114 retail tasks are skipped, so the scores are not comparable with the public leaderboard. The user simulator is an API model: its own nondeterminism enters the first time a conversation prefix is seen.</li>
+    <li><b>Calibration data.</b> imatrix and DWQ use general chat data (tulu-3) with no tool use, the same for both formats. This mirrors common community practice.</li>
+    <li><b>Thinking mode off.</b> The study measures the non-thinking mode only.</li>
+    <li><b>H4.</b> In the null calibration its interval was slightly too narrow: it left out zero in 6.0% of data sets with no true effect, rather than 5%. StateCarry’s 4k bucket also differs in layout, so H4 is shown with and without it.</li>
+  </ul>
+  <p>Found in the analysis:</p>
+  <ul>
+    <li><b>A null result is not proof of no effect.</b> The study can rule out large format gaps, not small ones. The
+      noise floors are several points wide, and on τ²-bench, with 40 to 60 tasks per size, they are very wide (at
+      4B, <span data-claim="H1/4B/tau2" data-field="floor" data-format="ppSize"></span>). A gap of a few points would
+      not have been detected.</li>
+    <li><b>Beyond the registered tests.</b> Bits per weight, retention of the secondary files, the calibration
+      direction, speed, flip rates, the kinds of failure and the 2B τ²-bench lead (Section 5.12) are measurements or
+      exploratory patterns. They carry unadjusted intervals and decide no hypothesis.</li>
+    <li><b>The bit-width curves.</b> They exist only at 4B. Their points are not independent, and on each test every
+      point leaned the same way. At 2B the larger GGUF file kept less long-chat memory than the smaller MLX files
+      (Section 5.8).</li>
+    <li><b>The 9B StateCarry hint.</b> Its interval leaves out zero before correction, and its noise floor is borrowed
+      from the 2B. It does not count by the registered rule, but a larger item set, or a second 9B run, could settle
+      it.</li>
+    <li><b>H3’s replay.</b> It covers a seeded quarter of the BFCL and τ²-bench items (BFCL only at 9B), replayed on
+      conversations the references produced, and the 9B borrows its noise floor. It measures where a file’s choices
+      change, not whether the change made the agent fail.</li>
+    <li><b>Speed under load.</b> A video render overlapped one run (the 4B fp32-head arm’s BFCL items) for about
+      twenty minutes, so that run’s speed figures are lower than they would otherwise be. Its scores are
+      unaffected.</li>
+    <li><b>Deviations.</b> Four changes were made after the freeze, each dated and justified before any comparison between files
+      was seen: a conversation past the context window counts as failed (5 Dec), an empty simulator reply is retried
+      (6 Dec), the τ²-bench cells ran last (7 Dec), and the verifier accepts the one untraced call of such a
+      conversation (12 Dec). While tracing the last fault, one category score of one run (4B GGUF BF16) was seen. See the <a href="preregistration.html#deviations">pre-registration page</a>.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== 9 -->
+<section id="conclusion">
+  <h2><span class="sn">9</span>Conclusion</h2>
+  <p>It is not the format; it is the bits. Compressed to the same measured size, the MLX and GGUF files of the same
+    Qwen3.5 checkpoint showed no difference as tool-using agents beyond run-to-run noise at 2B, 4B and 9B, on function
+    calling, customer service and long-conversation memory, and MLX ran them faster on this Mac. The study rules out
+    large format gaps, not small ones. What changed an agent was how many
+    bits each weight kept (most clearly at 4B, where we tested the most files), whether the file was calibrated, and which skill was tested: compression cost long-chat
+    memory that a function-calling test did not see. For people running agents on a Mac: pick the format your tools
+    support, and the faster one if you can; compare files by measured size, not by the “4-bit” label; prefer
+    calibrated files; and test the skill your agent needs, more than once.</p>
+</section>
+
+<!-- ================================================================== 9 -->
+<section id="reproduce">
+  <h2><span class="sn">10</span>Reproducibility</h2>
+  <p>Anyone can check that the rules came before the data. Once the dataset is published, anyone can also rebuild
+    every number from the raw records on an ordinary computer. Every result in this report is read by claim id from one file, <code>claims.json</code>; none is
+    typed by hand. Table 14 lists what makes each step checkable.</p>
+  <h3 id="repro-first"><span class="sn">10.1</span>Check that the design came first</h3>
+  <pre><code>git clone https://github.com/adarshmishra0004/format-parity
+cd format-parity
+git log -1 --format='%H %cI' prereg-v1   # the registration date
+sed -n 13p LEDGER.md                     # the first closed run, dated after it</code></pre>
+  <h3 id="repro-verify"><span class="sn">10.2</span>Check every published number (no GPU needed)</h3>
+  <p>Download the dataset (traces, scored items, manifests) into the repository, set up the study environment as in
+    the repository README, then run <code>formatparity verify</code>. It checks every hash chain and the ledger, rescores
+    every item from the raw traces, rebuilds <code>claims.json</code>, and reports any difference from the published
+    file. An empty diff means every number in this report follows from the traces.</p>
+  <p class="status-note"><b>Dataset.</b> The traces, scored items and manifests are not public yet. They will be
+    released with a DOI, and this section will then give the download step.</p>
+  <h3 id="repro-rerun"><span class="sn">10.3</span>Re-run the study</h3>
+  <p>This needs Apple Silicon with 24 GB of memory and the pinned runtimes. The repository README builds the
+    toolchain and the model files; then <code>formatparity run configs/study.yaml</code> runs every cell in tier order and
+    resumes after any interruption, and <code>formatparity replay</code> re-sends traced calls through a fresh proxy to
+    check that they give identical tokens. We ran that audit on the published traces
+    (<code>formatparity replay --sample <span data-replay="n_requested"></span> --seed <span data-replay="seed"></span>
+    --cover</code>): a random <span data-replay="share"></span> of all <span data-replay="calls"></span> traced model
+    calls, across all <span data-replay="closed_runs"></span> runs, re-sent through a fresh proxy.
+    <span data-replay="n_identical"></span> of <span data-replay="n_replayed"></span> gave the same tokens, word piece
+    for word piece; <span data-replay="n_different"></span> differed and <span data-replay="n_error"></span> failed.
+    All <span data-replay="replayable"></span> traced calls could be rebuilt from the traces.</p>
+  <div class="table-wrap wide">
+    <table class="booktabs">
+      <caption><b>Table 14.</b> How a reader can check every number.</caption>
+      <thead><tr><th>Mechanism</th><th>What it proves</th></tr></thead>
+      <tbody>
+        <tr><td>Frozen before data</td><td>The tag <code>prereg-v1</code> fixes the hypotheses, item lists and analysis code; its timestamp comes before the first main run.</td></tr>
+        <tr><td>Content hashes</td><td>sha256 of every model file, item list, prompt and config, kept in manifests.</td></tr>
+        <tr><td>Run manifests</td><td>Code commit, lockfile hash, runtime versions, macOS, chip, memory, power source, start and end time.</td></tr>
+        <tr><td>Hash-chained traces</td><td>Each trace event stores the hash of the one before it; each run’s final hash is recorded in the public run ledger (<code>LEDGER.md</code>).</td></tr>
+        <tr><td>Canary prompts</td><td>Fixed greedy prompts at the start and end of every session must be bit-identical, or the batch stops.</td></tr>
+        <tr><td>Replay audit</td><td>A random sample of calls is re-run after collection and must give identical tokens.</td></tr>
+        <tr><td><code>formatparity verify</code></td><td>Checks the hash chains, rescores every item from the traces, rebuilds <code>claims.json</code> and diffs it against the published one. The diff must be empty.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="booktabs plainrows">
+      <caption><b>Table 15.</b> Code and data.</caption>
+      <tbody>
+        <tr><th>Code</th><td><a href="https://github.com/adarshmishra0004/format-parity">github.com/adarshmishra0004/format-parity</a></td></tr>
+        <tr><th>Pre-registration</th><td><a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/PREREGISTRATION.md">PREREGISTRATION.md at <code>prereg-v1</code></a>, and a <a href="preregistration.html">summary</a></td></tr>
+        <tr><th>Every number</th><td><a href="data/claims.json"><code>claims.json</code></a></td></tr>
+        <tr><th>Run ledger</th><td><a href="https://github.com/adarshmishra0004/format-parity/blob/main/LEDGER.md"><code>LEDGER.md</code></a></td></tr>
+        <tr><th>Dataset</th><td class="muted">traces, scored items and manifests: to be released with a DOI</td></tr>
+        <tr><th>Cite</th><td>Mishra, A. (2026). <i>It’s Not the Format, It’s the Bits: MLX vs GGUF quantization for
+          local tool-using agents on Apple Silicon.</i> Pre-registered study.
+          github.com/adarshmishra0004/format-parity</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== references -->
+<!-- ================================================================== declarations -->
+<section id="declarations">
+  <h2>Declarations</h2>
+  <div class="table-wrap">
+    <table class="booktabs plainrows decl">
+      <caption><b>Table 16.</b> Author, funding, use of AI and licence.</caption>
+      <tbody>
+        <tr><th>Author</th><td>Adarsh Mishra, independent researcher. This is not work for, or on behalf of, any employer.</td></tr>
+        <tr><th>Funding</th><td>None. The author paid for everything: the Mac the study ran on and the Gemini API calls for
+          τ²-bench’s simulated customer. No grant, company or employer funded, sponsored or reviewed this work.</td></tr>
+        <tr><th>Competing interests</th><td>The author declares none.</td></tr>
+        <tr><th>Use of AI</th><td>Claude models from Anthropic (Opus and Sonnet, used through Claude Code) wrote most of
+          the study code, ran the pipeline under the author’s direction, and drafted this report, the site and the films.
+          The author set the question, approved the design and the pre-registration, checked the results and the
+          wording, and is responsible for all of it. No result number was written by an AI: each is read from
+          <code>claims.json</code>, which the frozen analysis code builds from the run records and
+          <code>formatparity verify</code> rebuilds. Inside the study, a pinned Gemini model (<code>gemini-3.5-flash-lite</code>,
+          Google) plays τ²-bench’s customer, as that benchmark requires; it judges nothing. The film voices come from
+          Kokoro, a text-to-speech model run on the same Mac.</td></tr>
+        <tr><th>Name</th><td>During the study this project was called “samebits”. The frozen pre-registration and the
+          code still use that name, and the command <code>samebits</code> still works. It has no link to SameBits
+          (samebits.com).</td></tr>
+        <tr><th>Licence</th><td>Text, figures, films and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          (credit Adarsh Mishra). Code: MIT. Benchmark items keep their own licences: BFCL (Apache 2.0) and τ²-bench (MIT).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref-1"><i>Flat Score, Amplified Failures: How the Error Budget Masks Damage in Quantized LLM Agents.</i> arXiv:2607.27275, 2026. <a href="https://arxiv.org/html/2607.27275v1">arxiv.org/html/2607.27275v1</a></li>
+    <li id="ref-2"><i>Which Decisions Low-Bit Quantization Breaks, and How to Predict Them.</i> arXiv:2608.06564, 2026. <a href="https://arxiv.org/html/2608.06564v2">arxiv.org/html/2608.06564v2</a></li>
+    <li id="ref-3"><i>Q4_K_M or Q5_K_M for agents? 19,200 paired results.</i> Hugging Face blog. <a href="https://huggingface.co/blog/pbhappliedsystems/q4-k-m-vs-q5-k-m-for-agents">huggingface.co/blog/pbhappliedsystems/q4-k-m-vs-q5-k-m-for-agents</a></li>
+    <li id="ref-4"><i>Evaluating the Applicability of LLM Inference Optimizations on Apple Silicon.</i> arXiv:2610.31479, 2026. <a href="https://arxiv.org/pdf/2610.31479v1">arxiv.org/pdf/2610.31479v1</a></li>
+    <li id="ref-5"><i>Choosing Quantized Code LLMs by File Size and Energy per Solved Task.</i> arXiv:2611.17605, 2026. <a href="https://arxiv.org/pdf/2611.17605">arxiv.org/pdf/2611.17605</a></li>
+    <li id="ref-6"><i>What Does a Harness Buy? Tokens, Mostly.</i> arXiv:2610.04433, 2026. <a href="https://arxiv.org/abs/2610.04433">arxiv.org/abs/2610.04433</a></li>
+    <li id="ref-7"><i>Quantization Thresholds Replicate, Failure Modes Do Not.</i> arXiv:2609.32042, 2026. <a href="https://arxiv.org/pdf/2609.32042">arxiv.org/pdf/2609.32042</a></li>
+    <li id="ref-8"><i>MLX affine 4-bit vs GGUF on long-context agent work.</i> GitHub issue, evanwtf/local-llm #855. <a href="https://github.com/evanwtf/local-llm/issues/855">github.com/evanwtf/local-llm/issues/855</a></li>
+    <li id="ref-9"><i>Berkeley Function Calling Leaderboard (BFCL), v4.</i> ShishirPatil/gorilla, commit <code>6ea5797</code>. <a href="https://github.com/ShishirPatil/gorilla">github.com/ShishirPatil/gorilla</a></li>
+    <li id="ref-10"><i>τ²-bench.</i> sierra-research/tau2-bench, commit <code>4f1d4e1</code>. <a href="https://github.com/sierra-research/tau2-bench">github.com/sierra-research/tau2-bench</a></li>
+  </ol>
+  <p class="muted small">The study’s full reading list, with notes, is
+    <a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/READING_LIST.md">in the repository</a>.</p>
+</section>
+
+<!-- ================================================================== appendix A -->
+<section id="app-setup" class="appendix">
+  <h2><span class="sn">A</span>Files, settings and run order</h2>
+  <h3 id="app-grid">Every file, with measured bits per weight</h3>
+  <div class="wide-block" data-figure="grid"><p class="muted small">Loading…</p></div>
+  <p class="muted small">T1–T4: the run tier. The bpw columns come from <code>claims.json</code>
+    (<code>bpw/&lt;config&gt;</code>).</p>
+
+  <h3 id="app-sampling">Sampling settings</h3>
+  <dl class="defs">
+    <dt>Sampler</dt><dd>Qwen3.5’s recommended non-thinking settings: temperature 0.7, top-k 20, top-p 0.8, min-p 0, applied in that order in both runtimes</dd>
+    <dt>Thinking</dt><dd>off (<code>enable_thinking=false</code>)</dd>
+    <dt>Penalties</dt><dd>presence_penalty is not applied: the two runtimes implement it differently</dd>
+    <dt>Runs</dt><dd>one sampled run per config (seed 0); more items rather than repeats. The per-request seed comes from (run seed, prompt), so every config gets the same seed for the same prompt.</dd>
+    <dt>Context</dt><dd>65,536 tokens for BFCL and τ²-bench; a conversation that would cross it ends there and is scored as failed (deviation of 2026-12-05)</dd>
+  </dl>
+
+  <h3 id="app-pipeline">What each part of the pipeline is</h3>
+  <dl class="defs">
+    <dt>Source</dt><dd>The pinned BF16 checkpoint of each Qwen3.5 size (2B, 4B, 9B).</dd>
+    <dt>GGUF side</dt><dd>llama.cpp <code>1715275</code>: <code>llama-quantize</code> and imatrix build the files; <code>llama-server</code> serves them.</dd>
+    <dt>MLX side</dt><dd>mlx 0.32.5 and mlx-lm 0.32.2: <code>mlx_lm convert</code> and DWQ build the files; they run in-process through <code>generate_step</code>.</dd>
+    <dt>formatparity proxy</dt><dd>Renders every prompt with the HF chat template and tokenizer and sends token IDs to both runtimes, which return token IDs. One sampler order (temperature → top-k → top-p), the same stop tokens, one shared tool-call parser, no constrained decoding, llama.cpp prompt cache off.</dd>
+    <dt>Benchmarks</dt><dd>BFCL v4, τ²-bench and StateCarry v2 talk to the proxy through a chat API.</dd>
+    <dt>Evidence</dt><dd>Every call → hash-chained trace → <code>items.parquet</code> (scoring) → <code>claims.json</code> (analysis) → paper, this site, dashboard. Data flows only in that direction.</dd>
+  </dl>
+
+  <h3 id="app-tiers">Run order, and what is cut if time runs out</h3>
+  <div class="table-wrap">
+    <table class="booktabs">
+      <caption><b>Table A1.</b> Tiers run in this order. If time runs out, later tiers are cut whole and the cut is
+        reported; items are never cut inside a tier.</caption>
+      <thead><tr><th>Tier</th><th>What</th><th>Benchmarks</th></tr></thead>
+      <tbody>
+        <tr><td><b>T1</b></td><td>Main question and size ladder: both references, Q4_K_M, 4bit-gs32 and 4bit-gs64 at every size</td><td>BFCL and StateCarry at every size; τ²-bench for the 2B and 4B</td></tr>
+        <tr><td><b>NF</b></td><td>Noise floor: a second run (seed 1) of the four 2B/4B references on a seeded half of the items</td><td>all three</td></tr>
+        <tr><td><b>T2</b></td><td>Calibration 2×2 and a second matched pair (Q4_K_M-imat, DWQ-gs32, IQ4_XS-imat, mixed_4_6), 2B and 4B</td><td>BFCL, StateCarry</td></tr>
+        <tr><td><b>T3</b></td><td>The 4B bit-width curve in both formats</td><td>BFCL, StateCarry</td></tr>
+        <tr><td><b>T4</b></td><td>4B, MLX 4bit-gs64 with the final norm and LM head in float32</td><td>BFCL, StateCarry</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== appendix B -->
+<section id="faq" class="appendix">
+  <h2><span class="sn">B</span>Common questions</h2>
+  <div class="faq">
+    <details>
+      <summary>I run models on my Mac. Does this tell me which file to download?</summary>
+      <p>In part. Compare files by their measured bits per weight, not the “4-bit” label. In our tests, files of
+        about five real bits or more, calibrated where possible, kept most of the 4B’s skill, and MLX ran faster.
+        Table 13 lists every 4B file we tested. We did not test Macs with different amounts of memory, so we make no
+        recommendation per Mac.</p>
+    </details>
+    <details>
+      <summary>Isn’t a compressed model always worse than the original?</summary>
+      <p>Rounding always changes the numbers. Whether it changes what the model <em>does</em>, and by how much,
+        depends on the task, and that is what this study measures. The question here is narrower: at the same size,
+        does it matter <em>which</em> format did the rounding?</p>
+    </details>
+    <details>
+      <summary>If both files come from the same model, why would they differ?</summary>
+      <p>They start from the same weights, but each format rounds them with its own recipe and runs them in its own
+        program. Two files with the same bit count can therefore hold slightly different numbers (Figure 1). Whether
+        those small differences add up to different behaviour is what this study tested: at the matched size, we
+        found no difference beyond run-to-run noise (Section 5.3).</p>
+    </details>
+    <details>
+      <summary>Why only Macs?</summary>
+      <p>MLX is built for <a class="term" href="#g-apple-silicon">Apple Silicon</a>, so a Mac is where both formats
+        run side by side on the same hardware. Every number comes from one MacBook (M5 Pro, 24 GB), which is also a
+        limitation: other machines may differ.</p>
+    </details>
+    <details>
+      <summary>What does “pre-registered” mean, and why should I care?</summary>
+      <p>The questions, the test items and the exact analysis code were published and frozen with a timestamp before
+        the main experiment ran. So the results cannot quietly change how they are judged, and a “no difference”
+        result is reported as prominently as a positive one. The <a href="preregistration.html">pre-registration
+        page</a> lists every rule and every later change.</p>
+    </details>
+    <details>
+      <summary>How can I check the numbers?</summary>
+      <p>Every result in this report is read by name from one data file, <code>claims.json</code>; none is typed in.
+        Anyone can rebuild that file from the raw records with one command and compare. See
+        <a href="#reproduce">Section 10</a>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================================================================== appendix C -->
+<section id="glossary" class="appendix">
+  <h2><span class="sn">C</span>Glossary</h2>
+  <p class="muted">Every dotted-underlined word in this report opens its entry here.</p>
+
+  <h3>Models and compression</h3>
+  <dl class="glossary">
+    <div id="g-weights"><dt>Weights <span>(parameters)</span></dt><dd>The numbers inside a model, learned in
+      training. A “4B” model has about 4 billion of them.</dd></div>
+    <div id="g-checkpoint"><dt>Checkpoint</dt><dd>One specific saved set of a model’s weights. Every file in this
+      study is made from the same pinned checkpoint of each model.</dd></div>
+    <div id="g-bit"><dt>Bit</dt><dd>The smallest unit of storage: a 0 or a 1. With n bits a number can take
+      2<sup>n</sup> different values, so 4 bits give 16 and 8 bits give 256.</dd></div>
+    <div id="g-bf16"><dt>BF16</dt><dd>A 16-bit number format. The original, uncompressed model files are stored in
+      it, and they are the references for the 2B and 4B models.</dd></div>
+    <div id="g-quantization"><dt>Quantization</dt><dd>Compressing a model by rounding its weights so each needs fewer
+      bits. Files get smaller and faster, at the cost of a small rounding error in every weight.</dd></div>
+    <div id="g-bpw"><dt>Bits per weight <span>(bpw)</span></dt><dd>The average storage per weight in a file,
+      counting the bookkeeping (scales, offsets) and any parts kept at higher precision. A “4-bit” file measures more
+      than 4, often close to 5. This study measures it from each file rather than trusting the label.</dd></div>
+    <div id="g-group-size"><dt>Group size <span>(gs32, gs64)</span></dt><dd>In MLX files, how many weights share one
+      scale and one offset. Smaller groups round more finely but need more bookkeeping, so the file is bigger.</dd></div>
+    <div id="g-gguf"><dt>GGUF</dt><dd>The model file format of llama.cpp, used by apps such as Ollama and LM Studio.
+      Q4_K_M is one of its 4-bit recipes.</dd></div>
+    <div id="g-mlx"><dt>MLX</dt><dd>Apple’s open-source machine-learning framework for Apple Silicon, with its own
+      model format. 4bit-gs32 means 4 bits per weight in groups of 32.</dd></div>
+    <div id="g-runtime"><dt>Runtime</dt><dd>The program that loads a model file and runs it: llama.cpp for GGUF,
+      mlx-lm for MLX.</dd></div>
+    <div id="g-calibration"><dt>Calibration <span>(imatrix, DWQ)</span></dt><dd>An extra compression step that runs
+      sample text through the model to learn which weights matter most, then rounds those more carefully. imatrix is
+      the GGUF method, DWQ the MLX one.</dd></div>
+    <div id="g-apple-silicon"><dt>Apple Silicon and unified memory</dt><dd>Apple’s own chips (M1 to M5). Processor
+      and graphics share one pool of memory, which sets the largest model a Mac can run: 24 GB on the study
+      machine.</dd></div>
+  </dl>
+
+  <h3>Agents and tests</h3>
+  <dl class="glossary">
+    <div id="g-token"><dt>Token</dt><dd>A piece of text, often part of a word. Models read and write text one token
+      at a time.</dd></div>
+    <div id="g-agent"><dt>Agent</dt><dd>A model that does a task by calling tools (functions, databases, other
+      programs), reading the results and deciding what to do next, often over many turns.</dd></div>
+    <div id="g-tool-call"><dt>Tool call</dt><dd>A structured request from the model to run a tool: the tool’s name
+      plus its arguments, usually written as JSON.</dd></div>
+    <div id="g-benchmark"><dt>Benchmark</dt><dd>A fixed set of tasks with known right answers, used to score
+      models the same way every time.</dd></div>
+    <div id="g-reference"><dt>Reference</dt><dd>The least-compressed file of a model in a given runtime: BF16 for
+      the 2B and 4B, 8-bit for the 9B. Every compressed file is compared with the reference in its own runtime.</dd></div>
+    <div id="g-damage"><dt>Damage</dt><dd>The reference’s score minus a compressed file’s score, in the same
+      runtime: what compression cost.</dd></div>
+    <div id="g-matched-pair"><dt>Matched pair</dt><dd>One GGUF file and one MLX file whose measured bits per weight
+      are closest: GGUF Q4_K_M and MLX 4bit-gs32.</dd></div>
+    <div id="g-format-effect"><dt>Format effect</dt><dd>The MLX file’s damage minus the GGUF file’s damage, at the
+      matched pair. Above zero, the MLX file lost more; below zero, the GGUF file did.</dd></div>
+    <div id="g-teacher-forcing"><dt>Teacher forcing</dt><dd>Replaying a conversation the original model had through
+      a compressed model, one token at a time, to find each spot where the compressed model would have chosen a
+      different token.</dd></div>
+  </dl>
+
+  <h3>Statistics</h3>
+  <dl class="glossary">
+    <div id="g-pp"><dt>Percentage points <span>(pp)</span></dt><dd>The difference between two percentages. Going
+      from 60% to 55% is a drop of 5 percentage points.</dd></div>
+    <div id="g-noise-floor"><dt>Noise floor</dt><dd>How much a score moves by chance alone, measured by running the
+      same reference twice with different random seeds. A smaller difference does not count.</dd></div>
+    <div id="g-ci"><dt>Confidence interval <span>(95% CI)</span></dt><dd>The range of values the data are
+      consistent with. If a difference’s interval includes zero, the data cannot rule out “no difference”.</dd></div>
+    <div id="g-holm"><dt>p-value and Holm correction</dt><dd>A p-value says how surprising a result would be if
+      there were no real difference. Testing many things at once makes a lucky result more likely, so the Holm
+      correction raises each p-value to keep the chance of any false alarm across the core tests at 5%.</dd></div>
+    <div id="g-prereg"><dt>Pre-registration</dt><dd>Publishing the hypotheses, the test items and the analysis plan
+      before collecting the data, so the results cannot steer how they are judged.</dd></div>
+  </dl>
+</section>
+</article>
+
+<section id="pass" class="pass-r">
+  <h2>Pass it on</h2>
+  <p>If this was useful, share it, tell the author what you think, or star the code.</p>
+  <div data-pass></div>
+</section>
+</main>
+
+<footer>
+  <p>Every result number in this report is read from <code>claims.json</code> by claim id; none is typed by hand.
+    Design facts (models, versions, item counts, rules) are quoted from the frozen pre-registration. Figure 1 and
+    Figure 5 show real study inputs (weights and benchmark items), and Figures 5 and 15 real model answers copied
+    from the scored runs, all cut from the study’s files by scripts in <code>site/publication/tools/</code>. The
+    numbers in the interactive scenes of Sections 2 to 4 are made up, and say so; none is a result.</p>
+  <p>An independent, self-funded study, written with help from Claude (Anthropic). Text CC BY 4.0, code MIT.
+    See <a href="#declarations">Declarations</a>.</p>
+  <div class="audit" data-audit></div>
+</footer>
+</body>
+</html>

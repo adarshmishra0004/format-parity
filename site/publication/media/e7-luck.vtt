@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:02.632
+Luck, or a real difference?
+
+00:00:02.652 --> 00:00:06.025
+Flip a coin 10 times, and you might get 6 heads.
+
+00:00:06.045 --> 00:00:09.050
+Flip it 10 more times, and you might get 4.
+
+00:00:09.070 --> 00:00:10.986
+Same coin, same hand.
+
+00:00:11.006 --> 00:00:12.603
+The gap is just luck.
+
+00:00:14.273 --> 00:00:17.118
+An agent carries a little luck inside it, too.
+
+00:00:17.138 --> 00:00:19.231
+Whenever it chooses its next word,
+
+00:00:19.251 --> 00:00:22.791
+it makes a small random choice among the likely ones.
+
+00:00:22.811 --> 00:00:24.566
+So the same model, run twice,
+
+00:00:24.586 --> 00:00:26.572
+can score a bit differently.
+
+00:00:28.341 --> 00:00:30.308
+So we measure the luck itself.
+
+00:00:30.328 --> 00:00:33.309
+We run the 4 full-size models a second time,
+
+00:00:33.329 --> 00:00:36.669
+with new random draws, on half of the questions.
+
+00:00:36.689 --> 00:00:39.606
+Then we see how far apart the two scores land.
+
+00:00:41.476 --> 00:00:43.570
+That gap is called the noise floor:
+
+00:00:43.590 --> 00:00:46.269
+how much a score can move by luck alone.
+
+00:00:47.939 --> 00:00:50.279
+A difference between two packings only
+
+00:00:50.299 --> 00:00:52.878
+counts if it lands outside that band.
+
+00:00:52.898 --> 00:00:55.219
+Inside it, the difference could be luck.
+
+00:00:58.089 --> 00:00:59.755
+And there's a second check.
+
+00:00:59.775 --> 00:01:03.287
+We re-draw the questions 10,000 times, and almost
+
+00:01:03.307 --> 00:01:06.727
+every re-draw must land on the same side of zero.
+
+00:01:08.598 --> 00:01:11.937
+A difference that misses either check is still reported,
+
+00:01:11.957 --> 00:01:14.526
+plainly, as no difference beyond luck.
+
+00:01:16.596 --> 00:01:18.781
+Next time: calling our shot.
+
+00:01:18.801 --> 00:01:21.085
+How do you show the rules came first?

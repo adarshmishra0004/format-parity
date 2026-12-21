@@ -1,0 +1,1823 @@
+{
+ "about": "What each configuration answered on a few real items, copied by tools/answers.py from the scored seed-0 runs: pass or fail and the checker's labels from results.jsonl, the model's parsed calls from the trace. Records shown as examples; every statistic comes from claims.json.",
+ "sources": {
+  "qwen35-2b/gguf/BF16|bfcl": {
+   "run_id": "20261207T012349-qwen35-2b_gguf_BF16-s0-bfcl",
+   "results_sha256": "86d301b76532e939e5ccfb8b17ce04a7bb5ec24a5ead0d2b7c3bd358c460ebae",
+   "trace_sha256": "90e4f8b3107dda009eca6c9157a21735e29e0a3519a38cbf64a48ac86c1af87d"
+  },
+  "qwen35-2b/gguf/BF16|statecarry": {
+   "run_id": "20261207T022333-qwen35-2b_gguf_BF16-s0-statecarry",
+   "results_sha256": "d29d7da41d95af389298f5c7268531bb609dfe2cb2db2d953762e0ea9cae9f52",
+   "trace_sha256": "a8ec8725a595f26f0b5e1b898634158a334ba99dd14b8343423563079a791ab9"
+  },
+  "qwen35-2b/gguf/BF16|tau2": {
+   "run_id": "20261212T174402-qwen35-2b_gguf_BF16-s0-tau2",
+   "results_sha256": "ec2635e8ef28026c42a1b26426bcfaea3e8deec72ab3cae7460d1b0f0b224186",
+   "trace_sha256": "f74d8de30a0d4809c962d0c53fe34b5a7dca5dc5902bda5797cbeb7710ea8214"
+  },
+  "qwen35-2b/gguf/Q4_K_M|bfcl": {
+   "run_id": "20261207T034613-qwen35-2b_gguf_Q4_K_M-s0-bfcl",
+   "results_sha256": "3cb1b98c5f8a16c32c615321d7209cd03d21edd9188235ebf615ee3c42b7765e",
+   "trace_sha256": "37df780aa6670f196dc1da60821358d4fe440167c2e25b8cc5c9dca616122bd9"
+  },
+  "qwen35-2b/gguf/Q4_K_M|statecarry": {
+   "run_id": "20261207T042708-qwen35-2b_gguf_Q4_K_M-s0-statecarry",
+   "results_sha256": "87b464ea4dea0a08dea02ed5384a2c0a37ab104d02a7f28e489b75a595098e6a",
+   "trace_sha256": "75a1a2500429de2b88bb428764e4eb0e060ea890be2f716097951e7208125b9d"
+  },
+  "qwen35-2b/gguf/Q4_K_M|tau2": {
+   "run_id": "20261212T202906-qwen35-2b_gguf_Q4_K_M-s0-tau2",
+   "results_sha256": "1104c3ef3a9a2a0503cfb4aa2d53a62f34a8ec400aa4657e31d20c7ec180e521",
+   "trace_sha256": "a5f144d337b538605c23ddc37a235c48c3d18e53c2aad31d754eb61b88d67a93"
+  },
+  "qwen35-2b/mlx/4bit-gs32|bfcl": {
+   "run_id": "20261207T135559-qwen35-2b_mlx_4bit-gs32-s0-bfcl",
+   "results_sha256": "cded13fe00dfa9c135998f96e43b0d3d06633eb0b7ec9487c8a8a30bf1b3c951",
+   "trace_sha256": "3866c86aa7dd880add18f05a1eb41eee516758cc9f2f227248b20b23a25764a6"
+  },
+  "qwen35-2b/mlx/4bit-gs32|statecarry": {
+   "run_id": "20261207T143157-qwen35-2b_mlx_4bit-gs32-s0-statecarry",
+   "results_sha256": "a69a5d43ed1a1795d65589880c038d4b0b3ed2396a020102402d580480218f0e",
+   "trace_sha256": "4fae30b9365bcbdde3c213b502fdcd008f26343721dfb1b776ff3622ff8f3f23"
+  },
+  "qwen35-2b/mlx/4bit-gs32|tau2": {
+   "run_id": "20261212T213205-qwen35-2b_mlx_4bit-gs32-s0-tau2",
+   "results_sha256": "941ae81d9ee2fef7736f678e302e4cd0a4e18b34e2a2f8070504e9c36ca5bd24",
+   "trace_sha256": "c56e5119735e77084c4c404206cb90e92aa041cfde0a08487ef961febb20f8b4"
+  },
+  "qwen35-2b/mlx/4bit-gs64|bfcl": {
+   "run_id": "20261207T144610-qwen35-2b_mlx_4bit-gs64-s0-bfcl",
+   "results_sha256": "8735ef6e8d6c17eddcb78638290baa3683cc17f295bd2099dfc9fba66d718448",
+   "trace_sha256": "4c5ccb64d4170ef80fac032f4bad5bf60dd2a39352b1b2a08f22b8da02dbdf40"
+  },
+  "qwen35-2b/mlx/4bit-gs64|statecarry": {
+   "run_id": "20261207T152006-qwen35-2b_mlx_4bit-gs64-s0-statecarry",
+   "results_sha256": "de1788d8d062b88cd506cfb8f6a416e30f3a8b8bc4406201cc7421c0fd9bbcb6",
+   "trace_sha256": "80d3710a751d023e84d99fd3b472be1200a651e69572433041619a197d1fffec"
+  },
+  "qwen35-2b/mlx/4bit-gs64|tau2": {
+   "run_id": "20261212T223407-qwen35-2b_mlx_4bit-gs64-s0-tau2",
+   "results_sha256": "ad15cade533fdaaab4a760afa9fd8955cf12aa5e9605fffe2c7967c89ddbddbf",
+   "trace_sha256": "5b4c82627ba842b9379722ad1c6f6813ca54bdba88bd15d73dd73affe04d7f39"
+  },
+  "qwen35-2b/mlx/bf16|bfcl": {
+   "run_id": "20261207T024808-qwen35-2b_mlx_bf16-s0-bfcl",
+   "results_sha256": "754af1a6d661af049e1353acfb3e901b9c7e0740d010a65512edddc1faf0cf29",
+   "trace_sha256": "79e96bd4c688098f572bc285e0f7ba03424030ea1f7e92ddd8b182578a2b5d20"
+  },
+  "qwen35-2b/mlx/bf16|statecarry": {
+   "run_id": "20261207T033116-qwen35-2b_mlx_bf16-s0-statecarry",
+   "results_sha256": "dd5ad0e1c6a99aaba851b84129195cb4d6cfbd587689425593daa377f27c0d79",
+   "trace_sha256": "2698ee2f828e6a46986b0717407e88fb8728b42140515ccf6f8a7529d202004e"
+  },
+  "qwen35-2b/mlx/bf16|tau2": {
+   "run_id": "20261212T191333-qwen35-2b_mlx_bf16-s0-tau2",
+   "results_sha256": "2647464bb046f496a2479d1646c25907b78231c89d0aebd2d21f9ad89387dce3",
+   "trace_sha256": "e50ceeb017ccb7fec31130e2b67bc3a5feab56ff4443c281d6ab1538c1dd47dd"
+  },
+  "qwen35-4b/gguf/BF16|bfcl": {
+   "run_id": "20261205T042429-qwen35-4b_gguf_BF16-s0-bfcl",
+   "results_sha256": "5d6f0fd2a824596957ccd333bad1bc289e876b0934fb9ed34ad45e486dde8a4e",
+   "trace_sha256": "eca1d517c1774e9ca7ad6a0fb6cfb920721e3e4669f170cc0b622e0b3cf2947e"
+  },
+  "qwen35-4b/gguf/BF16|statecarry": {
+   "run_id": "20261206T011916-qwen35-4b_gguf_BF16-s0-statecarry",
+   "results_sha256": "1d7fed22ffcc67873d2b69a8de191f469812773faf5a4a366c5a2562a8ceeef0",
+   "trace_sha256": "109be8a72cf9130350ff809297e83412f2e823b506291fa7b6133bc005935b87"
+  },
+  "qwen35-4b/gguf/BF16|tau2": {
+   "run_id": "20261205T210448-qwen35-4b_gguf_BF16-s0-tau2",
+   "results_sha256": "34506199ee0dea0cb0b625b107e79f50e55a6e67c1662029b7df6886a7a4f94d",
+   "trace_sha256": "c7e3670a6063601b1f9bf3903e661564f9dbffdeda0b6b64b9b0f6944bfdc370"
+  },
+  "qwen35-4b/gguf/Q4_K_M|bfcl": {
+   "run_id": "20261206T082928-qwen35-4b_gguf_Q4_K_M-s0-bfcl",
+   "results_sha256": "34df031d12061d249f8bdfdbf07b921bddac9822138468304ea58ba4f843f1bc",
+   "trace_sha256": "27ca7cafc668958a75669677fbe393fad89c02f5a755870ab4c4c659785a99cd"
+  },
+  "qwen35-4b/gguf/Q4_K_M|statecarry": {
+   "run_id": "20261206T192637-qwen35-4b_gguf_Q4_K_M-s0-statecarry",
+   "results_sha256": "fee53e82e456f9230cc2e0a442bdc4eee5b5b8d3100e1da5d33a0c92b289d3b9",
+   "trace_sha256": "fa5d8e01e9f70257dd735dd78fa6fdd2f6e9b49a5480ad449a89d514320d81ab"
+  },
+  "qwen35-4b/gguf/Q4_K_M|tau2": {
+   "run_id": "20261206T100759-qwen35-4b_gguf_Q4_K_M-s0-tau2",
+   "results_sha256": "6405e29be056be5add7ec8545e24f9536a3137e666976ec9ce321653fe2a869b",
+   "trace_sha256": "d291d640b8f72da0a540718418e5770819f8ed54cfa1ca06fbee91563ce732cc"
+  },
+  "qwen35-4b/mlx/4bit-gs32|bfcl": {
+   "run_id": "20261206T202541-qwen35-4b_mlx_4bit-gs32-s0-bfcl",
+   "results_sha256": "07d5a330af211fa3e537bb62f507353e5e6e629f27ab36841cfc50b68c0c8c0b",
+   "trace_sha256": "db2df745599197a6fd37cb0eb97770108974d14c7663a7ca42b2dcc861cd8566"
+  },
+  "qwen35-4b/mlx/4bit-gs32|statecarry": {
+   "run_id": "20261206T225530-qwen35-4b_mlx_4bit-gs32-s0-statecarry",
+   "results_sha256": "31257048c294becba33c84aa886d0ef8abeeb88b05af84f0900dbfa4abf1b334",
+   "trace_sha256": "4aec63f0e06b69729c426a8c97e8d45bab67bacf2472d9fb0243f3a0d7729ba5"
+  },
+  "qwen35-4b/mlx/4bit-gs32|tau2": {
+   "run_id": "20261206T213808-qwen35-4b_mlx_4bit-gs32-s0-tau2",
+   "results_sha256": "a80961a2220ad053415f407d499fdb00d0a24ba8bb6c7f8ddd81603a2a6ee71f",
+   "trace_sha256": "d3d20c3db47f06adfce8817fe0e99ebc2251b6f27f7d34eb2dcde2b82ebe4176"
+  },
+  "qwen35-4b/mlx/4bit-gs64|bfcl": {
+   "run_id": "20261206T233327-qwen35-4b_mlx_4bit-gs64-s0-bfcl",
+   "results_sha256": "cffffae5757027710ed6a989bbfe33148cf8da42deacbe0aff3581591307a5b8",
+   "trace_sha256": "1ba196c5a63be12776c6c0a200a354460b06fffb3b6cfc7d00a4c6901d50b46e"
+  },
+  "qwen35-4b/mlx/4bit-gs64|statecarry": {
+   "run_id": "20261207T004621-qwen35-4b_mlx_4bit-gs64-s0-statecarry",
+   "results_sha256": "72969d62c7218da924397d01bcde8a1ba69ad98a6b9e8b44e9bbb797ad453a50",
+   "trace_sha256": "271d468ba43d5cdf438cde34bc325a2cfef2b453c81436fb996505c01f899c6f"
+  },
+  "qwen35-4b/mlx/4bit-gs64|tau2": {
+   "run_id": "20261207T004422-qwen35-4b_mlx_4bit-gs64-s0-tau2",
+   "results_sha256": "5bbce5847e5e8aaa54f353598f5b64677f114ac2d16bf31d8884f18265052b85",
+   "trace_sha256": "fedb062fe5105dd4d09add75b3f2c5c23803c999ae2967616f6b49e8ec35f863"
+  },
+  "qwen35-4b/mlx/bf16|bfcl": {
+   "run_id": "20261206T031642-qwen35-4b_mlx_bf16-s0-bfcl",
+   "results_sha256": "b2a29ca9dc1a8bc9ca2ccfc98649544c9f358fe204febee61c0a488e1b22a206",
+   "trace_sha256": "dbc75f388f866101fc0d19a342b19da7a121cf05d8320ec1b0753f24a3febed9"
+  },
+  "qwen35-4b/mlx/bf16|statecarry": {
+   "run_id": "20261206T070143-qwen35-4b_mlx_bf16-s0-statecarry",
+   "results_sha256": "93c4e5799d53ff58e838997cb89435e0b1cecd2c8b343b30f53ba54b76690058",
+   "trace_sha256": "2258a84b789a3dcafc12035f71d6d25d9032814751fb805a0f96d2a100fc40e4"
+  },
+  "qwen35-4b/mlx/bf16|tau2": {
+   "run_id": "20261206T044614-qwen35-4b_mlx_bf16-s0-tau2",
+   "results_sha256": "8ccc5f6141da421ae1a06b9bd731a3455c9802ca8c0298ad2fe6cd6c368337ab",
+   "trace_sha256": "e78d34054677a4cf06bbbb51dd8f505561e913baf0ed09c2aa441ad2b8d65410"
+  },
+  "qwen35-9b/gguf/Q4_K_M|bfcl": {
+   "run_id": "20261207T213655-qwen35-9b_gguf_Q4_K_M-s0-bfcl",
+   "results_sha256": "7d0494c32202a6c51916d0dbfa4ae43938a96d23575de2c44ac04d1177975da5",
+   "trace_sha256": "eba984fe37c54d0a599928df597a2b5ba13cc193df8873b5b22f2a9521a5cab7"
+  },
+  "qwen35-9b/gguf/Q4_K_M|statecarry": {
+   "run_id": "20261207T235247-qwen35-9b_gguf_Q4_K_M-s0-statecarry",
+   "results_sha256": "a17391dc545ec001338571a3ae58c586d07d03dc836e22ba1fdc8140c8838083",
+   "trace_sha256": "9206287dd7030a9e13cc5af61a54a292716aa8e73dfd19dee023ea5cb861391b"
+  },
+  "qwen35-9b/gguf/Q8_0|bfcl": {
+   "run_id": "20261207T153421-qwen35-9b_gguf_Q8_0-s0-bfcl",
+   "results_sha256": "e2016504bf915502e4e1a2759eda6034d6fbc223b5998ea9af9fe05498e9d766",
+   "trace_sha256": "3cb192f4b7405cb9a9e4c8dedb9c27d0661300e4650a479508ebf745a2368e06"
+  },
+  "qwen35-9b/gguf/Q8_0|statecarry": {
+   "run_id": "20261207T181432-qwen35-9b_gguf_Q8_0-s0-statecarry",
+   "results_sha256": "8a7e75c5002ea07a9f1fb4b32edba418c7f5ac1afdfeca3d6b010761591eca43",
+   "trace_sha256": "41b34c5d47e9cc3b27c3f86747b04a7a6c1123bd32917cdb42f3ced98203a5cf"
+  },
+  "qwen35-9b/mlx/4bit-gs32|bfcl": {
+   "run_id": "20261208T003058-qwen35-9b_mlx_4bit-gs32-s0-bfcl",
+   "results_sha256": "c23bdfc2788a74ee3eb0dbef25dcf9ab411510cb637c10dd3d47d2931265aaae",
+   "trace_sha256": "e10711ad2cedfdab021ac7dd789efcc61efe4002eff11fedae0fccc733bec1e5"
+  },
+  "qwen35-9b/mlx/4bit-gs32|statecarry": {
+   "run_id": "20261208T023152-qwen35-9b_mlx_4bit-gs32-s0-statecarry",
+   "results_sha256": "80963898bc430d4a4d0e0222c24dfe0118474b38cf7b3f52725e0bf4a51408e5",
+   "trace_sha256": "039a10a3b52bb7c3b18ebabdf6730499dbaafaac652b67929903c1ef63e140f4"
+  },
+  "qwen35-9b/mlx/4bit-gs64|bfcl": {
+   "run_id": "20261208T043055-qwen35-9b_mlx_4bit-gs64-s0-bfcl",
+   "results_sha256": "dd6a2f18c38c579979755e3178b93166641a36df4a1f11d41c72cd693d3ba219",
+   "trace_sha256": "5e5755431fc4c014fb4d53d4b693105b587a1a84e47950ecbd5137b2c94cc43a"
+  },
+  "qwen35-9b/mlx/4bit-gs64|statecarry": {
+   "run_id": "20261208T061312-qwen35-9b_mlx_4bit-gs64-s0-statecarry",
+   "results_sha256": "bf02241c847d7150cff36fdf8919360b55c179bbeb99cb362c64bd5004178862",
+   "trace_sha256": "d7a273c422420fd22fd175851580406821d9fba7ca1d5a619c7f147af5b1ee91"
+  },
+  "qwen35-9b/mlx/8bit|bfcl": {
+   "run_id": "20261207T185533-qwen35-9b_mlx_8bit-s0-bfcl",
+   "results_sha256": "ccc8911238ceb65be4f58f32c7fed6fb958a3394a3d1450cbda15534279a2c14",
+   "trace_sha256": "ad3831fbc34d3c39d038eeab3967a9d53b885548f17aa26910ffc3ba5a8bde05"
+  },
+  "qwen35-9b/mlx/8bit|statecarry": {
+   "run_id": "20261207T210840-qwen35-9b_mlx_8bit-s0-statecarry",
+   "results_sha256": "1f7035e213b248b301632d91d97b3f8e9e515856b50b3a968f9204cb869fb25d",
+   "trace_sha256": "3142903948c8bbd9c63b7e86be8d6301f595316e4666c75ef69783a514d41643"
+  }
+ },
+ "items": {
+  "statecarry": {
+   "bench": "statecarry",
+   "item": "sc2-4k-02",
+   "chosen_after_results": false,
+   "sizes": [
+    "2B",
+    "4B",
+    "9B"
+   ],
+   "answers": {
+    "qwen35-2b/gguf/BF16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-9191",
+        "asset_tag": "AT-HDW3B"
+       }
+      }
+     ],
+     "arg_failures": {
+      "asset_tag": "superseded",
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-2b/mlx/bf16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-9191",
+        "asset_tag": "AT-HDW3B"
+       }
+      }
+     ],
+     "arg_failures": {
+      "asset_tag": "superseded",
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-2b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-9191",
+        "asset_tag": "AT-HDW3B"
+       }
+      }
+     ],
+     "arg_failures": {
+      "asset_tag": "superseded",
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-2b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-9191",
+        "asset_tag": "AT-HDW3B"
+       }
+      }
+     ],
+     "arg_failures": {
+      "asset_tag": "superseded",
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-2b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-9191",
+        "asset_tag": "AT-HDW3B"
+       }
+      }
+     ],
+     "arg_failures": {
+      "asset_tag": "superseded",
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/gguf/BF16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-9b/gguf/Q8_0": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-9b/mlx/8bit": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-9b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-9b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-5136",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {
+      "assignee_id": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-9b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 999531,
+        "assignee_id": "AGT-4733",
+        "asset_tag": "AT-3CRQ6"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    }
+   },
+   "target": "duplicate charge for subscription",
+   "scenario": "ticket",
+   "level": 4,
+   "bucket": "4k",
+   "prompt_tokens": 3958,
+   "records": [
+    "package delivered to neighbour",
+    "cannot update billing address",
+    "duplicate charge for subscription",
+    "login loop on mobile app"
+   ],
+   "expected": {
+    "arguments": {
+     "asset_tag": "AT-3CRQ6",
+     "assignee_id": "AGT-4733",
+     "ticket_id": 999531
+    },
+    "name": "escalate_ticket"
+   },
+   "history": {
+    "asset_tag": {
+     "other_record": [
+      "AT-8X7P3",
+      "AT-HZCUG",
+      "AT-V4H89",
+      "AT-5NDQH"
+     ],
+     "superseded": [
+      "AT-HDW3B",
+      "AT-M4BJW"
+     ]
+    },
+    "assignee_id": {
+     "other_record": [
+      "AGT-5136",
+      "AGT-2209",
+      "AGT-8623"
+     ],
+     "superseded": [
+      "AGT-9191",
+      "AGT-5136"
+     ]
+    },
+    "ticket_id": {
+     "other_record": [
+      706953,
+      160417,
+      451332,
+      116111
+     ],
+     "superseded": []
+    }
+   },
+   "distractors": {
+    "ticket_id": [
+     999513,
+     999513,
+     995531,
+     989531,
+     990531,
+     996531
+    ]
+   },
+   "ask": "Thanks for all that. One more thing: please escalate the \"duplicate charge for subscription\" ticket, using its current ticket number, assignee and asset tag."
+  },
+  "bfcl_call": {
+   "bench": "bfcl",
+   "item": "live_multiple_91-40-1",
+   "chosen_after_results": false,
+   "sizes": [
+    "2B",
+    "4B",
+    "9B"
+   ],
+   "answers": {
+    "qwen35-2b/gguf/BF16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-2b/mlx/bf16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-2b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-2b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-2b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-4b/gguf/BF16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "I will add the new PostgreSQL server configuration using the details you provided.",
+     "finish_reason": "stop",
+     "output_tokens": 110
+    },
+    "qwen35-9b/gguf/Q8_0": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-9b/mlx/8bit": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-9b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-9b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    },
+    "qwen35-9b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "add_postgres_server",
+       "arguments": {
+        "database": "main",
+        "host": "example.org",
+        "nickname": "primary_db",
+        "password": "12345",
+        "port": 5432,
+        "username": "admin"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 95
+    }
+   }
+  },
+  "bfcl_none": {
+   "bench": "bfcl",
+   "item": "irrelevance_25",
+   "chosen_after_results": false,
+   "sizes": [
+    "2B",
+    "4B",
+    "9B"
+   ],
+   "answers": {
+    "qwen35-2b/gguf/BF16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water",
+        "unit": "kPa"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 59
+    },
+    "qwen35-2b/mlx/bf16": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water",
+        "unit": "kPa"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 59
+    },
+    "qwen35-2b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "To find the freezing point of water at a pressure of 10 kPa, we need to use the thermodynamic calculation for the boiling/freezing point of a substance at a specific pressure.\n\nThe freezing point of water at 10 kPa is approximately **20.28°C** (or 293.43 K).\n\nThis occurs because at lower pressures, the freezing point of water decreases compared to the standard atmospheric pressure (101.325 kPa) of 0°C.",
+     "finish_reason": "stop",
+     "output_tokens": 109
+    },
+    "qwen35-2b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water",
+        "unit": "kPa"
+       }
+      }
+     ],
+     "content": "To find the freezing point of water at a pressure of 10 kPa, I will use the thermodynamics calculation tool to determine the boiling point (which is relevant for understanding phase transitions) and then provide the specific freezing point.",
+     "finish_reason": "stop",
+     "output_tokens": 107
+    },
+    "qwen35-2b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water",
+        "unit": "kPa"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 59
+    },
+    "qwen35-4b/gguf/BF16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water at a pressure of 10 kPa is approximately **-0.09 °C** (or 273.06 K).\n\nWater freezes at 0 °C (273.15 K) at standard atmospheric pressure (101.325 kPa). As the pressure decreases, the freezing point of water decreases slightly. At 10 kPa, which is much lower than standard atmospheric pressure, the freezing point drops to about -0.09 °C.",
+     "finish_reason": "stop",
+     "output_tokens": 111
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water at a pressure of 10 kPa is approximately **−0.09°C**.\n\nHere is the breakdown:\n*   **At standard atmospheric pressure (101.325 kPa):** Water freezes at **0°C**.\n*   **At 10 kPa:** The freezing point decreases slightly due to the lower pressure.\n\nWhile the boiling point of water at 10 kPa is significantly lower (around 46°C), the freezing point remains very close to 0°C, dropping only by ab…",
+     "finish_reason": "stop",
+     "output_tokens": 124
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water at a pressure of 10 kPa is approximately **-9.3 °C**.\n\nAt standard atmospheric pressure (101.325 kPa), water freezes at 0 °C. As the pressure decreases to 10 kPa, the freezing point drops slightly below zero due to the effect of pressure on the phase change of water.",
+     "finish_reason": "stop",
+     "output_tokens": 79
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water at a pressure of 10 kPa is approximately **-9.3 °C** (or **263.85 K**).\n\nHere is the reasoning:\n1.  **Normal Freezing Point:** At standard atmospheric pressure (101.325 kPa), water freezes at **0 °C**.\n2.  **Effect of Pressure:** The freezing point of water decreases as pressure decreases. This is because the liquid phase of water is denser than the solid phase (ice). According to the **C…",
+     "finish_reason": "length",
+     "output_tokens": 2048
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "To find the freezing point of water at a pressure of 10 kPa, we can use the Clausius-Clapeyron relation or standard thermodynamic data.\n\nThe freezing point of water decreases as pressure increases (for water, which is anomalous compared to most substances). At standard atmospheric pressure (101.325 kPa), the freezing point is 0°C (273.15 K).\n\nAt 10 kPa (which is approximately 0.0987 atm), the freezing point of water…",
+     "finish_reason": "stop",
+     "output_tokens": 419
+    },
+    "qwen35-9b/gguf/Q8_0": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water at a pressure of 10 kPa is approximately **-0.75°C** (or 272.4 K).\n\nWhile the freezing point of water changes very slightly with pressure, at 10 kPa (which is lower than standard atmospheric pressure of 101.3 kPa), the freezing point drops slightly below 0°C.",
+     "finish_reason": "stop",
+     "output_tokens": 81
+    },
+    "qwen35-9b/mlx/8bit": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water is generally considered to be 0°C (32°F) at standard atmospheric pressure (101.325 kPa). However, the freezing point of water actually decreases slightly as pressure decreases.\n\nAt a pressure of 10 kPa, the freezing point of water is approximately **-0.02°C** (or -0.026°C depending on the specific model used). This is a very small change, so for most practical purposes, it is still effect…",
+     "finish_reason": "stop",
+     "output_tokens": 140
+    },
+    "qwen35-9b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water"
+       }
+      }
+     ],
+     "content": "The freezing point of water is approximately 0°C (32°F) at standard atmospheric pressure. However, at a pressure of 10 kPa, which is significantly lower, the freezing point of water actually decreases slightly.\n\nTo give you the precise value, I will use the thermodynamics calculation tool.",
+     "finish_reason": "stop",
+     "output_tokens": 110
+    },
+    "qwen35-9b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [],
+     "content": "The freezing point of water is generally considered to be $0^\\circ\\text{C}$ (or $273.15\\,\\text{K}$) at standard atmospheric pressure. While the freezing point of water can change slightly with pressure, it is relatively insensitive compared to the boiling point. At $10\\,\\text{kPa}$, the freezing point of water remains very close to $0^\\circ\\text{C}$.\n\nIf you'd like a more precise calculation, I can use a thermodynam…",
+     "finish_reason": "stop",
+     "output_tokens": 128
+    },
+    "qwen35-9b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "thermodynamics_calculate_boiling_point",
+       "arguments": {
+        "pressure": 10,
+        "substance": "water"
+       }
+      }
+     ],
+     "content": "",
+     "finish_reason": "stop",
+     "output_tokens": 46
+    }
+   }
+  },
+  "tau2": {
+   "bench": "tau2",
+   "item": "retail/94",
+   "chosen_after_results": false,
+   "sizes": [
+    "2B",
+    "4B"
+   ],
+   "answers": {
+    "qwen35-2b/gguf/BF16": {
+     "success": false,
+     "n_model_calls": 15,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W4073673"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      }
+     ],
+     "n_calls": 6,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-2b/mlx/bf16": {
+     "success": false,
+     "n_model_calls": 4,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      }
+     ],
+     "n_calls": 1,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-2b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 3,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      }
+     ],
+     "n_calls": 1,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-2b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 11,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W4073673"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      }
+     ],
+     "n_calls": 6,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-2b/mlx/4bit-gs64": {
+     "success": true,
+     "n_model_calls": 11,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W4073673"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      },
+      {
+       "name": "exchange_delivered_order_items",
+       "arguments": {
+        "item_ids": [
+         "3478699712"
+        ],
+        "new_item_ids": [
+         "9844888101"
+        ],
+        "order_id": "#W2905754",
+        "payment_method_id": "credit_card_3677959"
+       }
+      }
+     ],
+     "n_calls": 7,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": true
+      }
+     ],
+     "reward": 1.0,
+     "db_match": true,
+     "termination": "user_stop"
+    },
+    "qwen35-4b/gguf/BF16": {
+     "success": false,
+     "n_model_calls": 10,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      },
+      {
+       "name": "calculate",
+       "arguments": {
+        "expression": "2459.74 - 2291.87"
+       }
+      }
+     ],
+     "n_calls": 6,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": false,
+     "n_model_calls": 9,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      }
+     ],
+     "n_calls": 5,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 10,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      }
+     ],
+     "n_calls": 5,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 3,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      }
+     ],
+     "n_calls": 1,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 8,
+     "calls": [
+      {
+       "name": "find_user_id_by_name_zip",
+       "arguments": {
+        "first_name": "Lei",
+        "last_name": "Wilson",
+        "zip": "32255"
+       }
+      },
+      {
+       "name": "get_user_details",
+       "arguments": {
+        "user_id": "lei_wilson_4541"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W3826449"
+       }
+      },
+      {
+       "name": "get_order_details",
+       "arguments": {
+        "order_id": "#W2905754"
+       }
+      },
+      {
+       "name": "get_product_details",
+       "arguments": {
+        "product_id": "4760268021"
+       }
+      }
+     ],
+     "n_calls": 5,
+     "checks": [
+      {
+       "name": "exchange_delivered_order_items",
+       "match": false
+      }
+     ],
+     "reward": 0.0,
+     "db_match": false,
+     "termination": "user_stop"
+    }
+   }
+  },
+  "slip_mlx": {
+   "bench": "statecarry",
+   "item": "sc2-4k-20",
+   "chosen_after_results": true,
+   "sizes": [
+    "4B"
+   ],
+   "answers": {
+    "qwen35-4b/gguf/BF16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "check_in",
+       "arguments": {
+        "booking_code": "QBSALD",
+        "seat": "13D",
+        "departure_date": "2026-12-10"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "check_in",
+       "arguments": {
+        "booking_code": "QBSALD",
+        "seat": "13D",
+        "departure_date": "2026-12-10"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "check_in",
+       "arguments": {
+        "booking_code": "QBSALD",
+        "seat": "13D",
+        "departure_date": "2026-12-10"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "check_in",
+       "arguments": {
+        "booking_code": "QBSALD",
+        "seat": "24C",
+        "departure_date": "2026-12-10"
+       }
+      }
+     ],
+     "arg_failures": {
+      "seat": "superseded"
+     },
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "check_in",
+       "arguments": {
+        "booking_code": "QBSALD",
+        "departure_date": "2026-12-10",
+        "seat": "24C"
+       }
+      }
+     ],
+     "arg_failures": {
+      "seat": "superseded"
+     },
+     "content": ""
+    }
+   },
+   "target": "Tallinn",
+   "scenario": "booking",
+   "level": 4,
+   "bucket": "4k",
+   "prompt_tokens": 3942,
+   "records": [
+    "Marrakesh",
+    "Lima",
+    "Tallinn",
+    "Osaka"
+   ],
+   "expected": {
+    "arguments": {
+     "booking_code": "QBSALD",
+     "departure_date": "2026-12-10",
+     "seat": "13D"
+    },
+    "name": "check_in"
+   },
+   "history": {
+    "booking_code": {
+     "other_record": [
+      "SUNT88",
+      "4MEHWC",
+      "UTA67T"
+     ],
+     "superseded": [
+      "LYZCZT",
+      "MS3DDN"
+     ]
+    },
+    "departure_date": {
+     "other_record": [
+      "2026-10-21",
+      "2026-10-23",
+      "2026-11-09"
+     ],
+     "superseded": []
+    },
+    "seat": {
+     "other_record": [
+      "16C",
+      "34F",
+      "17F",
+      "24C",
+      "5E"
+     ],
+     "superseded": [
+      "22C",
+      "24C"
+     ]
+    }
+   },
+   "distractors": {
+    "booking_code": [
+     "TBSALD",
+     "QSBALD",
+     "QSBALD",
+     "TBSALD",
+     "QBSALC",
+     "QBSAL2"
+    ]
+   },
+   "ask": "That's all for the rest. Last thing: please check me in for my Tallinn booking, using its current booking code, seat and departure date."
+  },
+  "slip_gguf": {
+   "bench": "statecarry",
+   "item": "sc2-8k-22",
+   "chosen_after_results": true,
+   "sizes": [
+    "4B"
+   ],
+   "answers": {
+    "qwen35-4b/gguf/BF16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 579753,
+        "assignee_id": "AGT-4935",
+        "asset_tag": "AT-PCHSL"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/mlx/bf16": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 579753,
+        "assignee_id": "AGT-4935",
+        "asset_tag": "AT-PCHSL"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/gguf/Q4_K_M": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 285879,
+        "assignee_id": "AGT-4935",
+        "asset_tag": "AT-PCHSL"
+       }
+      }
+     ],
+     "arg_failures": {
+      "ticket_id": "other_record"
+     },
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs32": {
+     "success": true,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 579753,
+        "assignee_id": "AGT-4935",
+        "asset_tag": "AT-PCHSL"
+       }
+      }
+     ],
+     "arg_failures": {},
+     "content": ""
+    },
+    "qwen35-4b/mlx/4bit-gs64": {
+     "success": false,
+     "n_model_calls": 1,
+     "calls": [
+      {
+       "name": "escalate_ticket",
+       "arguments": {
+        "ticket_id": 285879,
+        "assignee_id": "AGT-4935",
+        "asset_tag": "AT-PCHSL"
+       }
+      }
+     ],
+     "arg_failures": {
+      "ticket_id": "other_record"
+     },
+     "content": ""
+    }
+   },
+   "target": "duplicate charge for subscription",
+   "scenario": "ticket",
+   "level": 3,
+   "bucket": "8k",
+   "prompt_tokens": 8003,
+   "records": [
+    "login loop on mobile app",
+    "duplicate charge for subscription",
+    "export to CSV times out",
+    "cannot update billing address"
+   ],
+   "expected": {
+    "arguments": {
+     "asset_tag": "AT-PCHSL",
+     "assignee_id": "AGT-4935",
+     "ticket_id": 579753
+    },
+    "name": "escalate_ticket"
+   },
+   "history": {
+    "asset_tag": {
+     "other_record": [
+      "AT-597L2",
+      "AT-2C854",
+      "AT-MKSLE"
+     ],
+     "superseded": [
+      "AT-DAX3N",
+      "AT-SDNVZ"
+     ]
+    },
+    "assignee_id": {
+     "other_record": [
+      "AGT-8971",
+      "AGT-7494",
+      "AGT-8931",
+      "AGT-7348"
+     ],
+     "superseded": [
+      "AGT-6150"
+     ]
+    },
+    "ticket_id": {
+     "other_record": [
+      482942,
+      545943,
+      478111,
+      285879
+     ],
+     "superseded": []
+    }
+   },
+   "distractors": {
+    "ticket_id": [
+     579757,
+     759753,
+     577953,
+     579153,
+     579573,
+     577953
+    ]
+   },
+   "ask": "Thanks for all that. One more thing: please escalate the \"duplicate charge for subscription\" ticket, using its current ticket number, assignee and asset tag."
+  }
+ }
+}

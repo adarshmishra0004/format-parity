@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.820 --> 00:00:04.007
+Your laptop can now run its own AI assistant.
+
+00:00:04.027 --> 00:00:05.252
+No cloud.
+
+00:00:05.272 --> 00:00:06.740
+No monthly bill.
+
+00:00:07.959 --> 00:00:11.119
+But to fit on a laptop, the AI gets squeezed.
+
+00:00:11.139 --> 00:00:13.527
+Its billions of numbers are rounded off,
+
+00:00:13.547 --> 00:00:16.461
+like packing a big suitcase into a carry-on.
+
+00:00:19.132 --> 00:00:22.630
+On a Mac, there are two popular ways to pack it:
+
+00:00:22.650 --> 00:00:24.282
+GGUF and MLX.
+
+00:00:24.302 --> 00:00:26.044
+Same AI inside.
+
+00:00:26.064 --> 00:00:27.657
+About the same size.
+
+00:00:29.826 --> 00:00:31.955
+For chatting, both seem fine.
+
+00:00:31.975 --> 00:00:33.944
+But an agent doesn't just chat.
+
+00:00:33.964 --> 00:00:36.561
+It acts: it looks things up, fills in forms,
+
+00:00:36.581 --> 00:00:38.132
+and books the flight.
+
+00:00:39.452 --> 00:00:41.283
+And one slip can cost you.
+
+00:00:41.303 --> 00:00:44.274
+In an early check, we asked for the cheapest flight.
+
+00:00:44.294 --> 00:00:49.661
+It booked the one for $212, not the one for $189.
+
+00:00:52.331 --> 00:00:54.124
+So here is our question.
+
+00:00:54.144 --> 00:00:56.249
+Does the way you pack the AI change
+
+00:00:56.269 --> 00:00:58.074
+how well it does the job?
+
+00:01:01.594 --> 00:01:03.898
+We are testing one model family,
+
+00:01:03.918 --> 00:01:07.209
+in three sizes, packed more than a dozen ways,
+
+00:01:07.229 --> 00:01:10.590
+on three exams: using tools, helping customers,
+
+00:01:10.610 --> 00:01:13.616
+and remembering details in long chats.
+
+00:01:15.286 --> 00:01:18.639
+We wrote our rules down before the main tests began.
+
+00:01:18.659 --> 00:01:22.190
+And every run is sealed, so anyone can check our work.
+
+00:01:23.760 --> 00:01:25.584
+Whatever the answer, you will know
+
+00:01:25.604 --> 00:01:27.630
+which file to trust on your Mac.
+
+00:01:27.650 --> 00:01:29.381
+This is Format Parity.
+
+00:01:29.401 --> 00:01:30.675
+Follow along.

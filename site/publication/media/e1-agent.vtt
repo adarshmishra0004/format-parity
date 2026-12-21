@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:02.417
+What is an AI agent?
+
+00:00:02.437 --> 00:00:04.553
+And how is it different from the chatbots
+
+00:00:04.573 --> 00:00:05.768
+you already know?
+
+00:00:07.238 --> 00:00:09.403
+A chatbot is an AI model.
+
+00:00:09.423 --> 00:00:11.739
+It learned from a huge amount of text,
+
+00:00:11.759 --> 00:00:14.554
+and it writes a reply one word at a time.
+
+00:00:14.574 --> 00:00:16.300
+But it can only talk.
+
+00:00:18.170 --> 00:00:20.074
+Think of two receptionists.
+
+00:00:20.094 --> 00:00:22.902
+One can tell you when the dentist is free.
+
+00:00:22.922 --> 00:00:25.328
+The other can also book your appointment.
+
+00:00:27.398 --> 00:00:30.083
+An AI agent is the second kind.
+
+00:00:30.103 --> 00:00:31.724
+It doesn't just answer.
+
+00:00:31.744 --> 00:00:34.098
+It acts, using tools: it searches,
+
+00:00:34.118 --> 00:00:36.212
+fills in forms, and books.
+
+00:00:38.281 --> 00:00:41.004
+To use a tool, the agent writes a request
+
+00:00:41.024 --> 00:00:43.877
+in a strict format, like filling in a form:
+
+00:00:43.897 --> 00:00:46.457
+which tool, and the exact details.
+
+00:00:46.477 --> 00:00:48.823
+That request is called a tool call.
+
+00:00:52.093 --> 00:00:54.334
+Then it reads what the tool sends back,
+
+00:00:54.354 --> 00:00:56.163
+and decides the next step.
+
+00:00:56.183 --> 00:00:58.463
+Call, read, decide, again and again,
+
+00:00:58.483 --> 00:01:00.181
+until the job is done.
+
+00:01:02.451 --> 00:01:04.530
+Every detail has to be right.
+
+00:01:04.550 --> 00:01:07.521
+One wrong date, and the wrong day gets booked.
+
+00:01:07.541 --> 00:01:11.152
+That is why our study tests agents, not just chatbots.
+
+00:01:13.222 --> 00:01:16.684
+Next time: how do you fit an AI onto a laptop?
+
+00:01:16.704 --> 00:01:18.302
+What is quantization?

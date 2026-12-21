@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:02.447
+How do you test an agent?
+
+00:00:02.467 --> 00:00:05.608
+With exams, called benchmarks: fixed tasks with
+
+00:00:05.628 --> 00:00:08.988
+known right answers, the same for every model.
+
+00:00:10.458 --> 00:00:13.701
+Our study uses three, a bit like a driving test:
+
+00:00:13.721 --> 00:00:15.699
+a theory paper, a real drive,
+
+00:00:15.719 --> 00:00:18.579
+and directions that change on the way.
+
+00:00:20.249 --> 00:00:23.697
+Exam one is the theory paper, called BFCL.
+
+00:00:23.717 --> 00:00:26.436
+It checks tool calls, question by question:
+
+00:00:26.456 --> 00:00:29.223
+the right tool, with the right details.
+
+00:00:29.243 --> 00:00:32.410
+And when no tool fits, the right answer is none.
+
+00:00:34.180 --> 00:00:37.801
+Exam two is the real drive, called τ²-bench.
+
+00:00:37.821 --> 00:00:40.992
+Another AI plays a customer who wants something done,
+
+00:00:41.012 --> 00:00:43.361
+like swapping an item in an order.
+
+00:00:43.381 --> 00:00:46.329
+The agent uses the shop's tools, and at the end,
+
+00:00:46.349 --> 00:00:49.041
+the shop's records must come out right.
+
+00:00:50.912 --> 00:00:53.870
+Exam three is our own, called StateCarry.
+
+00:00:53.890 --> 00:00:56.992
+In a long chat, a flight booking keeps changing:
+
+00:00:57.012 --> 00:01:00.092
+a new seat, a new date, a new booking code.
+
+00:01:00.112 --> 00:01:02.904
+Much later, the agent must check the traveller
+
+00:01:02.924 --> 00:01:05.947
+in with the latest details, not the old ones.
+
+00:01:08.017 --> 00:01:10.648
+Three exams, three skills: tool calls,
+
+00:01:10.668 --> 00:01:13.251
+a whole conversation, and memory.
+
+00:01:13.271 --> 00:01:16.001
+Every file in a comparison gets exactly
+
+00:01:16.021 --> 00:01:18.963
+the same questions, the reference too.
+
+00:01:21.833 --> 00:01:23.836
+Next time: a fair race.
+
+00:01:23.856 --> 00:01:26.639
+How do you give both engines the same start?

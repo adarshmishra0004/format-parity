@@ -1,0 +1,14 @@
+{
+  "name": "samebits-publication-site",
+  "private": true,
+  "type": "module",
+  "description": "The samebits publication website: plain static HTML, CSS and JS, no dependencies and no build step.",
+  "scripts": {
+    "serve": "node tools/serve.mjs 8766",
+    "placeholder": "node tools/make_placeholder.mjs",
+    "check": "node tools/check_claims.mjs",
+    "check:placeholder": "node tools/check_claims.mjs data/claims.placeholder.json --allow-placeholder",
+    "media": "node tools/make_media.mjs",
+    "media:copy": "node tools/make_media.mjs --copy"
+  }
+}

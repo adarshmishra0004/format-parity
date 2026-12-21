@@ -1,11 +1,17 @@
-# samebits
+# Format Parity
 
-**Same weights, same bits, different agent?** This study measures whether MLX and GGUF quantizations of the *same* checkpoint behave differently as tool-using agents on Apple Silicon.
+**Same weights, same bits, different agent?** This pre-registered study measures whether MLX and GGUF quantizations of the *same* checkpoint behave differently as tool-using agents on Apple Silicon (Qwen3.5 2B, 4B and 9B; BFCL v4, τ²-bench and StateCarry; one Mac, pinned runtimes).
 
+**Finding, in one line:** at matched size, we found no format gap beyond run-to-run noise. The report says what the number of bits did, and where the evidence is thin. Every number in it is read from [`claims.json`](site/publication/data/claims.json), which the frozen analysis code builds and `formatparity verify` rebuilds from the run records.
+
+- The report, short report, visual tour and hands-on lab: [`site/publication/`](site/publication/) (open `index.html`; a public link comes at launch)
+- Design and hypotheses, frozen at tag [`prereg-v1`](../../tree/prereg-v1) before the main runs: [`PREREGISTRATION.md`](PREREGISTRATION.md)
+- Run ledger (one hash-chained line per run): [`LEDGER.md`](LEDGER.md)
 - Research plan (architecture, proof, metrics, paper, phases): [`PLAN.md`](PLAN.md)
-- Design and hypotheses: [`PREREGISTRATION.md`](PREREGISTRATION.md)
 - Prior work: [`READING_LIST.md`](READING_LIST.md)
 - Who builds what (master + phase sessions): [`docs/SESSIONS.md`](docs/SESSIONS.md)
+
+*During the study this project was called samebits; the pre-registration and the code still use that name, and `samebits` still works as a command. It has no link to SameBits (samebits.com).*
 
 ## How it stays fair
 
@@ -71,9 +77,19 @@ Each response carries a `samebits` field with parser diagnostics. Every request 
 
 ## Status
 
-- [x] Week 1: toolchain pinned, proxy and parser built and unit-tested (37 tests), pre-registration and reading list drafted
-- [x] Week 1: BF16 runtime-parity report for Qwen3.5-4B: all gates pass ([notes](results/parity/NOTES.md))
-- [x] Week 1: [DECIDE] items resolved (2026-12-02)
-- [ ] You: read the papers in READING_LIST.md
-- [x] Author line in the pre-registration (2026-12-05)
-- [ ] Phases 1–7: see [`PLAN.md`](PLAN.md#6-phases-and-gates)
+- [x] Pre-registration frozen at tag `prereg-v1` (2026-12-05)
+- [x] Main study: 88 runs closed and verified (2026-12-13)
+- [x] Analysis, report, site and explainer films (Phase 5 and 6)
+- [ ] Dataset release with a DOI (traces, scored items, manifests)
+- [ ] Public launch
+
+## Declarations
+
+- **Author:** Adarsh Mishra, independent researcher. This is not work for, or on behalf of, any employer.
+- **Funding:** none. The author paid for everything: the Mac the study ran on and the Gemini API calls for τ²-bench's simulated customer.
+- **Competing interests:** the author declares none.
+- **Use of AI:** Claude models from Anthropic (Opus and Sonnet, through Claude Code) wrote most of the code, ran the pipeline under the author's direction, and drafted the report, site and films. The author set the question, approved the design and the pre-registration, checked the results and the wording, and is responsible for all of it. No result number was written by an AI: each comes from `data/claims.json`. A pinned Gemini model (`gemini-3.5-flash-lite`) plays τ²-bench's customer and judges nothing. Film voices: Kokoro, run locally.
+
+## Licence
+
+Code: [MIT](LICENSE). Text, figures, films and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (credit Adarsh Mishra). Benchmark items keep their own licences: BFCL (Apache 2.0) and τ²-bench (MIT).

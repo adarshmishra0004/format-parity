@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:02.744
+GGUF and MLX.
+
+00:00:02.764 --> 00:00:05.050
+What are they, and how are they different?
+
+00:00:06.419 --> 00:00:07.722
+Think of a song.
+
+00:00:07.742 --> 00:00:10.448
+You can save it as two different kinds of file,
+
+00:00:10.468 --> 00:00:13.297
+and each kind plays on its own music player.
+
+00:00:14.966 --> 00:00:17.319
+An AI model works the same way.
+
+00:00:17.339 --> 00:00:20.813
+The same weights can be packed as a GGUF file,
+
+00:00:20.833 --> 00:00:22.561
+or as an MLX file.
+
+00:00:24.331 --> 00:00:26.678
+Each file is opened by its own engine,
+
+00:00:26.698 --> 00:00:28.981
+the program that runs the model.
+
+00:00:29.001 --> 00:00:32.727
+GGUF files run on llama.cpp.
+
+00:00:32.747 --> 00:00:37.197
+MLX files run on MLX, Apple's engine for Mac chips.
+
+00:00:40.267 --> 00:00:42.387
+Inside, they pack differently.
+
+00:00:42.407 --> 00:00:45.418
+A GGUF file holds everything in one piece:
+
+00:00:45.438 --> 00:00:48.678
+the weights, the settings and the word list.
+
+00:00:48.698 --> 00:00:51.718
+MLX keeps a folder, with the weights in one file
+
+00:00:51.738 --> 00:00:53.558
+and the rest beside them.
+
+00:00:55.628 --> 00:00:59.506
+Both run on the same Mac, from the same original model.
+
+00:00:59.526 --> 00:01:01.911
+So our study asks: at the same size,
+
+00:01:01.931 --> 00:01:05.382
+does the format change how well the agent works?
+
+00:01:07.853 --> 00:01:11.583
+Next time: why the same size is trickier than it sounds.

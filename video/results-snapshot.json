@@ -1,0 +1,761 @@
+{
+ "H0-runtime/2B/bfcl": [
+  0.029851,
+  [
+   -0.014925,
+   0.074627
+  ],
+  0.076923,
+  "holds"
+ ],
+ "H0-runtime/2B/statecarry": [
+  -0.013333,
+  [
+   -0.066667,
+   0.033333
+  ],
+  0.106667,
+  "holds"
+ ],
+ "H0-runtime/2B/tau2": [
+  -0.033333,
+  [
+   -0.133333,
+   0.066667
+  ],
+  0.166667,
+  "holds"
+ ],
+ "H0-runtime/4B/bfcl": [
+  0.0,
+  [
+   -0.04712,
+   0.04712
+  ],
+  0.10101,
+  "holds"
+ ],
+ "H0-runtime/4B/statecarry": [
+  0.02,
+  [
+   -0.026667,
+   0.066667
+  ],
+  0.08,
+  "holds"
+ ],
+ "H0-runtime/4B/tau2": [
+  0.025,
+  [
+   -0.125,
+   0.175
+  ],
+  0.35,
+  "holds"
+ ],
+ "H1/2B/bfcl": [
+  0.049751,
+  [
+   -0.01505,
+   0.114428
+  ],
+  0.115385,
+  "not supported"
+ ],
+ "H1/2B/statecarry": [
+  -0.066667,
+  [
+   -0.153333,
+   0.013333
+  ],
+  0.16,
+  "not supported"
+ ],
+ "H1/2B/tau2": [
+  0.1,
+  [
+   -0.033333,
+   0.25
+  ],
+  0.2,
+  "not supported"
+ ],
+ "H1/4B/bfcl": [
+  -0.010471,
+  [
+   -0.08377,
+   0.057723
+  ],
+  0.141414,
+  "not supported"
+ ],
+ "H1/4B/statecarry": [
+  0.033333,
+  [
+   -0.046667,
+   0.113333
+  ],
+  0.053333,
+  "not supported"
+ ],
+ "H1/4B/tau2": [
+  0.125,
+  [
+   -0.125,
+   0.375
+  ],
+  0.55,
+  "not supported"
+ ],
+ "H1/9B/bfcl": [
+  -0.018519,
+  [
+   -0.074074,
+   0.037037
+  ],
+  0.141414,
+  "not supported"
+ ],
+ "H1/9B/statecarry": [
+  0.116667,
+  [
+   0.033333,
+   0.208333
+  ],
+  0.16,
+  "not supported"
+ ],
+ "H3": [
+  1,
+  null,
+  null,
+  "not supported"
+ ],
+ "H3/2B": [
+  2,
+  null,
+  null,
+  "supported"
+ ],
+ "H3/4B": [
+  1,
+  null,
+  null,
+  "not supported"
+ ],
+ "H3/9B": [
+  0,
+  null,
+  null,
+  "not supported"
+ ],
+ "H3/matched/2B/gguf": [
+  0.006483,
+  [
+   0.000169,
+   0.013517
+  ],
+  0.00153,
+  "supported"
+ ],
+ "H3/matched/2B/mlx": [
+  0.009242,
+  [
+   0.003312,
+   0.015273
+  ],
+  0.001725,
+  "supported"
+ ],
+ "H3/matched/4B/gguf": [
+  3e-06,
+  [
+   -0.002762,
+   0.002883
+  ],
+  0.001334,
+  "not supported"
+ ],
+ "H3/matched/4B/mlx": [
+  0.005199,
+  [
+   3.3e-05,
+   0.010753
+  ],
+  0.001403,
+  "supported"
+ ],
+ "H3/matched/9B/gguf": [
+  -0.003385,
+  [
+   -0.008033,
+   0.001434
+  ],
+  0.00153,
+  "not supported"
+ ],
+ "H3/matched/9B/mlx": [
+  0.001772,
+  [
+   -0.004568,
+   0.00858
+  ],
+  0.001725,
+  "not supported"
+ ],
+ "H3/mlx_minus_gguf/2B": [
+  0.002759,
+  [
+   -0.007444,
+   0.012282
+  ],
+  null,
+  "descriptive"
+ ],
+ "H3/mlx_minus_gguf/4B": [
+  0.005196,
+  [
+   -0.000629,
+   0.011352
+  ],
+  null,
+  "descriptive"
+ ],
+ "H3/mlx_minus_gguf/9B": [
+  0.005157,
+  [
+   -0.000568,
+   0.01285
+  ],
+  null,
+  "descriptive"
+ ],
+ "H4/2B": [
+  -0.046667,
+  [
+   -0.103333,
+   0.006667
+  ],
+  null,
+  "not supported"
+ ],
+ "H4/4B": [
+  -0.006667,
+  [
+   -0.06,
+   0.046667
+  ],
+  null,
+  "not supported"
+ ],
+ "H4/9B": [
+  -0.026667,
+  [
+   -0.116667,
+   0.056667
+  ],
+  null,
+  "not supported"
+ ],
+ "H5/damage/gguf/2B": [
+  0.077703,
+  [
+   0.037162,
+   0.118243
+  ],
+  null,
+  null
+ ],
+ "H5/damage/gguf/4B": [
+  0.040541,
+  [
+   0.003378,
+   0.081081
+  ],
+  null,
+  null
+ ],
+ "H5/damage/gguf/9B": [
+  0.050676,
+  [
+   0.010135,
+   0.091216
+  ],
+  null,
+  null
+ ],
+ "H5/damage/mlx/2B": [
+  0.101351,
+  [
+   0.054054,
+   0.148649
+  ],
+  null,
+  null
+ ],
+ "H5/damage/mlx/4B": [
+  0.023649,
+  [
+   -0.016892,
+   0.064189
+  ],
+  null,
+  null
+ ],
+ "H5/damage/mlx/9B": [
+  0.091216,
+  [
+   0.054054,
+   0.128378
+  ],
+  null,
+  null
+ ],
+ "bpw/qwen35-4b/gguf/Q4_K_M": [
+  5.186668,
+  null,
+  null,
+  null
+ ],
+ "bpw/qwen35-4b/mlx/4bit-gs32": [
+  5.002518,
+  null,
+  null,
+  null
+ ],
+ "bpw/qwen35-4b/mlx/4bit-gs64": [
+  4.502632,
+  null,
+  null,
+  null
+ ],
+ "bpw/qwen35-4b/mlx/mxfp4": [
+  4.252689,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/gguf/Q4_K_M/bfcl/median": [
+  69.467664,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/gguf/Q4_K_M/bfcl/q25": [
+  69.175147,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/gguf/Q4_K_M/bfcl/q75": [
+  70.088304,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/mlx/4bit-gs32/bfcl/median": [
+  85.526832,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/mlx/4bit-gs32/bfcl/q25": [
+  81.868926,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-4b/mlx/4bit-gs32/bfcl/q75": [
+  87.690175,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/gguf/Q4_K_M/bfcl/median": [
+  43.864562,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/gguf/Q4_K_M/bfcl/q25": [
+  43.719034,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/gguf/Q4_K_M/bfcl/q75": [
+  44.291598,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/mlx/4bit-gs32/bfcl/median": [
+  50.239353,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/mlx/4bit-gs32/bfcl/q25": [
+  49.551092,
+  null,
+  null,
+  null
+ ],
+ "cost/decode_tps/qwen35-9b/mlx/4bit-gs32/bfcl/q75": [
+  50.942289,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/gguf/Q4_K_M/bfcl/median": [
+  1540.785155,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/gguf/Q4_K_M/bfcl/q25": [
+  1451.040192,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/gguf/Q4_K_M/bfcl/q75": [
+  1579.390421,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/mlx/4bit-gs32/bfcl/median": [
+  2483.404335,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/mlx/4bit-gs32/bfcl/q25": [
+  2385.715664,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-4b/mlx/4bit-gs32/bfcl/q75": [
+  2585.663175,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/gguf/Q4_K_M/bfcl/median": [
+  924.389318,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/gguf/Q4_K_M/bfcl/q25": [
+  855.529165,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/gguf/Q4_K_M/bfcl/q75": [
+  954.210173,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/mlx/4bit-gs32/bfcl/median": [
+  1387.700805,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/mlx/4bit-gs32/bfcl/q25": [
+  1354.540951,
+  null,
+  null,
+  null
+ ],
+ "cost/prefill_tps/qwen35-9b/mlx/4bit-gs32/bfcl/q75": [
+  1407.498454,
+  null,
+  null,
+  null
+ ],
+ "flip_rate/qwen35-2b/gguf/Q4_K_M/bfcl/changed": [
+  0.139303,
+  [
+   0.094527,
+   0.189055
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-2b/mlx/4bit-gs32/bfcl/changed": [
+  0.179104,
+  [
+   0.129353,
+   0.228856
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-2b/mlx/4bit-gs64/bfcl/changed": [
+  0.179104,
+  [
+   0.129353,
+   0.233831
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-4b/gguf/Q4_K_M/bfcl/changed": [
+  0.141361,
+  [
+   0.094241,
+   0.193717
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-4b/mlx/4bit-gs32/bfcl/changed": [
+  0.151832,
+  [
+   0.104712,
+   0.204188
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-4b/mlx/4bit-gs64/bfcl/changed": [
+  0.146597,
+  [
+   0.104712,
+   0.193717
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-9b/gguf/Q4_K_M/bfcl/changed": [
+  0.143519,
+  [
+   0.097222,
+   0.189815
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-9b/mlx/4bit-gs32/bfcl/changed": [
+  0.106481,
+  [
+   0.069444,
+   0.148148
+  ],
+  null,
+  null
+ ],
+ "flip_rate/qwen35-9b/mlx/4bit-gs64/bfcl/changed": [
+  0.171296,
+  [
+   0.125,
+   0.222222
+  ],
+  null,
+  null
+ ],
+ "flip_rate_baseline/qwen35-2b/gguf/BF16/bfcl/changed": [
+  0.105769,
+  [
+   0.057692,
+   0.163462
+  ],
+  null,
+  null
+ ],
+ "flip_rate_baseline/qwen35-2b/mlx/bf16/bfcl/changed": [
+  0.096154,
+  [
+   0.048077,
+   0.153846
+  ],
+  null,
+  null
+ ],
+ "flip_rate_baseline/qwen35-4b/gguf/BF16/bfcl/changed": [
+  0.121212,
+  [
+   0.060606,
+   0.181818
+  ],
+  null,
+  null
+ ],
+ "flip_rate_baseline/qwen35-4b/mlx/bf16/bfcl/changed": [
+  0.131313,
+  [
+   0.070707,
+   0.20202
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-2b/gguf/Q4_K_M-imat/bfcl": [
+  1.009174,
+  [
+   0.940171,
+   1.084112
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-2b/gguf/Q4_K_M-imat/statecarry": [
+  0.705882,
+  [
+   0.515152,
+   0.909091
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-2b/gguf/Q4_K_M/bfcl": [
+  0.963303,
+  [
+   0.878261,
+   1.055046
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-2b/gguf/Q4_K_M/statecarry": [
+  0.382353,
+  [
+   0.216216,
+   0.571429
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-2b/mlx/4bit-gs32/bfcl": [
+  0.878261,
+  [
+   0.788129,
+   0.973451
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-2b/mlx/4bit-gs32/statecarry": [
+  0.65625,
+  [
+   0.428571,
+   0.96
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-2b/mlx/dwq-4bit-gs32/bfcl": [
+  0.947826,
+  [
+   0.873016,
+   1.027027
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-2b/mlx/dwq-4bit-gs32/statecarry": [
+  0.71875,
+  [
+   0.483871,
+   1.032258
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/gguf/Q4_K_M-imat/bfcl": [
+  0.983607,
+  [
+   0.914056,
+   1.059829
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/gguf/Q4_K_M-imat/statecarry": [
+  0.978022,
+  [
+   0.901961,
+   1.057471
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/gguf/Q4_K_M/bfcl": [
+  0.959016,
+  [
+   0.882353,
+   1.043103
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-4b/gguf/Q4_K_M/statecarry": [
+  0.912088,
+  [
+   0.82652,
+   1.0
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-4b/mlx/4bit-gs32/bfcl": [
+  0.97541,
+  [
+   0.9,
+   1.057851
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-4b/mlx/4bit-gs32/statecarry": [
+  0.861702,
+  [
+   0.765306,
+   0.963855
+  ],
+  null,
+  null
+ ],
+ "retention/qwen35-4b/mlx/4bit-gs64/bfcl": [
+  1.016393,
+  [
+   0.938462,
+   1.106195
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/mlx/4bit-gs64/statecarry": [
+  0.755319,
+  [
+   0.655914,
+   0.857143
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/mlx/dwq-4bit-gs32/bfcl": [
+  1.04918,
+  [
+   0.961538,
+   1.150011
+  ],
+  null,
+  "exploratory"
+ ],
+ "retention/qwen35-4b/mlx/dwq-4bit-gs32/statecarry": [
+  0.925532,
+  [
+   0.833333,
+   1.022472
+  ],
+  null,
+  "exploratory"
+ ]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format Parity Pre-registration</title>
+<meta name="description" content="What the Format Parity study fixed before any main-run data: hypotheses, decision rules, item lists, analysis code, and every later deviation.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Format Parity">
+<meta property="og:title" content="Format Parity: the pre-registration">
+<meta property="og:description" content="What the Format Parity study fixed before any main-run data: hypotheses, decision rules, item lists, analysis code, and every later deviation.">
+<meta property="og:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta property="og:url" content="https://adarshmishra0004.github.io/format-parity/preregistration.html">
+<link rel="canonical" href="https://adarshmishra0004.github.io/format-parity/preregistration.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/films.js"></script>
+</head>
+<body class="prereg">
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Format Parity, the front page"><i></i><i></i><span>Format Parity</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Visual tour</a>
+      <a href="summary.html">Short report</a>
+      <a href="report.html">Full report</a>
+      <a href="lab.html">Try it yourself</a>
+      <a href="preregistration.html" aria-current="page">Pre-registration</a>
+      <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Colour theme">Auto</button>
+  </div>
+</div>
+
+<main>
+<header class="hero">
+  <h1>What was fixed before the data</h1>
+  <p class="subtitle">The hypotheses, decision rules, item lists and analysis code were frozen at a public git tag
+    before the first main-study run. Any later change is a dated deviation, listed below.</p>
+  <div class="byline">
+    <span>Frozen 2026-12-05 at tag <a href="https://github.com/adarshmishra0004/format-parity/tree/prereg-v1"><code>prereg-v1</code></a> (commit <code>ab167d4</code>)</span>
+    <span><a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/PREREGISTRATION.md">Full text at the tag</a></span>
+    <span><a href="https://github.com/adarshmishra0004/format-parity/blob/main/PREREGISTRATION.md#8-deviations-log">Current text, with deviations</a></span>
+  </div>
+</header>
+
+<section id="status">
+  <p class="plain"><strong>In plain words.</strong> Before the main experiment ran, we wrote down exactly what we
+    would test, how each question would be decided, and which test items we would use, then froze it in public with
+    a timestamp. So the rules cannot quietly change once results are seen: every change made since is listed at
+    the bottom of this page, with its date and reason.</p>
+  <button data-film="e8-calling-our-shot"></button>
+  <h2>Status</h2>
+  <p>The pre-registration was frozen on 2026-12-05 at the git tag <code>prereg-v1</code>, before any main-run data,
+    and published in a public repository. The tagged commit’s timestamp is the registration date. Anyone can check
+    it against the first closed run in the ledger:</p>
+  <pre><code>git log -1 --format='%H %cI' prereg-v1
+sed -n 13p LEDGER.md</code></pre>
+  <p class="muted small">This page summarises the registered document; where the two differ, the document at the tag
+    is what counts.</p>
+</section>
+
+<section id="hypotheses">
+  <h2>Hypotheses and decision rules</h2>
+  <p>A quant’s <strong>damage</strong> is its own runtime’s reference score minus its score. The
+    <strong>format effect</strong> of a matched pair is the MLX quant’s damage minus the GGUF quant’s damage. The
+    <strong>noise floor</strong> is the same statistic computed between two runs of the same reference; an effect
+    counts only if its CI excludes 0 and it exceeds the floor.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Hypothesis</th><th>Decision rule</th></tr></thead>
+    <tbody>
+      <tr><td><strong>H1</strong></td><td>At matched measured size (about 5 bpw), plain MLX 4-bit gs32 shows more agent damage than plain GGUF Q4_K_M.</td>
+        <td>Per size and benchmark: estimate &gt; 0, 95% CI excludes 0, estimate exceeds the floor, and Holm-adjusted p &lt; 0.05. Holds for a size if supported on ≥ 2 of its benchmarks (both of the 9B’s two). The headline says “supported” if it holds at ≥ 2 of 3 sizes. Secondary, labelled <em>default recipe</em>: Q4_K_M vs 4bit-gs64. Robustness: the 4B bit-width curves compared at common bpw.</td></tr>
+      <tr><td><strong>H2</strong></td><td>Calibration closes most of that gap (2B, 4B).</td>
+        <td>Per size and benchmark (BFCL, StateCarry): the interaction e<sub>plain</sub> − e<sub>cal</sub> (Q4_K_M-imat vs DWQ-gs32) has a CI that excludes 0 and a Holm-adjusted p &lt; 0.05, and the upper 95% bound of |e<sub>cal</sub>| − 0.5·e<sub>plain</sub> is below 0. “Not applicable” where H1 is not supported on that cell.</td></tr>
+      <tr><td><strong>H3</strong></td><td>Damage concentrates on decision points.</td>
+        <td>Under teacher forcing, on the matched pair: D, the decision-token flip rate minus the flip rate of prose tokens the reference was equally sure of, is &gt; 0, its CI excludes 0 and it exceeds the floor computed between the two runtimes’ references. A size is supported if both runtimes are; H3 if ≥ 2 of 3 sizes are. Outside the Holm family. The composition of broken items is descriptive.</td></tr>
+      <tr><td><strong>H4</strong></td><td>The format effect grows with context length.</td>
+        <td>Per size, on StateCarry at the matched pair: the OLS slope of the per-item format effect on log<sub>2</sub>(context tokens) is &gt; 0 and its stratified-bootstrap CI excludes 0. Also reported without the 4k bucket, with no verdict.</td></tr>
+      <tr><td><strong>H5</strong></td><td>Effects shrink with model size.</td>
+        <td>Damage at the matched 4-bit pair, per runtime, on BFCL and StateCarry 4k–32k with items paired across sizes, is ordered 2B &gt; 4B &gt; 9B in both runtimes, and the 2B − 9B difference’s CI excludes 0.</td></tr>
+      <tr><td><strong>H0</strong></td><td>BF16 llama.cpp and BF16 MLX are interchangeable.</td>
+        <td>Parity gates G1–G4 pass, and for the 2B and 4B per benchmark, the 95% CI of the BF16-vs-BF16 difference lies within ± the single-config floor.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The Holm family (α = 0.05) has 12 tests: H1 at 2B × 3 benchmarks, 4B × 3 and 9B × 2, and the H2
+    interaction at 2B and 4B × BFCL and StateCarry. A test that is not run counts as p = 1. Everything else is
+    secondary, shown with unadjusted CIs and labelled exploratory. Null results are reported with the same prominence
+    as positive ones.</p>
+</section>
+
+<section id="fixed">
+  <h2>Item lists, fixed by content hash</h2>
+  <div class="table-wrap"><table class="items">
+    <thead><tr><th>Set</th><th>Items</th><th>sha256</th></tr></thead>
+    <tbody>
+      <tr><td>BFCL subset<br><code>bfcl_subset.json</code></td><td>216, seeded (seed 0), stratified by category</td><td><code>3b8a4ce39c8bdb906e164ac7aa6451de931578bfe28ad9a4510a94c53f148f9e</code></td></tr>
+      <tr><td>τ²-bench subset<br><code>tau2_subset_60.json</code></td><td>60, 20 per domain</td><td><code>c484c7a1ff7a8d46546271b31eb0be90d3e373d87c5cd86ea402264459bdcac5</code></td></tr>
+      <tr><td>StateCarry v2<br><code>statecarry-v2.json</code></td><td>150, 10 per level and context length</td><td><code>a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0</code></td></tr>
+      <tr><td>H3 replay set, BFCL<br><code>mechanism_bfcl.json</code></td><td>58, a seeded quarter of every stratum</td><td><code>38bf56a1a211786c8140e3a4ff3c33f9e914f97776cca51e3da41903e408a0b7</code></td></tr>
+      <tr><td>H3 replay set, τ²<br><code>mechanism_tau2.json</code></td><td>15</td><td><code>ac0cbae7c34b1f8c197e2305ca6b35549cc30a06370558fb328356a5548ba743</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">No item is removed after results are seen. Items whose reference failed because of a
+    harness bug were fixed during the pilot, before the freeze.</p>
+</section>
+
+<section id="decisions">
+  <h2>Decisions taken before the data</h2>
+  <p>The pre-registration records 20 numbered decisions, each dated and taken before any main-run data. In short:</p>
+  <ol>
+    <li><strong>Calibration corpus:</strong> allenai/tulu-3-sft-mixture, 512 samples, seed 0, the same for imatrix and DWQ.</li>
+    <li><strong>Thinking mode</strong> off for the primary analysis.</li>
+    <li><strong>presence_penalty</strong> not applied.</li>
+    <li><strong>τ² user simulator:</strong> a Gemini model pinned to a dated version, temperature 0, the same for every config.</li>
+    <li><strong>Float32 LM-head arm</strong> for MLX, 4B only, lowest run priority.</li>
+    <li><strong>Judge-free τ² scoring:</strong> substring checks instead of the LLM judge; natural-language assertions on 40 of 114 retail tasks skipped and flagged.</li>
+    <li><strong>Matched size is measured, not named:</strong> the primary pair is Q4_K_M vs MLX 4bit-gs32, the nearest measured match; Q4_K_M vs 4bit-gs64 is a secondary default-recipe comparison.</li>
+    <li><strong>H2 as a 2×2 at matched size</strong> ({GGUF, MLX} × {plain, calibrated}), 2B and 4B, with a documented memory-fitting DWQ recipe and one learning-rate correction made before any benchmark data.</li>
+    <li><strong>One sampled run per config,</strong> more items instead of repeats, common random numbers across configs, and a noise-floor rerun of the 2B/4B references.</li>
+    <li><strong>Item sets</strong> fixed before the freeze (above).</li>
+    <li><strong>Floor and ceiling rule:</strong> a category whose reference score is below 10% or above 95% is reported but left out of the pooled tests.</li>
+    <li><strong>No presence penalty;</strong> loops are measured as a process metric instead.</li>
+    <li><strong>llama.cpp prompt cache off,</strong> so every call can be replayed on its own.</li>
+    <li><strong>Calibration stays on general chat data,</strong> stated as a limitation.</li>
+    <li><strong>Decision-metric details,</strong> the 65,536-token context window, and a hard cap on simulator spend: reaching it stops the batch, and it is never counted as a model failure.</li>
+    <li><strong>Analysis details:</strong> the bootstrap, permutation test, noise floors, every verdict rule above, the Holm family, and a byte-identical <code>claims.json</code>; checked on 5,000 null data sets.</li>
+    <li><strong>H3 by teacher forcing,</strong> with the replay route checked against real generation before use.</li>
+    <li><strong>One sampler order and stop set</strong> for both runtimes (temperature → top-k → top-p), and peak memory measured the same way in both.</li>
+    <li><strong>StateCarry version 2,</strong> after the pilot showed version 1 at the ceiling: levels 2–4, chosen on a references-only development set.</li>
+    <li><strong>τ² step limit of 200,</strong> the benchmark’s own default.</li>
+  </ol>
+  <p class="muted small">Each decision’s full text, with its date and reason, is in
+    <a href="https://github.com/adarshmishra0004/format-parity/blob/prereg-v1/PREREGISTRATION.md">PREREGISTRATION.md</a>.</p>
+</section>
+
+<section id="deviations">
+  <h2>Deviations after the freeze</h2>
+  <p>Every change after <code>prereg-v1</code> is logged with its date and reason. None changed an item list, a
+    metric or an analysis step because of a result. No comparison between files had been seen when any of them was
+    made; one category score of one run was seen on 12 December, as the last row says.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Change</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-05</td><td>A BFCL or τ² conversation that would cross the 65,536-token window ends there and is scored as failed; the run goes on.</td><td>A long-context tool output in one BFCL item stopped the first main run. This follows official BFCL, which records any inference error as that item’s answer.</td></tr>
+      <tr><td>2026-12-06</td><td>An empty reply from the τ² user simulator is treated as a simulator failure and re-requested, never cached.</td><td>One empty simulator reply stopped a τ² run; the retry depends only on the simulator, never on the model under test.</td></tr>
+      <tr><td>2026-12-07</td><td>Run order: the main study’s BFCL and StateCarry cells run before the remaining τ² cells.</td><td>The simulator’s prepaid credit ran out mid-run; no setting, item list or analysis step changed.</td></tr>
+      <tr><td>2026-12-12</td><td><code>formatparity verify</code> accepts the one untraced call of a conversation that ended on the context window.</td><td>The check failed on 32 BFCL conversations whose refused request was counted but never traced (see 2026-12-05). No run, score or analysis step changed. While finding this, one category score of one run (4B GGUF BF16) was seen; no other score and no comparison was.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+
+<footer>
+  <p>Summary of <code>PREREGISTRATION.md</code>. The registered document at tag <code>prereg-v1</code> is authoritative.</p>
+  <p>An independent, self-funded study by Adarsh Mishra. Text CC BY 4.0, code MIT
+    (<a href="report.html#declarations">declarations</a>).</p>
+</footer>
+</body>
+</html>

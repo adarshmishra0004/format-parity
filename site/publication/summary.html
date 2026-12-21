@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-detail="full" data-detail-lock="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It’s Not the Format, It’s the Bits: the short report (Format Parity)</title>
+<meta name="description" content="The five-minute version of a pre-registered study: at the same real size, MLX and GGUF files of Qwen3.5 showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster on a Mac. The six questions, their answers and the logic behind them.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Format Parity">
+<meta property="og:title" content="It’s Not the Format, It’s the Bits: the short report">
+<meta property="og:description" content="At the same real size, MLX and GGUF files showed no difference as AI agents beyond run-to-run noise, and MLX ran them faster on a Mac. Six questions and their answers in five minutes.">
+<meta property="og:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta property="og:url" content="https://adarshmishra0004.github.io/format-parity/summary.html">
+<link rel="canonical" href="https://adarshmishra0004.github.io/format-parity/summary.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="It’s Not the Format, It’s the Bits: the short report">
+<meta name="twitter:description" content="At the same real size, MLX and GGUF files showed no difference as AI agents beyond run-to-run noise, and MLX ran them faster on a Mac.">
+<meta name="twitter:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/reader.js"></script>
+<script type="module" src="assets/films.js"></script>
+<script type="module" src="assets/share.js"></script>
+<script type="module" src="assets/main.js"></script>
+<script type="module" src="assets/findings.js"></script>
+</head>
+<body class="report paper summary">
+<a class="skip" href="#answer">Skip to the answer</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Format Parity, the front page"><i></i><i></i><span>Format Parity</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Visual tour</a>
+      <a href="summary.html" aria-current="page">Short report</a>
+      <a href="report.html">Full report</a>
+      <a href="lab.html">Try it yourself</a>
+      <a href="preregistration.html">Pre-registration</a>
+      <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+    </nav>
+    <button type="button" class="share-btn" data-share-open>Share</button>
+    <button id="theme-toggle" type="button" aria-label="Colour theme">Auto</button>
+  </div>
+</div>
+<div id="data-banner" class="data-banner" hidden></div>
+<noscript><p class="data-banner error">The numbers on this page are filled in by JavaScript from claims.json. The text reads without it.</p></noscript>
+
+<main id="top">
+<article class="paper-body">
+
+<header class="paper-head">
+  <p class="kicker">The short report. A five-minute read.</p>
+  <h1>It’s Not the Format, It’s the Bits</h1>
+  <p class="subtitle">Same weights, same bits, different agent? A pre-registered test of MLX and GGUF files of the same
+    model, working as AI agents on a Mac</p>
+  <p class="authors">By Adarsh Mishra</p>
+  <p class="paper-links">
+    <a href="report.html">Full report, with every rule and figure</a>
+    <a href="index.html">Visual tour</a>
+    <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+  </p>
+  <div class="report-films"><button data-film="results-impact"></button></div>
+</header>
+
+<!-- ================================================================== the answer -->
+<section id="answer" class="sum-answer" aria-labelledby="answer-h">
+  <h2 id="answer-h">The answer</h2>
+  <p class="sum-lead">At the same real size, MLX and GGUF copies of the same model showed no difference as AI agents
+    that beat run-to-run noise, and MLX ran them faster on our Mac. What did change an agent was how many bits it
+    really kept, whether it was shrunk carefully, and which skill was tested.</p>
+  <ul class="sum-stats">
+    <li><b data-calc="h1Tally"></b><span>registered format tests found a gap beyond run-to-run noise</span></li>
+    <li><b data-calc="fourBitRange"></b><span>real bits per weight in the 4B’s files sold as “4-bit”</span></li>
+    <li><b data-calc="scPlainMin"></b><span>of the 4B’s long-chat memory kept by the weakest common 4-bit file (MLX’s default), while
+      its function calling kept <span data-calc="bfclPlainRange"></span></span></li>
+    <li><b data-calc="decodeGain4B"></b><span>faster writing for the 4B’s MLX copy, at equal size</span></li>
+  </ul>
+</section>
+
+<!-- ================================================================== what we measured -->
+<section id="measured" aria-labelledby="measured-h">
+  <h2 id="measured-h"><span class="sn">1</span>What we measured</h2>
+  <p>A language model is billions of learned numbers, its weights. To fit a laptop, each weight is rounded from 16
+    bits to about 4. On a Mac two formats do this, each with its own recipe: <b>GGUF</b>, used by llama.cpp and
+    Ollama, and <b>MLX</b>, Apple’s own framework. People choose between them as if the choice did not matter. We
+    tested whether it does.</p>
+  <p>We took Qwen3.5 at three sizes (2B, 4B and 9B), made both kinds of file, and paired the GGUF Q4_K_M and MLX
+    4-bit (groups of 32) files whose measured sizes are closest. Each file was scored against its own uncompressed
+    original in the same program (at 9B, the 8-bit file, since the original does not fit). Three tests probe three
+    skills an agent needs: calling functions (BFCL), serving a simulated customer (τ²-bench), and keeping track of
+    facts that change during a long chat of 4,000 to 64,000 tokens (StateCarry). Both programs got identical inputs
+    through one proxy and were scored by one shared checker, on one Mac (M5 Pro, 24 GB) with pinned versions. For scale, the uncompressed 4B scored <span data-claim="score/qwen35-4b/gguf/BF16/bfcl" data-format="pct"></span> on BFCL in both programs, <span data-claim="score/qwen35-4b/gguf/BF16/statecarry" data-format="pct"></span> and <span data-claim="score/qwen35-4b/mlx/bf16/statecarry" data-format="pct"></span> on StateCarry, and <span data-claim="score/qwen35-4b/gguf/BF16/tau2" data-format="pct"></span> and <span data-claim="score/qwen35-4b/mlx/bf16/tau2" data-format="pct"></span> on τ²-bench (GGUF and MLX references).</p>
+</section>
+
+<!-- ================================================================== the logic -->
+<section id="logic" aria-labelledby="logic-h">
+  <h2 id="logic-h"><span class="sn">2</span>How a difference counts</h2>
+  <p>The questions, our guesses and the rules that decide them were written down and frozen on 5 December 2026,
+    before the main runs. The frozen analysis code then ran on all the data. A gap counts only if it passes three bars:</p>
+  <ol class="sum-bars">
+    <li><b>It is not zero.</b> Its 95% interval leaves out zero.</li>
+    <li><b>It beats luck.</b> It is bigger than the noise floor: how much simply running the unchanged original
+      again moves its score.</li>
+    <li><b>It survives many tests.</b> For the twelve core tests, it survives the Holm correction for testing many
+      things at once.</li>
+  </ol>
+</section>
+
+<!-- ================================================================== the six questions -->
+<section id="questions" aria-labelledby="questions-h">
+  <h2 id="questions-h"><span class="sn">3</span>Six questions, six answers</h2>
+  <div class="table-wrap">
+    <table class="sum-q">
+      <caption>Each question with the guess we wrote first and what the frozen rule found.</caption>
+      <thead><tr><th scope="col">Question</th><th scope="col">Our guess, written first</th><th scope="col">Answer</th></tr></thead>
+      <tbody>
+        <tr class="main"><th scope="row"><span class="qid">H1</span>Does the file format matter, at the same size?
+            <span class="note">The main question</span></th>
+          <td>The MLX file loses more agent skill than the GGUF file.</td>
+          <td><span class="q-badge" data-verdict="H1"></span> <span data-calc="h1Tally"></span> format tests found a
+            gap beyond noise. The largest, on the 9B’s fact-keeping test, was
+            <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span>: under its
+            <span data-claim="H1/9B/statecarry" data-field="floor" data-format="ppSize"></span> noise floor, borrowed from the 2B because the 9B had no second run, and it did
+            not survive the correction (Holm p <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>).</td></tr>
+        <tr><th scope="row"><span class="qid">H0</span>Are the two programs a fair match to begin with?
+            <span class="note">The sanity check</span></th>
+          <td>Uncompressed, llama.cpp and MLX score the same.</td>
+          <td><span class="q-badge" data-verdict="H0-runtime/2B/bfcl H0-runtime/2B/statecarry H0-runtime/2B/tau2 H0-runtime/4B/bfcl H0-runtime/4B/statecarry H0-runtime/4B/tau2"></span>
+            They scored the same within noise on <span data-calc="h0Tally"></span> checks.</td></tr>
+        <tr><th scope="row"><span class="qid">H2</span>Does careful (calibrated) rounding close the gap?</th>
+          <td>Calibrated files close most of the gap.</td>
+          <td><span class="q-badge" data-verdict="H2/2B/bfcl H2/2B/statecarry H2/4B/bfcl H2/4B/statecarry"></span>
+            With no gap in H1, there was nothing to close.</td></tr>
+        <tr><th scope="row"><span class="qid">H3</span>Do the mistakes happen at decisions?</th>
+          <td>Shrinking changes the words that pick a tool or a value more than ordinary words.</td>
+          <td><span class="q-badge" data-verdict="H3"></span> It held <span data-calc="h3BySize"></span>, short of the
+            2 of 3 sizes the rule needs. Where it held, the excess was at most <span data-calc="h3MaxExcess"></span>,
+            and the two formats did not differ.</td></tr>
+        <tr><th scope="row"><span class="qid">H4</span>Does the gap grow in longer conversations?</th>
+          <td>Yes: the longer the chat, the bigger the gap.</td>
+          <td><span class="q-badge" data-verdict="H4/2B H4/4B H4/9B"></span> It did not grow from 4,000 to 64,000
+            tokens (32,000 at 9B), at any size.</td></tr>
+        <tr><th scope="row"><span class="qid">H5</span>Do bigger models cope better?</th>
+          <td>Damage falls from 2B to 4B to 9B.</td>
+          <td><span class="q-badge" data-verdict="H5"></span> The 4B lost least in both formats, and the 9B lost about
+            as much as the 2B.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== what does change an agent -->
+<section id="changes" aria-labelledby="changes-h">
+  <h2 id="changes-h"><span class="sn">4</span>So what does change an agent?</h2>
+  <p>These are measurements from the same runs, not registered tests. Each carries its full numbers in the
+    <a href="report.html#results">full report</a>.</p>
+  <ol class="sum-finds">
+    <li><b>“4-bit” is not one size.</b> The 4B’s files sold as “4-bit” keep <span data-calc="fourBitRange"></span>
+      real bits per weight. Along the 4B’s size curves, at equal real bits, the two formats’ difference was within
+      noise at <span data-calc="curveNoDiff"></span> points, from <span data-calc="curveBpwRange"></span> bits, though
+      each test leaned one way throughout. At 2B and 9B, with fewer files, more bits did not always mean more kept.</li>
+    <li><b>A function-calling test alone can’t see the damage.</b> The three common 4-bit files of the 4B kept
+      <span data-calc="bfclPlainRange"></span> of its function-calling score, but as little as
+      <span data-calc="scPlainMin"></span> of its long-chat memory score.</li>
+    <li><b>Careful shrinking came out ahead.</b> Calibrated files kept more than plain files of the same size in
+      <span data-calc="calibWins"></span> comparisons. Each single difference is within noise; the steady direction is
+      the finding.</li>
+    <li><b>MLX was faster on our Mac.</b> At equal size, MLX wrote <span data-calc="decodeGainRange"></span>
+      faster and read prompts <span data-calc="prefillGainRange"></span> faster.</li>
+    <li><b>Luck is large.</b> Running the unchanged original again changed the outcome of
+      <span data-calc="rerunRange"></span> of function-calling items; 4-bit compression changed
+      <span data-calc="quantFlipRange"></span>. A single-run gap of a few points can be luck.</li>
+    <li><b>How the agents slipped.</b> Rarely by picking the wrong tool. Most often they picked the right one and
+      filled in a wrong value, often an old one from earlier in the chat. Both formats slipped this way, and so did
+      the 4B originals on a second run (exploratory).</li>
+  </ol>
+</section>
+
+<!-- ================================================================== what to do -->
+<section id="practice" aria-labelledby="practice-h">
+  <h2 id="practice-h"><span class="sn">5</span>What to do with it</h2>
+  <ul class="sum-do">
+    <li><b>If you run an AI agent on a Mac,</b> at work or at home: use the format your tools support, and MLX if you
+      can, for speed. Choose a file by its measured size, not its “4-bit” label: about five real bits or more,
+      calibrated where you can. A calibrated 4B file of that size takes <span data-calc="diskCal4B"></span> on disk
+      and runs on your own machine. Before trusting it, test it on long, multi-step tasks like yours, more than
+      once.</li>
+    <li><b>If you make apps or publish models:</b> show the measured bits per weight beside every file, and offer
+      calibrated files first.</li>
+    <li><b>If you build benchmarks:</b> function-calling tests alone miss damage to memory over a long chat, and single runs sit
+      inside the noise. Test multi-step skills and report the run-to-run noise.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== how sure -->
+<section id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h"><span class="sn">6</span>How sure we are</h2>
+  <ul>
+    <li><b>One machine, one model family.</b> One Mac (M5 Pro, 24 GB), Qwen3.5 at three sizes, pinned runtime
+      versions, thinking mode off. Other chips, models or versions may differ.</li>
+    <li><b>No gap found is not proof of no gap.</b> The study rules out large format gaps, not small ones. Noise
+      floors are several points wide, and on τ²-bench very wide (at 4B,
+      <span data-claim="H1/4B/tau2" data-field="floor" data-format="ppSize"></span>).</li>
+    <li><b>“It’s the bits” rests mainly on the 4B,</b> the only size tested with many files. At 2B and 9B more bits
+      did not always mean more kept: at 2B the GGUF Q4_K_M file (<span data-claim="bpw/qwen35-2b/gguf/Q4_K_M" data-format="bpw"></span> bits per weight) kept <span data-claim="retention/qwen35-2b/gguf/Q4_K_M/statecarry" data-format="ratio"></span> of its StateCarry score, against <span data-claim="retention/qwen35-2b/mlx/4bit-gs32/statecarry" data-format="ratio"></span> for MLX 4bit-gs32 (<span data-claim="bpw/qwen35-2b/mlx/4bit-gs32" data-format="bpw"></span>) and <span data-claim="retention/qwen35-2b/mlx/4bit-gs64/statecarry" data-format="ratio"></span> for 4bit-gs64 (<span data-claim="bpw/qwen35-2b/mlx/4bit-gs64" data-format="bpw"></span>).</li>
+    <li><b>Only the six questions are registered tests.</b> Everything in Section 4 is a measurement or an
+      exploratory pattern, and decides no question.</li>
+    <li><b>Four changes after the freeze,</b> each dated and made before any comparison between files was seen, are listed on the
+      <a href="preregistration.html#deviations">pre-registration page</a>.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== check -->
+<section id="check" aria-labelledby="check-h">
+  <h2 id="check-h"><span class="sn">7</span>Check every number</h2>
+  <p>Every number on this page is read from <code>claims.json</code>, built by the frozen analysis code; none is
+    typed by hand. One command, <code>formatparity verify</code>, rebuilt it byte for byte from the raw traces, which will
+    be published as a dataset so anyone can repeat this. A random
+    <span data-replay="share"></span> of all <span data-replay="calls"></span> model calls was sent to the models again:
+    <span data-replay="n_identical"></span> of <span data-replay="n_replayed"></span> gave the same tokens, word piece
+    for word piece.</p>
+  <p class="sum-next">Want the detail? The <a href="report.html">full report</a> has every definition, rule, figure and
+    table. Prefer pictures? Take the <a href="index.html">visual tour</a>.</p>
+</section>
+
+</article>
+</main>
+
+<footer>
+  <p>Every result number on this page is read from <code>claims.json</code> by claim id; none is typed by hand.
+    Design facts (models, versions, tests, rules) are quoted from the frozen pre-registration.</p>
+  <p>An independent, self-funded study, written with help from Claude (Anthropic). Text CC BY 4.0, code MIT.
+    See the <a href="report.html#declarations">declarations</a>.</p>
+  <div class="audit" data-audit></div>
+</footer>
+</body>
+</html>

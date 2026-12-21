@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- The source of assets/og.png, the 1200×630 share image. No result number appears on it (those live in claims.json).
+     Rebuild: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --user-data-dir="$(mktemp -d)" --window-size=1200,630 --screenshot=assets/og.png tools/og-card.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Format Parity share image</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; color: #f3f5fa;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(120% 110% at 82% 40%, #13214a 0%, #080d1d 55%, #05070e 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas { position: absolute; inset: 0; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,7,14,0.97) 0%, rgba(5,7,14,0.9) 40%, rgba(5,7,14,0.35) 70%, rgba(5,7,14,0.1) 100%); }
+  .in { position: absolute; left: 84px; top: 74px; right: 84px; bottom: 64px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 650; letter-spacing: -0.01em; }
+  .brand i { display: inline-block; width: 13px; height: 30px; border-radius: 7px; }
+  .brand i:first-child { background: #3b82f6; }
+  .brand i:nth-child(2) { background: #ff8f1c; margin-left: -10px; }
+  h1 { margin: auto 0 0; font-size: 104px; line-height: 0.98; font-weight: 680; letter-spacing: -0.048em; }
+  h1 span { display: block; }
+  p { margin: 30px 0 0; max-width: 680px; font-size: 29px; line-height: 1.32; color: rgba(243,245,250,0.78); letter-spacing: -0.005em; }
+  .fmt { display: inline-block; padding: 0 10px 2px; border-radius: 10px; font-weight: 650; font-size: 0.9em; }
+  .mlx { color: #ffb46b; background: rgba(255,143,28,0.16); box-shadow: inset 0 0 0 1.5px rgba(255,143,28,0.5); }
+  .gguf { color: #8ab8ff; background: rgba(59,130,246,0.18); box-shadow: inset 0 0 0 1.5px rgba(59,130,246,0.5); }
+  .foot { margin-top: 34px; font-size: 22px; color: rgba(243,245,250,0.55); }
+</style>
+</head>
+<body>
+<canvas width="1200" height="630" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div class="in">
+  <div class="brand"><i></i><i></i><span>Format Parity</span></div>
+  <h1><span>It’s not the format.</span><span>It’s the bits.</span></h1>
+  <p>At the same real size, <span class="fmt mlx">MLX</span> and <span class="fmt gguf">GGUF</span> copies of the same
+    model showed no agent gap beyond run-to-run noise.</p>
+  <div class="foot">A pre-registered study of Qwen3.5 on Apple Silicon</div>
+</div>
+<script>
+  // A field of squares in the site's two colours: decoration, not data.
+  const g = document.querySelector("canvas").getContext("2d");
+  let seed = 20261214;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const S = 22, GAP = 5;
+  for (let y = 6; y < 630; y += S + GAP) {
+    for (let x = 6; x < 1200; x += S + GAP) {
+      const r = rnd(), a = 0.25 + 0.75 * rnd() * (x / 1200);
+      g.fillStyle = r < 0.42 ? `rgba(59,130,246,${a})` : r < 0.84 ? `rgba(255,143,28,${a})` : `rgba(243,245,250,${a * 0.9})`;
+      g.beginPath(); g.roundRect(x, y, S, S, 4); g.fill();
+    }
+  }
+</script>
+</body>
+</html>
