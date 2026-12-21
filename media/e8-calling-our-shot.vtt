@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:01.967
+Calling our shot.
+
+00:00:01.987 --> 00:00:04.419
+Before a big match, you could write down your
+
+00:00:04.439 --> 00:00:07.337
+prediction, seal it in an envelope, and date it.
+
+00:00:07.357 --> 00:00:09.227
+Then nobody can say you changed
+
+00:00:09.247 --> 00:00:11.171
+it after the final whistle.
+
+00:00:12.841 --> 00:00:14.550
+Our study did the same.
+
+00:00:14.570 --> 00:00:16.339
+Before the main tests began,
+
+00:00:16.359 --> 00:00:19.178
+we wrote down the questions, our predictions,
+
+00:00:19.198 --> 00:00:22.992
+the exams, and exactly how every score would be counted.
+
+00:00:23.012 --> 00:00:26.921
+Then we froze it, on 5 December 2026.
+
+00:00:26.941 --> 00:00:30.023
+That's called a pre-registration, and it's public.
+
+00:00:31.894 --> 00:00:34.565
+Any change after that gets a dated note,
+
+00:00:34.585 --> 00:00:36.271
+saying what changed, why,
+
+00:00:36.291 --> 00:00:39.575
+and whether it came before or after the data.
+
+00:00:41.445 --> 00:00:44.339
+During the runs, every step leaves a receipt.
+
+00:00:44.359 --> 00:00:47.667
+Each receipt carries a fingerprint of the one before it,
+
+00:00:47.687 --> 00:00:49.312
+like links in a chain.
+
+00:00:49.332 --> 00:00:52.012
+Change one receipt, and the chain breaks.
+
+00:00:52.032 --> 00:00:54.227
+When a run ends, its last fingerprint
+
+00:00:54.247 --> 00:00:56.268
+goes into the study's ledger.
+
+00:00:58.137 --> 00:01:00.868
+And afterwards, one command checks it all:
+
+00:01:00.888 --> 00:01:02.572
+formatparity verify.
+
+00:01:02.592 --> 00:01:05.867
+It follows every chain, scores every answer again,
+
+00:01:05.887 --> 00:01:09.393
+and rebuilds every number from the saved results.
+
+00:01:09.413 --> 00:01:11.826
+If anything was changed, it says so.
+
+00:01:13.895 --> 00:01:16.952
+Rules sealed before the data, every run sealed as
+
+00:01:16.972 --> 00:01:20.389
+it happens, and one command to check it all after.
+
+00:01:20.409 --> 00:01:22.728
+So you don't have to take our word for it.
+
+00:01:25.798 --> 00:01:27.651
+That's the last of our terms.
+
+00:01:27.671 --> 00:01:29.381
+Next: what we found.

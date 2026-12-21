@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-detail="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it yourself: nine hands-on steps (Format Parity)</title>
+<meta name="description" content="Nine hands-on steps, a minute each: what a model is, how compression rounds it, how GGUF and MLX differ, what an agent does, and when a difference counts.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Try it yourself: nine hands-on steps">
+<meta property="og:description" content="Play with the ideas behind the Format Parity study: rounding, two ways to pack a model, agents, fair tests and luck.">
+<meta property="og:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta property="og:url" content="https://adarshmishra0004.github.io/format-parity/lab.html">
+<link rel="canonical" href="https://adarshmishra0004.github.io/format-parity/lab.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
+<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e1a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/reader.js"></script>
+<script type="module" src="assets/scenes.js"></script>
+<script type="module" src="assets/films.js"></script>
+<script type="module" src="assets/share.js"></script>
+<script type="module" src="assets/story.js"></script>
+<script type="module" src="assets/main.js"></script>
+</head>
+<body class="story lab">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#s1">Skip to the steps</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Format Parity, the front page"><i></i><i></i><span>Format Parity</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Visual tour</a>
+      <a href="summary.html">Short report</a>
+      <a href="report.html">Full report</a>
+      <a href="lab.html" aria-current="page">Try it yourself</a>
+      <a href="preregistration.html">Pre-registration</a>
+      <a href="https://github.com/adarshmishra0004/format-parity">Code</a>
+    </nav>
+    <span class="seg lens" role="group" aria-label="Explain it for">
+      <button type="button" data-detail-set="plain" aria-pressed="true">New to AI</button>
+      <button type="button" data-detail-set="full" aria-pressed="false">I build with AI</button>
+    </span>
+    <button type="button" class="share-btn" data-share-open>Share</button>
+    <button id="theme-toggle" type="button" aria-label="Colour theme">Auto</button>
+  </div>
+</div>
+<div id="data-banner" class="data-banner" hidden></div>
+<noscript><p class="data-banner error">These steps are interactive and need JavaScript. The <a href="report.html">full report</a> reads without it.</p></noscript>
+
+<main id="top">
+<header class="lab-head">
+  <h1>Try it yourself.</h1>
+  <p>Nine hands-on steps, about a minute each, from “what is a model?” to “when does a difference count?”.
+    Every number in them is made up or follows from a definition, and says so.</p>
+  <p class="lab-lens">Switch <b>I build with AI</b> at the top for a one-line technical note under each step.</p>
+  <ol class="lab-map" aria-label="The nine steps">
+    <li><a href="#s1"><b>1</b>A model is numbers</a></li>
+    <li><a href="#s2"><b>2</b>Rounding</a></li>
+    <li><a href="#s3"><b>3</b>GGUF vs MLX</a></li>
+    <li><a href="#s4"><b>4</b>Agents use tools</a></li>
+    <li><a href="#s5"><b>5</b>Three tests</a></li>
+    <li><a href="#s6"><b>6</b>A fair race</a></li>
+    <li><a href="#s7"><b>7</b>What each loses</a></li>
+    <li><a href="#s8"><b>8</b>Beating chance</a></li>
+    <li><a href="#s9"><b>9</b>Your bet</a></li>
+  </ol>
+</header>
+<nav class="lab-rail moves-nav" aria-hidden="true"><a href="#s1" tabindex="-1"><b>1</b><span>A model is numbers</span></a><a href="#s2" tabindex="-1"><b>2</b><span>Rounding</span></a><a href="#s3" tabindex="-1"><b>3</b><span>GGUF vs MLX</span></a><a href="#s4" tabindex="-1"><b>4</b><span>Agents use tools</span></a><a href="#s5" tabindex="-1"><b>5</b><span>Three tests</span></a><a href="#s6" tabindex="-1"><b>6</b><span>A fair race</span></a><a href="#s7" tabindex="-1"><b>7</b><span>What each loses</span></a><a href="#s8" tabindex="-1"><b>8</b><span>Beating chance</span></a><a href="#s9" tabindex="-1"><b>9</b><span>Your bet</span></a></nav>
+
+<section class="scene" id="s1">
+  <div class="scene-text">
+    <p class="step">Step 1 of 9</p>
+    <h2>An AI model is a huge grid of numbers.</h2>
+    <p>Each square stands for one of the model’s numbers, called weights. The 4B model has more than 4 billion.
+      The original file gives each one 16 bits.</p>
+    <p class="hint">Pick fewer bits. Each number can then take fewer values, so neighbouring shades merge.</p>
+    <p class="builders">The originals are BF16: 16 bits per weight, so 2<sup>16</sup> possible values. At 4 bits
+      there are 2<sup>4</sup> = 16.</p>
+    <button data-film="e2-quantization"></button>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="grid"></div></div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="scene-text">
+    <p class="step">Step 2 of 9</p>
+    <h2>Compression rounds each number to the nearest tick.</h2>
+    <p>With 3 bits, a ruler has only 8 ticks. One unusually large number stretches the ruler, and every other
+      number rounds worse.</p>
+    <p class="hint">Add the large number, then split into groups: each group gets its own ruler, at the cost of
+      storing more rulers.</p>
+    <p class="builders">This is affine quantization: per group, store a scale and an offset, then a small integer
+      per weight. Smaller groups cost more storage per weight.</p>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="ruler"></div></div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="scene-text">
+    <p class="step">Step 3 of 9</p>
+    <h2>GGUF and MLX round in different ways.</h2>
+    <p>Both store numbers in 4 bits, but they group them and keep their notes differently. So the study measured
+      every file’s real size and paired the two that match most closely.</p>
+    <p class="hint">Hover a label in the diagrams for what it stores.</p>
+    <p class="builders">MLX 4bit-gs32: 4 + 32/32 = 5.0 bits per weight. GGUF Q4_K: 4.5, and Q4_K_M keeps some
+      sensitive tensors at Q6_K, so its measured size is higher.</p>
+    <div class="chips"><button data-film="e3-two-ways"></button><button data-film="e4-same-size"></button></div>
+  </div>
+  <div class="scene-visual">
+    <div data-scene="recipes"></div>
+    <figure>
+      <div data-figure="pairbars"><p class="muted small">Loading…</p></div>
+      <figcaption>Measured from the study’s files for the 4B model. GGUF Q4_K_M and MLX 4bit-gs32 are the
+        <b>matched pair</b> the main question compares.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="scene-text">
+    <p class="step">Step 4 of 9</p>
+    <h2>An agent is a model that uses tools.</h2>
+    <p>It reads a request, calls a tool with exact values, reads the reply and acts. One wrong digit can sink the
+      whole task.</p>
+    <p class="hint">Watch both copies take the same request, or step through it yourself. They differ by one digit.</p>
+    <p class="builders">A few decision tokens carry the outcome: the call opener, the tool name and the argument
+      values. The study scores the calls, not the chat.</p>
+    <button data-film="e1-agent"></button>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="agent"></div></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="scene-text">
+    <p class="step">Step 5 of 9</p>
+    <h2>Three tests of agent skill.</h2>
+    <p>Every file sits the same fixed tasks: calling functions, serving customers, and keeping track of facts in
+      long conversations.</p>
+    <p class="builders">BFCL v4 (a stratified 216-item subset), τ²-bench (retail, airline and telecom, on the 2B and
+      4B) and StateCarry (the study’s own, 4k to 64k tokens).</p>
+    <button data-film="e5-testing"></button>
+  </div>
+  <div class="scene-visual"><div data-scene="tests"></div></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="scene-text">
+    <p class="step">Step 6 of 9</p>
+    <h2>A fair race: only the file changes.</h2>
+    <p>Both programs get the same prompts and settings, and one shared checker scores both.</p>
+    <p class="hint">Tap a rule to see what is kept the same.</p>
+    <p class="builders">One proxy applies the Hugging Face chat template and tokenizer and sends token IDs to both
+      runtimes. Same sampler, same order, no constrained decoding, llama.cpp prompt cache off.</p>
+    <button data-film="e6-fair-race"></button>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="fair"></div></div>
+</section>
+
+<section class="scene" id="s7">
+  <div class="scene-text">
+    <p class="step">Step 7 of 9</p>
+    <h2>We measure what each format loses.</h2>
+    <p>Each compressed file is compared with its own original. The <strong>format effect</strong> is the
+      difference between the two losses.</p>
+    <p class="builders">Damage = reference score − quantized score, within one runtime. Format effect = MLX damage
+      − GGUF damage: a difference in differences.</p>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="damage"></div></div>
+</section>
+
+<section class="scene" id="s8">
+  <div class="scene-text">
+    <p class="step">Step 8 of 9</p>
+    <h2>A difference has to beat chance.</h2>
+    <p>Scores wobble even when nothing changes. A difference counts only if it passes both checks, which were
+      fixed before any data.</p>
+    <p class="hint">Move the sliders and watch the verdict.</p>
+    <p class="builders">A paired bootstrap interval must exclude zero and clear the noise floor (the same reference
+      run with two seeds), with Holm correction across the 12 core tests.</p>
+    <button data-film="e7-luck"></button>
+  </div>
+  <div class="scene-visual"><div class="sc" data-scene="real"></div></div>
+</section>
+
+<section class="scene stack" id="s9">
+  <div class="scene-text">
+    <p class="step">Step 9 of 9</p>
+    <h2>Six questions, with the rules fixed in advance.</h2>
+    <p>Each pill is one registered test, filled in from the analysis. Make your guess, then see how it went.</p>
+  </div>
+  <div class="scene-visual">
+    <div data-figure="questions"><p class="muted small">Loading…</p></div>
+    <div class="sc" data-scene="guess"></div>
+  </div>
+</section>
+
+<nav class="lab-next" aria-label="Where next">
+  <a href="index.html#findings"><strong>See what we found</strong>The answer, in one minute.</a>
+  <a href="report.html"><strong>Read the full report</strong>Every definition, rule and figure.</a>
+  <a href="index.html#films"><strong>Watch the films</strong>The whole study in four minutes.</a>
+</nav>
+</main>
+
+<footer>
+  <p>The steps use made-up numbers or definitions, and say so. Study numbers are read from <code>claims.json</code>
+    by name; none is typed by hand. No cookies, no tracking. By Adarsh Mishra. Text CC BY 4.0, code MIT
+    (<a href="report.html#declarations">declarations</a>).</p>
+  <div class="audit" data-audit></div>
+</footer>
+</body>
+</html>

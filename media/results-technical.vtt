@@ -1,0 +1,337 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:03.983
+If you ship an agent on a Mac, you choose a file
+
+00:00:04.003 --> 00:00:08.278
+format before you write a line of code: MLX or GGUF.
+
+00:00:08.298 --> 00:00:09.976
+At the same real size, does
+
+00:00:09.996 --> 00:00:13.005
+that choice change how well the agent works?
+
+00:00:13.025 --> 00:00:15.356
+We wrote down how we'd judge the answer
+
+00:00:15.376 --> 00:00:17.470
+before we saw a single result.
+
+00:00:18.940 --> 00:00:23.504
+The setup: one Mac, an M5 Pro with 24 gigabytes.
+
+00:00:23.524 --> 00:00:26.285
+One model family, Qwen3.5,
+
+00:00:26.305 --> 00:00:29.221
+at 2, 4 and 9 billion weights.
+
+00:00:29.241 --> 00:00:33.020
+Pinned versions of llama.cpp and MLX.
+
+00:00:33.040 --> 00:00:37.347
+In all, 13,396 graded attempts.
+
+00:00:38.817 --> 00:00:40.126
+The primary pair:
+
+00:00:40.146 --> 00:00:44.693
+Q4_K_M against MLX 4-bit, group size 32.
+
+00:00:44.713 --> 00:00:49.743
+On the 4B, that's 5.19 against 5.00 bits per weight.
+
+00:00:49.763 --> 00:00:53.430
+Each file is judged against its own engine's reference;
+
+00:00:53.450 --> 00:00:56.085
+the 9B's is its 8-bit copy.
+
+00:00:57.655 --> 00:01:00.550
+Three benchmarks: BFCL for tool calls,
+
+00:01:00.570 --> 00:01:03.464
+τ²-bench for customer-service chats,
+
+00:01:03.484 --> 00:01:06.808
+StateCarry for facts that change mid-chat.
+
+00:01:06.828 --> 00:01:09.456
+The effect is a difference of damage:
+
+00:01:09.476 --> 00:01:13.161
+the MLX file's loss, minus the GGUF file's.
+
+00:01:13.181 --> 00:01:17.247
+It counts only if its 95% interval excludes zero,
+
+00:01:17.267 --> 00:01:19.166
+clears a measured noise floor,
+
+00:01:19.186 --> 00:01:22.549
+and survives Holm correction across 12 tests.
+
+00:01:24.219 --> 00:01:26.160
+The answer, in one line.
+
+00:01:26.180 --> 00:01:27.697
+It's not the format.
+
+00:01:27.717 --> 00:01:28.948
+It's the bits.
+
+00:01:31.817 --> 00:01:35.384
+H1, a format effect, is not supported at any size:
+
+00:01:35.404 --> 00:01:38.979
+all 8 cells sit inside their noise floors.
+
+00:01:38.999 --> 00:01:43.195
+On BFCL, the intervals rule out an MLX penalty bigger
+
+00:01:43.215 --> 00:01:50.629
+than 11.4 points at 2B, 5.8 at 4B and 3.7 at 9B.
+
+00:01:50.649 --> 00:01:55.771
+One cell leaned: the 9B on StateCarry, at 11.7 points.
+
+00:01:55.791 --> 00:01:59.344
+It stayed under its 16-point noise floor, a floor
+
+00:01:59.364 --> 00:02:04.151
+borrowed from the 2B, with a Holm-corrected p of 0.175,
+
+00:02:04.171 --> 00:02:07.239
+so by the sealed rule it is not an effect.
+
+00:02:07.259 --> 00:02:08.525
+And H0 holds:
+
+00:02:08.545 --> 00:02:12.803
+the two full-size references agree in 6 of 6 cells.
+
+00:02:14.674 --> 00:02:17.683
+Finding two: 4-bit is not one size.
+
+00:02:17.703 --> 00:02:23.022
+On the 4B, Q4_K_M keeps 5.19 bits per weight;
+
+00:02:23.042 --> 00:02:26.813
+MLX's default 4-bit, group size 64,
+
+00:02:26.833 --> 00:02:34.523
+4.50; group size 32, 5.00; MXFP4, 4.25.
+
+00:02:34.543 --> 00:02:37.070
+Pit the two defaults against each other,
+
+00:02:37.090 --> 00:02:39.968
+and you are comparing sizes, not formats.
+
+00:02:41.538 --> 00:02:42.466
+Finding three:
+
+00:02:42.486 --> 00:02:45.479
+a tool-calling test can miss state damage.
+
+00:02:45.499 --> 00:02:47.931
+The 4B's plain 4-bit files kept
+
+00:02:47.951 --> 00:02:52.252
+96 to 102% of their BFCL score.
+
+00:02:52.272 --> 00:02:55.905
+On StateCarry: 91.2 for Q4_K_M,
+
+00:02:55.925 --> 00:03:02.798
+86.2 for group size 32, and 75.5% for 64,
+
+00:03:02.818 --> 00:03:06.949
+where the last two intervals exclude 100%.
+
+00:03:06.969 --> 00:03:08.277
+At 2B and 9B,
+
+00:03:08.297 --> 00:03:11.357
+more bits did not clearly mean more memory.
+
+00:03:11.377 --> 00:03:13.433
+Test the skill your agent needs.
+
+00:03:15.103 --> 00:03:18.416
+Finding four: calibration is a free upgrade.
+
+00:03:18.436 --> 00:03:22.686
+imatrix for GGUF, DWQ for MLX.
+
+00:03:22.706 --> 00:03:26.124
+At the same size on disk, the calibrated file kept more
+
+00:03:26.144 --> 00:03:29.493
+than the plain one in 8 of 8 comparisons.
+
+00:03:29.513 --> 00:03:31.631
+Most single gaps sit within noise;
+
+00:03:31.651 --> 00:03:33.700
+the direction is what holds.
+
+00:03:33.720 --> 00:03:37.219
+The largest gap: the 2B's GGUF on StateCarry,
+
+00:03:37.239 --> 00:03:41.364
+70.6% against 38.2%.
+
+00:03:41.384 --> 00:03:45.318
+H2, the registered calibration test, was not applicable,
+
+00:03:45.338 --> 00:03:48.938
+because its trigger, an H1 gap, never happened.
+
+00:03:48.958 --> 00:03:52.027
+So this is a descriptive pattern, not H2.
+
+00:03:53.697 --> 00:03:57.469
+Finding five: at matched size, MLX is faster.
+
+00:03:57.489 --> 00:04:02.859
+Median decode on the 4B: 86 tokens a second against 69.
+
+00:04:02.879 --> 00:04:08.865
+Prefill: 2,483 against 1,541.
+
+00:04:08.885 --> 00:04:12.381
+On the 9B, decode is 50 against 44.
+
+00:04:13.951 --> 00:04:17.655
+Finding six: rerun noise is as big as the effects.
+
+00:04:17.675 --> 00:04:21.001
+A second seed of the same full-size reference
+
+00:04:21.021 --> 00:04:27.257
+changed the outcome on 9.6 to 13.1% of BFCL items;
+
+00:04:27.277 --> 00:04:32.927
+the 4-bit files changed 10.6 to 17.9%.
+
+00:04:32.947 --> 00:04:36.323
+That's why every gap had to clear a measured floor,
+
+00:04:36.343 --> 00:04:38.675
+and why, on test sets of this size,
+
+00:04:38.695 --> 00:04:42.617
+a single-run gap of a few points sits inside the noise.
+
+00:04:44.286 --> 00:04:46.740
+Two more registered tests came back null.
+
+00:04:46.760 --> 00:04:50.362
+H4: the format gap does not grow with context,
+
+00:04:50.382 --> 00:04:55.575
+from 4k to 64k tokens; 32k on the 9B.
+
+00:04:55.595 --> 00:04:58.158
+H5: bigger is not steadily safer;
+
+00:04:58.178 --> 00:05:01.470
+the 4B lost least, in both formats.
+
+00:05:03.040 --> 00:05:05.355
+H3 looked inside the model.
+
+00:05:05.375 --> 00:05:09.284
+With teacher forcing, each 4-bit file and its reference
+
+00:05:09.304 --> 00:05:13.173
+read the same recorded conversations, token by token.
+
+00:05:13.193 --> 00:05:16.650
+Did its top choice flip more often on decision tokens,
+
+00:05:16.670 --> 00:05:18.673
+tool names and argument values,
+
+00:05:18.693 --> 00:05:22.068
+than on prose the reference was equally sure of?
+
+00:05:22.088 --> 00:05:24.538
+At 2B, yes, in both runtimes:
+
+00:05:24.558 --> 00:05:31.648
+by 0.65 points for GGUF, interval 0.02 to 1.35,
+
+00:05:31.668 --> 00:05:38.818
+and 0.92 for MLX, interval 0.33 to 1.53.
+
+00:05:38.838 --> 00:05:42.518
+At 4B only the MLX file passed; at 9B,
+
+00:05:42.538 --> 00:05:46.142
+neither; and the MLX minus GGUF difference
+
+00:05:46.162 --> 00:05:49.296
+in D sits within noise at every size.
+
+00:05:49.316 --> 00:05:53.581
+The rule needs 2 of 3 sizes, so H3 is not supported.
+
+00:05:55.451 --> 00:05:56.852
+What to do with it.
+
+00:05:56.872 --> 00:06:00.350
+App makers: show real bits per weight, not "4-bit".
+
+00:06:00.370 --> 00:06:03.548
+For a 4B agent, aim for about 5 real bits
+
+00:06:03.568 --> 00:06:06.126
+or more, calibrated where you can.
+
+00:06:06.146 --> 00:06:09.189
+Model publishers: print measured bits per weight
+
+00:06:09.209 --> 00:06:12.550
+beside every file, and ship calibrated variants.
+
+00:06:12.570 --> 00:06:16.211
+Benchmark makers: a tool-calling test alone can miss
+
+00:06:16.231 --> 00:06:20.083
+state damage, and single runs sit inside the noise.
+
+00:06:21.553 --> 00:06:24.212
+Teams running agents privately on Macs:
+
+00:06:24.232 --> 00:06:27.518
+a 4B is a file of under 3 gigabytes.
+
+00:06:27.538 --> 00:06:31.422
+Pick a calibrated file near 5 real bits, use MLX for
+
+00:06:31.442 --> 00:06:35.205
+speed, and test your own long tasks more than once.
+
+00:06:36.675 --> 00:06:38.192
+It's not the format.
+
+00:06:38.212 --> 00:06:39.452
+It's the bits.
+
+00:06:39.472 --> 00:06:42.233
+The pre-registration, hash-chained traces
+
+00:06:42.253 --> 00:06:45.940
+and one-command verify mean anyone can check this work,
+
+00:06:45.960 --> 00:06:47.559
+or copy the method.
+
+00:06:47.579 --> 00:06:51.083
+Every number here rebuilds from the study's claims file.
+
+00:06:51.103 --> 00:06:52.868
+This was Format Parity.

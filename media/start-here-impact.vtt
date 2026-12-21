@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:01.904
+During a setup test,
+
+00:00:01.924 --> 00:00:05.555
+we asked an AI assistant to book the cheapest flight.
+
+00:00:05.575 --> 00:00:11.859
+There were two: one for $189, and one for $212.
+
+00:00:11.879 --> 00:00:14.568
+It booked the $212 flight.
+
+00:00:14.588 --> 00:00:16.620
+That happened before any squeezing,
+
+00:00:16.640 --> 00:00:19.317
+and the same way in both engines we test.
+
+00:00:19.337 --> 00:00:20.979
+So it isn't our result.
+
+00:00:20.999 --> 00:00:23.124
+It's the kind of decision we measure.
+
+00:00:24.694 --> 00:00:27.964
+Now picture that AI squeezed onto your own laptop.
+
+00:00:27.984 --> 00:00:31.001
+Do slips like this get more likely, or not?
+
+00:00:31.021 --> 00:00:33.034
+In a few minutes, you'll know everything
+
+00:00:33.054 --> 00:00:34.871
+you need to follow the answer.
+
+00:00:36.342 --> 00:00:40.321
+An AI model is a huge list of numbers, called weights.
+
+00:00:40.341 --> 00:00:43.377
+A mid-sized one has more than 4 billion.
+
+00:00:43.397 --> 00:00:46.801
+At full detail, that's about 8.5 gigabytes.
+
+00:00:48.171 --> 00:00:53.074
+Round each number off, like 199.99 to 200,
+
+00:00:53.094 --> 00:00:55.836
+and it shrinks to under 3 gigabytes.
+
+00:00:55.856 --> 00:00:57.413
+That's quantization.
+
+00:00:57.433 --> 00:01:00.974
+It's how an AI fits on a laptop, with no cloud.
+
+00:01:00.994 --> 00:01:03.404
+Round too much, though, and it can slip.
+
+00:01:04.874 --> 00:01:06.306
+Chat is forgiving.
+
+00:01:06.326 --> 00:01:08.295
+But an agent doesn't just chat.
+
+00:01:08.315 --> 00:01:10.669
+It acts, using tools: it searches,
+
+00:01:10.689 --> 00:01:12.793
+fills in forms, and books.
+
+00:01:12.813 --> 00:01:15.082
+Every action is like a strict form.
+
+00:01:15.102 --> 00:01:18.063
+One wrong date, and the wrong day gets booked.
+
+00:01:19.533 --> 00:01:23.132
+On a Mac, there are two popular ways to pack a
+
+00:01:23.152 --> 00:01:27.982
+squeezed AI: GGUF, run by an engine called llama.cpp,
+
+00:01:28.002 --> 00:01:31.730
+and MLX, Apple's own engine for its chips.
+
+00:01:31.750 --> 00:01:34.272
+Like one song saved as two file types,
+
+00:01:34.292 --> 00:01:38.012
+it's the same model inside, just packed differently.
+
+00:01:39.482 --> 00:01:40.759
+Here's a catch.
+
+00:01:40.779 --> 00:01:43.670
+Two files both labelled 4-bit can weigh quite
+
+00:01:43.690 --> 00:01:47.234
+different amounts, like two 500 gram bags of rice,
+
+00:01:47.254 --> 00:01:50.445
+where one really weighs 520.
+
+00:01:50.465 --> 00:01:53.323
+So we pair them by what each file really weighs,
+
+00:01:53.343 --> 00:01:54.681
+not by its label.
+
+00:01:54.701 --> 00:01:58.587
+The popular 4-bit pairing is tested too, clearly marked.
+
+00:02:00.157 --> 00:02:03.409
+So, at the same real size, does the way you pack
+
+00:02:03.429 --> 00:02:06.773
+an AI change how well it does an agent's job?
+
+00:02:06.793 --> 00:02:10.088
+If it does, people picking a file today are guessing.
+
+00:02:10.108 --> 00:02:13.353
+If not, they can pick on speed and convenience.
+
+00:02:13.373 --> 00:02:16.946
+Either answer is useful, and we'll report it either way.
+
+00:02:19.816 --> 00:02:23.092
+We test one family of open AI models, Qwen,
+
+00:02:23.112 --> 00:02:26.599
+in three sizes: thirty-three files in all.
+
+00:02:26.619 --> 00:02:29.667
+We use three exams, like a driving test.
+
+00:02:29.687 --> 00:02:32.564
+A theory paper: can it call the right tool?
+
+00:02:32.584 --> 00:02:36.218
+A real drive: helping a simulated customer at a shop,
+
+00:02:36.238 --> 00:02:38.675
+an airline and a phone company.
+
+00:02:38.695 --> 00:02:41.688
+And a long trip, where the plan keeps changing.
+
+00:02:41.708 --> 00:02:43.901
+The least-squeezed copy sits them too,
+
+00:02:43.921 --> 00:02:45.272
+so we can compare.
+
+00:02:46.843 --> 00:02:50.092
+To keep it fair, both engines get the same input,
+
+00:02:50.112 --> 00:02:52.249
+word for word, through one gate,
+
+00:02:52.269 --> 00:02:54.766
+and pick words by the same rules.
+
+00:02:54.786 --> 00:02:57.359
+One referee reads both replies.
+
+00:02:57.379 --> 00:02:58.815
+Before the main tests,
+
+00:02:58.835 --> 00:03:01.916
+we checked this setup at full size: both engines
+
+00:03:01.936 --> 00:03:05.368
+picked the same tool on all 15 test prompts.
+
+00:03:06.938 --> 00:03:08.916
+Agents have a little luck in them.
+
+00:03:08.936 --> 00:03:11.484
+Ask twice, and you can get two answers.
+
+00:03:11.504 --> 00:03:13.100
+So we measure luck itself,
+
+00:03:13.120 --> 00:03:16.214
+by running the full-size copies a second time.
+
+00:03:16.234 --> 00:03:18.367
+A difference only counts if it's bigger
+
+00:03:18.387 --> 00:03:20.072
+than luck alone can make.
+
+00:03:20.092 --> 00:03:22.383
+Anything smaller is reported plainly,
+
+00:03:22.403 --> 00:03:24.496
+as no difference beyond luck.
+
+00:03:26.066 --> 00:03:27.632
+And we called our shot.
+
+00:03:27.652 --> 00:03:32.350
+Before the main tests began, on 5 December 2026, we
+
+00:03:32.370 --> 00:03:36.019
+froze our rules: what we test, and how we'll judge it.
+
+00:03:36.039 --> 00:03:38.314
+Any later change gets a dated note,
+
+00:03:38.334 --> 00:03:41.734
+saying whether it came before or after the data.
+
+00:03:41.754 --> 00:03:45.347
+Runs are sealed, and one command checks them all again.
+
+00:03:45.367 --> 00:03:46.968
+So nobody, including us,
+
+00:03:46.988 --> 00:03:50.366
+can move the goalposts after seeing the scores.
+
+00:03:51.937 --> 00:03:54.811
+Remember the $212 flight?
+
+00:03:54.831 --> 00:03:58.382
+The question was whether packing an AI makes slips like
+
+00:03:58.402 --> 00:04:01.739
+that more common, less common, or no different.
+
+00:04:01.759 --> 00:04:02.770
+The tests are done,
+
+00:04:02.790 --> 00:04:05.348
+and you won't have to take our word for it.
+
+00:04:05.368 --> 00:04:07.219
+The results film is next.
+
+00:04:07.239 --> 00:04:08.960
+This is Format Parity.

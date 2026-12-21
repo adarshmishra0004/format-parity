@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:02.228
+What is quantization?
+
+00:00:02.248 --> 00:00:04.819
+And how does a big AI fit on a laptop?
+
+00:00:06.189 --> 00:00:09.445
+An AI model is made of numbers, called weights.
+
+00:00:09.465 --> 00:00:13.222
+One model in our study has more than 4 billion of them.
+
+00:00:14.892 --> 00:00:17.175
+Each weight is stored in 16 bits,
+
+00:00:17.195 --> 00:00:19.837
+like sixteen tiny on-off switches.
+
+00:00:19.857 --> 00:00:23.724
+All together, that makes a file of about 8.5 GB.
+
+00:00:25.594 --> 00:00:29.846
+Quantization means rounding those numbers,
+
+00:00:29.866 --> 00:00:33.782
+like a price of 199.99 becoming 200.
+
+00:00:33.802 --> 00:00:36.182
+Close enough, and much shorter to write.
+
+00:00:37.951 --> 00:00:41.678
+Round every weight to fewer bits, about 5 instead of 16,
+
+00:00:41.698 --> 00:00:45.249
+and the same model fits in under 3 GB.
+
+00:00:48.319 --> 00:00:50.857
+But rounding throws away a little detail,
+
+00:00:50.877 --> 00:00:52.922
+like saving a photo smaller.
+
+00:00:52.942 --> 00:00:55.567
+The picture is still there, just less sharp.
+
+00:00:57.537 --> 00:01:00.044
+There is more than one way to round:
+
+00:01:00.064 --> 00:01:03.253
+GGUF and MLX each have their own recipes,
+
+00:01:03.273 --> 00:01:06.540
+and our study tests them on the same model.
+
+00:01:08.510 --> 00:01:11.522
+Next time: two ways to pack the same AI.
+
+00:01:11.542 --> 00:01:13.656
+GGUF and MLX.

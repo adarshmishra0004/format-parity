@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:03.022
+Same size is trickier than it sounds.
+
+00:00:03.042 --> 00:00:04.861
+Why isn't the label enough?
+
+00:00:06.231 --> 00:00:10.278
+Picture two bags of rice, both labelled 500 grams.
+
+00:00:10.298 --> 00:00:14.804
+On a scale, one weighs 520, and the other 500.
+
+00:00:16.474 --> 00:00:18.719
+Model files carry labels too.
+
+00:00:18.739 --> 00:00:20.807
+These two are both called 4-bit.
+
+00:00:20.827 --> 00:00:23.321
+But weigh them in bits per weight,
+
+00:00:23.341 --> 00:00:26.265
+the memory each number takes on average,
+
+00:00:26.285 --> 00:00:29.140
+and the GGUF file measures 5.19.
+
+00:00:29.160 --> 00:00:31.988
+The MLX file measures 4.5.
+
+00:00:33.858 --> 00:00:35.248
+Why the difference?
+
+00:00:35.268 --> 00:00:38.650
+Every 4-bit recipe also stores small notes that help
+
+00:00:38.670 --> 00:00:42.541
+undo the rounding, one for each small group of weights.
+
+00:00:42.561 --> 00:00:46.201
+And the GGUF recipe keeps some parts, like the table
+
+00:00:46.221 --> 00:00:49.884
+that turns words into numbers, at higher precision.
+
+00:00:52.955 --> 00:00:55.635
+So our study pairs files by what they weigh,
+
+00:00:55.655 --> 00:00:57.195
+not by their labels.
+
+00:00:57.215 --> 00:01:00.422
+Give MLX smaller groups, and more notes,
+
+00:01:00.442 --> 00:01:04.525
+and it measures 5 bits: the closest match to 5.19.
+
+00:01:06.395 --> 00:01:09.412
+The small gap that is left gets reported too.
+
+00:01:09.432 --> 00:01:11.138
+And the famous pairing,
+
+00:01:11.158 --> 00:01:13.871
+4-bit against 4-bit, is still tested,
+
+00:01:13.891 --> 00:01:18.032
+labelled as two default recipes, not two equal sizes.
+
+00:01:20.102 --> 00:01:22.687
+Next time: how do you test an agent?
