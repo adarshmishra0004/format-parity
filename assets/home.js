@@ -366,7 +366,7 @@ function touches() {
     ticking = true;
     requestAnimationFrame(() => {
       const y = scrollY;
-      nav?.classList.toggle("tuck", y > innerHeight * 0.7 && y > y0 + 2);
+      nav?.classList.toggle("tuck", y > innerHeight * 0.7 && y > y0 + 2 && !nav.classList.contains("menu-open"));
       if (y < y0 - 2 || y < innerHeight * 0.7) nav?.classList.remove("tuck");
       y0 = y; ticking = false;
     });

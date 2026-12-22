@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>It’s Not the Format, It’s the Bits: the short report (Format Parity)</title>
-<meta name="description" content="The five-minute version of a pre-registered study: at the same real size, MLX and GGUF files of Qwen3.5 showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster on a Mac. The six questions, their answers and the logic behind them.">
+<meta name="description" content="The five-minute report: do MLX and GGUF files of the same model differ as AI agents on a Mac? Six pre-registered questions, their answers and what to do.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Format Parity">
 <meta property="og:title" content="It’s Not the Format, It’s the Bits: the short report">
@@ -24,6 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/menu.js"></script>
 <script type="module" src="assets/reader.js"></script>
 <script type="module" src="assets/films.js"></script>
 <script type="module" src="assets/share.js"></script>
@@ -123,7 +124,7 @@
             <span class="note">The main question</span></th>
           <td>The MLX file loses more agent skill than the GGUF file.</td>
           <td><span class="q-badge" data-verdict="H1"></span> <span data-calc="h1Tally"></span> format tests found a
-            gap beyond noise. The largest, on the 9B’s fact-keeping test, was
+            gap beyond noise. The closest call, on the 9B’s fact-keeping test, was
             <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span>: under its
             <span data-claim="H1/9B/statecarry" data-field="floor" data-format="ppSize"></span> noise floor, borrowed from the 2B because the 9B had no second run, and it did
             not survive the correction (Holm p <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>).</td></tr>

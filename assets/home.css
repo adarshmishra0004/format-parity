@@ -28,7 +28,7 @@
   --s-line: rgba(13, 19, 32, 0.08);
   --s-line-2: rgba(13, 19, 32, 0.16);
   --gguf-ink: #1d5fc4;
-  --mlx-ink: #b85200;
+  --mlx-ink: #a64a00;
   background: var(--surf);
   color: var(--s-ink);
   font: 17px/1.55 var(--ui);
@@ -174,7 +174,7 @@
 .home .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .home .btn-primary {
   display: inline-flex; align-items: center; gap: 0.75rem; border: 0; border-radius: 999px;
-  padding: 0.55rem 1.35rem 0.55rem 0.55rem; font: 600 1.02rem/1 var(--ui); color: #0a0f1c; background: var(--snow);
+  padding: 0.55rem 1.35rem 0.55rem 0.55rem; font: 600 1.02rem/1 var(--ui); color: #0a0f1c; background: var(--snow); text-decoration: none;
   box-shadow: 0 14px 40px -10px rgba(110, 150, 255, 0.55), inset 0 -2px 0 rgba(10, 15, 28, 0.08);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
@@ -1035,14 +1035,15 @@
 .home .vault { height: auto; min-height: clamp(19rem, 34vw, 25rem); padding: 2.4rem 1.2rem; }
 .home .vault-card.verify { box-shadow: 0 0 0 1px var(--s-line-2); }
 /* who it matters to: room for all five finding links in every row */
-.home .who-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) 16rem; }
+/* (wide windows only: it must not beat the one-column phone layout above) */
+@media (min-width: 861px) { .home .who-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) 16rem; } }
 .home .who-do { max-width: 62ch; }
 /* header links on one line; fewer of them on mid-size windows */
 .home .nav-links a { white-space: nowrap; }
 @media (max-width: 860px) { .home .nav-links a:nth-child(4), .home .nav-links a:nth-child(7) { display: none; } }
 /* the hero sits on the same grid as every other section */
 .home .hero-inner { max-width: calc(var(--wrap) + 2 * var(--gut)); }
-.home .field-cap { right: max(var(--gut), calc((100% - var(--wrap)) / 2)); }
+@media (min-width: 961px) { .home .field-cap { right: max(var(--gut), calc((100% - var(--wrap)) / 2)); } }
 /* mid-size windows: the field caption goes under the buttons instead of over them */
 @media (min-width: 721px) and (max-width: 960px) {
   .home .field-cap { position: relative; inset: auto; margin: 0 var(--gut) 2rem; max-width: 34rem; }
@@ -1082,3 +1083,21 @@
 .home .home-foot > p { max-width: min(var(--wrap), 46rem); margin-left: max(0px, calc((100% - var(--wrap)) / 2)); margin-right: auto; }
 .home .foot-links { gap: 0.5rem 1.2rem; }
 @media (max-width: 480px) { .home .pb { flex: 1 1 40%; justify-content: center; } }
+/* the menu (menu.js): from 1100px down the pill cannot hold every link, on a phone it holds none */
+/* the menu replaces the link row, never sits beside it: the two together are wider than a small tablet */
+@media (max-width: 1100px) { .has-menu .home .menu-btn { display: inline-flex; } .has-menu .home .nav-links { display: none; } }
+.home .menu-btn { color: var(--snow); border-color: transparent; background: none; font: 600 0.86rem/1 var(--ui); padding: 9px 12px; }
+.home .menu-btn:hover, .home .menu-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
+.home .site-menu { pointer-events: auto; top: calc(100% + 8px); left: 50%; right: auto; translate: -50% 0; color: var(--snow); background: #0b101e; border-color: rgba(255, 255, 255, 0.16); }
+.home .site-menu p, .home .site-menu .menu-theme b { color: var(--snow-3); }
+.home .site-menu :is(a, button):hover, .home .site-menu a[aria-current] { background: rgba(255, 255, 255, 0.1); }
+
+/* smallest phones: the answer badge moves under its question instead of squeezing it */
+@media (max-width: 480px) {
+  .home .q summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
+  .home .q summary .qt { grid-column: 1; grid-row: 1; }
+  .home .q summary .q-badge { grid-column: 1; grid-row: 2; justify-self: start; }
+  .home .q summary::after { grid-column: 2; grid-row: 1; }
+  .home .qb { padding-left: 0; }
+}
+@media (max-width: 360px) { .home .vault .ghost { display: none; } }

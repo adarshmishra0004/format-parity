@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>It’s Not the Format, It’s the Bits. MLX vs GGUF quantization for local tool-using agents (full report)</title>
-<meta name="description" content="A pre-registered study of Qwen3.5 on Apple Silicon: at the same real size, MLX and GGUF files showed no difference as tool-using agents beyond run-to-run noise, and MLX ran them faster. What changed an agent was its real bits per weight, careful (calibrated) shrinking, and which skill was tested.">
+<title>MLX vs GGUF for local AI agents: the full report (Format Parity)</title>
+<meta name="description" content="Full report: MLX vs GGUF quantizations of Qwen3.5 as tool-using agents on Apple Silicon. Pre-registered design, every test, figure, limit and declaration.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Format Parity">
 <meta property="og:title" content="It’s Not the Format, It’s the Bits">
@@ -22,9 +22,15 @@
 <meta name="twitter:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<meta name="citation_title" content="It’s Not the Format, It’s the Bits: a pre-registered comparison of MLX and GGUF quantizations as tool-using agents">
+<meta name="citation_author" content="Mishra, Adarsh">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_fulltext_html_url" content="https://adarshmishra0004.github.io/format-parity/report.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "author": {"@type": "Person", "name": "Adarsh Mishra"}, "datePublished": "2026-12-22", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://adarshmishra0004.github.io/format-parity/assets/og.png", "@type": "ScholarlyArticle", "headline": "It’s Not the Format, It’s the Bits", "url": "https://adarshmishra0004.github.io/format-parity/report.html", "isBasedOn": "https://github.com/adarshmishra0004/format-parity"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/menu.js"></script>
 <script type="module" src="assets/reader.js"></script>
 <script type="module" src="assets/scenes.js"></script>
 <script type="module" src="assets/paper.js"></script>
@@ -109,7 +115,7 @@
     frozen before the main runs (5 December 2026).</p>
   <p><b>It is not the format; it is the bits.</b> At matched size, we found no format gap beyond run-to-run noise:
     <span data-calc="h1Tally" data-case="lower"></span> registered format tests found a gap that cleared its noise
-    floor and the Holm correction. The largest, on the 9B’s StateCarry, was
+    floor and the Holm correction. The closest call, on the 9B’s StateCarry, was
     <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span> (Holm p
     <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>). Its noise floor is borrowed from the 2B, as the 9B had no second run.
     Uncompressed, the two runtimes agreed within noise (<span data-calc="h0Tally"></span> checks). What did change an agent was how many bits it
@@ -558,11 +564,11 @@
   <h3 id="res-calib"><span class="sn">5.4</span>Calibration (H2)</h3>
   <p><b>H2: not applicable.</b> H2 asks whether calibration closes the H1 gap. As registered, it is tested only where
     H1 found a gap, and H1 found none. Descriptively, the calibrated pair (GGUF Q4_K_M-imat against MLX DWQ-gs32)
-    shows no gap either (Table 7). Calibration did help in the one place compression hurt most, the 2B on StateCarry:
+    shows no gap either (Table 7). The largest single difference is where compression hurt most, the 2B on StateCarry:
     the plain Q4_K_M file kept
     <span data-claim="retention/qwen35-2b/gguf/Q4_K_M/statecarry" data-format="ratio" data-ci="true"></span> of the
     original’s score, the imatrix file
-    <span data-claim="retention/qwen35-2b/gguf/Q4_K_M-imat/statecarry" data-format="ratio" data-ci="true"></span>.</p>
+    <span data-claim="retention/qwen35-2b/gguf/Q4_K_M-imat/statecarry" data-format="ratio" data-ci="true"></span>. Even this difference is within the noise floor of a single run.</p>
   <p class="tcap"><b>Table 7.</b> The format gap without and with calibration, 2B and 4B (descriptive; H2 is not
     applicable).</p>
   <div class="wide-block" data-figure="h2"><p class="muted small">Loading…</p></div>
