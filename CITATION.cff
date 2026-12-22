@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this study, its code or its results, please cite it as below."
+title: "Format Parity: a pre-registered comparison of MLX and GGUF quantizations as tool-using agents"
+type: software
+authors:
+  - family-names: Mishra
+    given-names: Adarsh
+date-released: 2026-12-22
+url: "https://adarshmishra0004.github.io/format-parity/"
+repository-code: "https://github.com/adarshmishra0004/format-parity"
+license: MIT
+keywords:
+  - quantization
+  - MLX
+  - GGUF
+  - llama.cpp
+  - AI agents
+  - Apple Silicon
+  - pre-registration
+preferred-citation:
+  type: report
+  title: "It's Not the Format, It's the Bits"
+  authors:
+    - family-names: Mishra
+      given-names: Adarsh
+  year: 2026
+  month: 12
+  url: "https://adarshmishra0004.github.io/format-parity/report.html"

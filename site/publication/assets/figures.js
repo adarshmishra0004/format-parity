@@ -260,14 +260,14 @@ function pairbars(claims, W) {
 const QUESTIONS = () => [
   { h: "H1", icon: "scale", q: "Does the format matter at the same size?", main: D.ID.h1Headline,
     tests: D.SIZES.map((s) => [`${s}`, D.ID.h1Size(s)]) },
-  { h: "H2", icon: "dial", q: "Does careful rounding close the gap?", main: null,
+  { h: "H2", icon: "dial", q: "Does careful rounding close the gap?", main: null, unit: "tests",
     tests: D.H2_SIZES.flatMap((s) => D.H2_BENCHES.map((b) => [`${s} ${D.BENCH_LABEL[b]}`, D.ID.h2(s, b)])) },
   { h: "H3", icon: "target", q: "Do mistakes pile up at decision points?", main: D.ID.h3Headline,
     tests: D.SIZES.map((s) => [`${s}`, D.ID.h3Size(s)]) },
-  { h: "H4", icon: "chat", q: "Does the gap grow in longer conversations?", main: null,
+  { h: "H4", icon: "chat", q: "Does the gap grow in longer conversations?", main: null, unit: "sizes",
     tests: D.SIZES.map((s) => [`${s}`, D.ID.h4(s)]) },
   { h: "H5", icon: "stairs", q: "Do bigger models cope better?", main: D.ID.h5Headline, tests: [] },
-  { h: "H0", icon: "equal", q: "Uncompressed, do both programs score the same?", main: null,
+  { h: "H0", icon: "equal", q: "Uncompressed, do both programs score the same?", main: null, unit: "checks",
     tests: D.H0_SIZES.flatMap((s) => D.SIZE_BENCHES[s].map((b) => [`${s} ${D.BENCH_LABEL[b]}`, D.ID.h0(s, b)])) },
 ];
 const ICONS = {
@@ -280,20 +280,42 @@ const ICONS = {
 };
 const pillClass = (v) => (v === "supported" || v === "holds" ? "yes" : v === "not supported" || v === "does not hold" ? "no" : "open");
 
-function questions(claims) {
+// H0, H2 and H4 have no overall verdict in the registration: each test is decided on its own. When every test came
+// out the same, one line can say so; when they did not, the pills carry the answer.
+function togetherHtml(claims, q) {
+  const verdicts = q.tests.map(([, id]) => claims.get(id)?.verdict);
+  const v = verdicts[0], n = verdicts.length;
+  if (!v || claims.placeholder) return `<span class="q-answer open">Decided test by test</span>`;
+  const text = !verdicts.every((x) => x === v) ? "Mixed: see each test below."
+    : v === "not applicable" ? VERDICT_PLAIN[v]
+    : pillClass(v) === "yes" ? `Yes: the registered rule is met on all ${n} ${q.unit}.`
+    : pillClass(v) === "no" ? `No: the registered rule is not met at any of the ${n} ${q.unit}.` : VERDICT_PLAIN[v] ?? v;
+  return `<span class="q-answer ${verdicts.every((x) => x === v) ? pillClass(v) : "open"}">${esc(text)}</span>`;
+}
+
+// data-sealed (the lab): the answers stay out of the page until the reader has guessed, or asks to see them.
+const guessed = () => Boolean(document.querySelector('[data-guess][aria-pressed="true"]'));
+function questions(claims, el) {
+  if (el?.dataset.sealed === "true" && !guessed()) {
+    return `<div class="q-grid">${QUESTIONS().map((q) => `<article class="q-card sealed">
+      <svg class="q-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[q.icon]}</svg>
+      <h4><span class="q-id">${q.h}</span>${esc(q.q)}</h4><span class="q-answer open">Guess first</span></article>`).join("")}</div>
+      <p class="q-reveal"><button type="button" class="tog" data-unseal>Show the answers without guessing</button></p>`;
+  }
   return `<div class="q-grid">${QUESTIONS().map((q) => {
     const main = q.main ? claims.get(q.main) : null;
     const mv = main ? main.verdict : null;
     const answer = q.main
       ? (main ? `<span class="q-answer ${pillClass(mv)}">${esc(VERDICT_PLAIN[mv] ?? mv ?? "")}</span>` : missingHtml(q.main))
-      : `<span class="q-answer open">Decided test by test</span>`;
+      : togetherHtml(claims, q);
     const pills = q.tests.map(([label, id]) => {
       const c = claims.get(id);
       return c ? `<span class="pill ${pillClass(c.verdict)}${claims.placeholder ? " ph" : ""}" title="${esc(label)}: ${esc(c.verdict ?? "")}">${esc(label)}</span>` : missingHtml(id);
     }).join("");
     return `<article class="q-card"><svg class="q-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[q.icon]}</svg>
       <h4><span class="q-id">${q.h}</span>${esc(q.q)}</h4>${answer}${pills ? `<div class="pills">${pills}</div>` : ""}</article>`;
-  }).join("")}</div>`;
+  }).join("")}</div>
+  <p class="q-key">Each small pill is one registered test: filled, its rule was met; outlined, it was not; dashed, it did not apply.</p>`;
 }
 
 // ------------------------------------------------------------------ tables
@@ -344,7 +366,7 @@ const VERDICT_PLAIN = {
   "holds": "Yes: the registered rule is met.",
   "not supported": "No: the registered rule is not met.",
   "does not hold": "No: the registered rule is not met.",
-  "not applicable": "Not tested: the matching H1 test did not pass, so there is no gap to close.",
+  "not applicable": "Not applicable: the matching H1 test did not pass, so there is no gap to close.",
   "not computable": "Undecided: a number the rule needs is missing.",
   "not run": "Not run yet: the data this test needs has not been collected.",
   "not run: every category excluded": "Not run: every category was too easy or too hard for the original model to test fairly.",
@@ -632,6 +654,11 @@ export function renderAll(root, claims) {
     }
     const render = RENDERERS[name];
     el.innerHTML = render ? render(claims, el) : missingHtml(`figure ${name}`);
+    if (name === "questions" && el.dataset.sealed === "true") {
+      const open = () => { el.dataset.sealed = "false"; el.innerHTML = render(claims, el); };
+      document.addEventListener("format-parity:guess", open, { once: true });
+      el.addEventListener("click", (e) => { if (e.target.closest("[data-unseal]")) { open(); el.tabIndex = -1; el.focus({ preventScroll: true }); } });
+    }
     if (name === "files") {
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-files-all]");

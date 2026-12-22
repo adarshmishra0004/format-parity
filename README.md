@@ -1,17 +1,30 @@
 # Format Parity
 
-**Same weights, same bits, different agent?** This pre-registered study measures whether MLX and GGUF quantizations of the *same* checkpoint behave differently as tool-using agents on Apple Silicon (Qwen3.5 2B, 4B and 9B; BFCL v4, τ²-bench and StateCarry; one Mac, pinned runtimes).
+[![It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.](site/publication/assets/og.png)](https://adarshmishra0004.github.io/format-parity/)
 
-**Finding, in one line:** at matched size, we found no format gap beyond run-to-run noise. The report says what the number of bits did, and where the evidence is thin. Every number in it is read from [`claims.json`](site/publication/data/claims.json), which the frozen analysis code builds and `formatparity verify` rebuilds from the run records.
+**Same weights, same bits, different agent?** This study tests whether MLX and GGUF copies of the *same* model behave differently as tool-using agents on a Mac. The questions, guesses and decision rules were [frozen in public](../../tree/prereg-v1) before the main runs.
 
-- The report, short report, visual tour and hands-on lab: [`site/publication/`](site/publication/) (open `index.html`; a public link comes at launch)
-- Design and hypotheses, frozen at tag [`prereg-v1`](../../tree/prereg-v1) before the main runs: [`PREREGISTRATION.md`](PREREGISTRATION.md)
-- Run ledger (one hash-chained line per run): [`LEDGER.md`](LEDGER.md)
-- Research plan (architecture, proof, metrics, paper, phases): [`PLAN.md`](PLAN.md)
-- Prior work: [`READING_LIST.md`](READING_LIST.md)
-- Who builds what (master + phase sessions): [`docs/SESSIONS.md`](docs/SESSIONS.md)
+**[Visual tour](https://adarshmishra0004.github.io/format-parity/)** · **[Five-minute report](https://adarshmishra0004.github.io/format-parity/summary.html)** · **[Full report](https://adarshmishra0004.github.io/format-parity/report.html)** · **[Try it yourself](https://adarshmishra0004.github.io/format-parity/lab.html)** · **[Pre-registration](https://adarshmishra0004.github.io/format-parity/preregistration.html)**
 
-*During the study this project was called samebits; the pre-registration and the code still use that name, and `samebits` still works as a command. It has no link to SameBits (samebits.com).*
+## What we found
+
+- **It’s not the format.** At the same real size, none of the 8 registered format tests found a gap beyond run-to-run noise. The closest call, the 9B on long-chat memory, did not survive the correction for multiple tests.
+- **“4-bit” is not one size.** The 4B files sold as “4-bit” keep 4.25 to 5.19 real bits per weight.
+- **A tool-calling test can miss the damage.** The three common 4-bit files of the 4B kept 96 to 102% of its tool-calling score. The weakest, MLX’s default, kept 75.5% of its long-chat memory score.
+- **Careful shrinking came out ahead.** Calibrated files kept more than plain files of the same size in 8 of 8 comparisons, though each single difference is within noise.
+- **MLX was faster.** At equal size it wrote 12 to 23% faster and read prompts 50 to 63% faster.
+
+The first finding is a registered test; the others are measurements from the same runs. **Scope:** one Mac (M5 Pro, 24 GB), one model family (Qwen3.5 2B, 4B and 9B), pinned runtimes, three benchmarks (BFCL v4, τ²-bench and StateCarry). No gap found is not proof of no gap. The numbers above are copied from [`claims.json`](site/publication/data/claims.json), which the frozen analysis code builds.
+
+## Check it yourself
+
+`formatparity verify` rebuilds `claims.json` byte for byte from the raw run records. Those records are not public yet: they will be released as a dataset with a DOI, and this page will link to it. Until then you can read:
+
+- the [pre-registration](PREREGISTRATION.md), with every later deviation dated in section 8
+- the [run ledger](LEDGER.md), one hash-chained line per run (88 runs)
+- the [analysis code](src/samebits/analysis) and its tests
+
+Found a mistake? Please [open an issue](../../issues).
 
 ## How it stays fair
 
@@ -23,24 +36,26 @@ benchmark ──OpenAI chat API──▶ samebits.proxy ──token IDs──▶
 
 Runtimes only ever see token IDs, and only ever return token IDs. Templating, decoding and tool-call parsing are shared code. That way a difference between two configs comes from the quantized weights, not from plumbing. Before any benchmark runs, `scripts/run_parity.sh` checks that BF16 llama.cpp and BF16 MLX are a fair baseline.
 
-## Layout
+## What is in this repository
 
 | Path | What |
 |---|---|
-| `src/samebits/proxy.py` | OpenAI-compatible proxy: one process per config |
-| `src/samebits/chat.py` | message normalization and prompt rendering with the original HF template |
-| `src/samebits/toolparse.py` | shared, schema-aware tool-call parser with diagnostics |
-| `src/samebits/backends/` | `llamacpp` (llama-server `/completion` with token IDs), `mlx_backend` (in-process `generate_step`), `mock` |
-| `src/samebits/parity.py` | BF16 runtime-parity check (collect, then compare) |
-| `src/samebits/fixtures.py` | fixed parity prompts and tokenizer stress strings |
-| `configs/models.yaml` | pinned checkpoints (Qwen3.5 2B / 4B / 9B) |
-| `configs/grid.yaml` | quantization grid (draft; frozen after the pilot) |
-| `scripts/` | download and convert, serve llama.cpp, run parity |
-| `third_party/llama.cpp` | llama.cpp v1.1.0 (commit `1715275`), built with Metal |
+| [`src/samebits/`](src/samebits) | the study code: the proxy, chat rendering, tool-call parser, runtimes, benchmarks and analysis |
+| [`site/publication/`](site/publication) | the website: plain HTML, CSS and JS, no build step |
+| [`configs/`](configs) | pinned models, the quantization grid and the study settings |
+| [`artifacts/`](artifacts) | a manifest for every model file: recipe, size and hash |
+| [`data/statecarry/`](data/statecarry) | StateCarry, the study’s own long-chat memory test |
+| [`video/`](video) | the source of the explainer films |
+| [`PLAN.md`](PLAN.md), [`docs/`](docs), [`READING_LIST.md`](READING_LIST.md) | the research plan, working notes and prior work |
 
-Model files live outside the repo, in `~/llm-models/samebits/{hf,gguf,mlx}` (override with `MODELS_DIR`).
+*During the study this project was called samebits. The pre-registration and the code still use that name, and `samebits` still works as a command. It has no link to SameBits (samebits.com).*
 
-## Setup (already done on this machine)
+## Run it
+
+Model files live outside the repository, in `~/llm-models/samebits/{hf,gguf,mlx}` (override with `MODELS_DIR`).
+
+<details>
+<summary>Setup</summary>
 
 ```bash
 brew install cmake
@@ -53,7 +68,10 @@ uv venv .venv-convert --python 3.12 && uv pip install --python .venv-convert/bin
 
 Exact package versions are locked in `requirements/*.lock.txt`. There are two Python environments because the llama.cpp converter pins transformers 4.57 while mlx-lm needs transformers 5.7 or newer.
 
-## Use
+</details>
+
+<details>
+<summary>Convert a model, check the runtimes, serve one file</summary>
 
 ```bash
 .venv/bin/python -m pytest -q                      # unit tests (+ Qwen template tests once downloaded)
@@ -75,13 +93,11 @@ The MLX equivalent is `--backend mlx --mlx-model ~/llm-models/samebits/mlx/qwen3
 
 Each response carries a `samebits` field with parser diagnostics. Every request is also written to the JSONL trace (prompt hash, output token IDs, parsed calls, diagnostics, timings, optional top-N logprobs).
 
-## Status
+</details>
 
-- [x] Pre-registration frozen at tag `prereg-v1` (2026-12-05)
-- [x] Main study: 88 runs closed and verified (2026-12-13)
-- [x] Analysis, report, site and explainer films (Phase 5 and 6)
-- [ ] Dataset release with a DOI (traces, scored items, manifests)
-- [ ] Public launch
+## Cite
+
+GitHub’s “Cite this repository” button reads [`CITATION.cff`](CITATION.cff). In short: Adarsh Mishra (2026), *It’s Not the Format, It’s the Bits*, https://adarshmishra0004.github.io/format-parity/report.html
 
 ## Declarations
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>It’s not the format. It’s the bits. MLX vs GGUF for local AI agents</title>
 <meta name="claude:search" content="An illustrated research site on whether the file format (MLX or GGUF) changes how well a small quantized language model works as a tool-using agent on a Mac. Readers scroll a visual story, watch short explainer films, open each pre-registered question and check every number. Dark editorial pages with charts, a grid of real model weights and a short and a full report.">
-<meta name="description" content="A pre-registered study on a Mac: at the same real size, MLX and GGUF copies of the same model showed no difference as agents beyond run-to-run noise, and MLX ran them faster. What changed an agent was how many bits it kept, how carefully it was shrunk, and which skill was tested.">
+<meta name="description" content="MLX or GGUF for AI agents on a Mac? A pre-registered study of Qwen3.5: at the same real size, no format gap beyond noise. What matters is the bits.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Format Parity">
 <meta property="og:title" content="It’s not the format. It’s the bits.">
@@ -22,10 +22,12 @@
 <meta name="twitter:image" content="https://adarshmishra0004.github.io/format-parity/assets/og.png">
 <meta name="twitter:image:alt" content="It’s not the format. It’s the bits. A pre-registered study of MLX and GGUF files as AI agents on a Mac.">
 <meta name="theme-color" content="#060912">
+<script type="application/ld+json">{"@context": "https://schema.org", "author": {"@type": "Person", "name": "Adarsh Mishra"}, "datePublished": "2026-12-22", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://adarshmishra0004.github.io/format-parity/assets/og.png", "@type": "WebSite", "name": "Format Parity", "headline": "It’s not the format. It’s the bits.", "url": "https://adarshmishra0004.github.io/format-parity/", "about": ["MLX", "GGUF", "LLM quantization", "AI agents", "Apple Silicon"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='6' height='12' rx='1.5' fill='%231d6fd8'/%3E%3Crect x='8' y='2' width='6' height='12' rx='1.5' fill='%23e8710a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/home.css">
 <script type="module" src="assets/theme.js"></script>
+<script type="module" src="assets/menu.js"></script>
 <script type="module" src="assets/reader.js"></script>
 <script type="module" src="assets/scenes.js"></script>
 <script type="module" src="assets/films.js"></script>
@@ -180,7 +182,7 @@
         <div class="qb">
           <div><h4>Our guess, written first</h4><p>The MLX 4-bit file (groups of 32) loses more of the model’s agent skill than the GGUF Q4_K_M file, each measured against its own uncompressed original.</p></div>
           <div><h4>What settles it</h4><p>The gap must be bigger than run-to-run noise, its 95% interval must leave out zero, and it must survive the correction for testing many things at once: on at least 2 of the 3 tests, at 2 of the 3 model sizes.</p></div>
-          <p class="q-ans"><span class="q-badge" data-verdict="H1"></span>None of the eight tests found a gap beyond run-to-run noise. The biggest, on the 9B’s fact-keeping test, did not survive the correction for testing many things at once.</p>
+          <p class="q-ans"><span class="q-badge" data-verdict="H1"></span>None of the eight tests found a gap beyond run-to-run noise. The closest call, on the 9B’s fact-keeping test, did not survive the correction for testing many things at once.</p>
           <a class="q-go" href="#findings">See the evidence</a>
         </div>
       </details>
@@ -189,7 +191,7 @@
         <div class="qb">
           <div><h4>Our guess, written first</h4><p>The calibrated versions, which use sample text to decide which weights to round most carefully (imatrix for GGUF, DWQ for MLX), close most of the gap.</p></div>
           <div><h4>What settles it</h4><p>With calibration, the gap must shrink to less than half of what it was without, on the 2B and 4B models.</p></div>
-          <p class="q-ans"><span class="q-badge" data-verdict="H2/2B/bfcl H2/2B/statecarry H2/4B/bfcl H2/4B/statecarry"></span>With no gap in H1, there was nothing to close. Calibration did help the most-damaged file, the 2B GGUF one, keep track of facts.</p>
+          <p class="q-ans"><span class="q-badge" data-verdict="H2/2B/bfcl H2/2B/statecarry H2/4B/bfcl H2/4B/statecarry"></span>With no gap in H1, there was nothing to close. Calibrated files did score higher than plain ones of the same size, but each difference is within noise.</p>
         </div>
       </details>
       <details class="q" name="qs">
@@ -247,7 +249,7 @@
         programs matched within noise on <span data-calc="h0Tally"></span> checks. A smaller gap could still hide
         inside that noise.</p>
       <p class="builders">H1 is not supported at any size: no format effect (MLX damage minus GGUF damage, Q4_K_M vs
-        4bit-gs32) clears its noise floor and the Holm correction. The largest, 9B StateCarry, is
+        4bit-gs32) clears its noise floor and the Holm correction. The closest call, 9B StateCarry, the only interval that leaves out zero, is
         <span data-claim="H1/9B/statecarry" data-format="pp" data-ci="true"></span>, under its
         <span data-claim="H1/9B/statecarry" data-field="floor" data-format="ppSize"></span> floor, Holm p
         <span data-claim="H1/9B/statecarry" data-field="p_holm" data-format="p"></span>. The 9B had no second run, so by the registered rule that floor is borrowed from the 2B; the 4B’s

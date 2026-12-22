@@ -8,7 +8,7 @@
   --panel: #ffffff;
   --ink: #111827;
   --muted: #545e70;
-  --faint: #667085;
+  --faint: #596377;
   --line: #e2e6ee;
   --rule: #c8cfdb;
   --code-bg: #eef1f6;
@@ -1130,7 +1130,7 @@ dl.brief dd { margin: 0.1rem 0 0; }
 
 /* ======================================================================= results views (2026-12-13, after the analysis) */
 /* failure kinds: validated categorical set (light on #fff, dark on #121829); the "no tool decision" kind is a neutral */
-:root { --k1: #6b4fd8; --k2: #0f9488; --k3: #b7791f; --k4: #c0397a; --k5: #3f6fb5; --k0: #868d99; --ok: #1a7f37; --bad: #b42318; }
+:root { --k1: #6b4fd8; --k2: #0f9488; --k3: #b7791f; --k4: #c0397a; --k5: #3f6fb5; --k0: #868d99; --ok: #176f30; --bad: #b42318; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --k1: #9a85f0; --k2: #2bb3a5; --k3: #c98d2e; --k4: #e0609a; --k5: #6f9be0; --k0: #7d8494; --ok: #4ac26b; --bad: #f87171; }
 }
@@ -1375,3 +1375,53 @@ table.files .ci { font-size: max(12px, 0.8em); }
   table.booktabs.plainrows.decl tbody th { padding-bottom: 0.1rem; border-bottom: 0; }
   table.booktabs.plainrows.decl tbody td { padding-top: 0; }
 }
+
+/* ---------- the site menu on small screens (menu.js builds it from the bar's own links) ---------- */
+.menu-btn { display: none; align-items: center; gap: 0.4rem; flex: none; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.7rem; font: 600 0.8rem/1.2 var(--sans); cursor: pointer; }
+.menu-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.site-menu { position: absolute; z-index: 40; top: calc(100% + 8px); right: 10px; width: min(18rem, calc(100vw - 24px)); max-height: calc(100svh - 6rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.45); font: 500 1rem/1.2 var(--sans); }
+.site-menu[hidden] { display: none; }
+.site-menu :is(a, button) { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 100%; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 11px; color: inherit; background: none; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.site-menu :is(a, button):hover, .site-menu a[aria-current] { background: var(--code-bg); }
+.site-menu a[aria-current] { font-weight: 650; }
+.site-menu p { margin: 0; padding: 0.7rem 12px 0.35rem; color: var(--muted); font: 600 0.78rem/1.2 var(--sans); }
+.site-menu .menu-theme { margin-top: 6px; }
+.site-menu .menu-theme b { font-weight: 500; color: var(--muted); }
+.topbar-inner { position: relative; }
+@media (max-width: 900px) {
+  .has-menu .topbar .nav { display: none; }
+  .has-menu .topbar .menu-btn { display: inline-flex; }
+  .has-menu .topbar-inner { min-height: 3.1rem; }
+  .has-menu .topbar .brand { margin-right: auto; }
+  .has-menu .topbar #theme-toggle { display: none; }
+}
+/* the lab's bar also carries the reading-level switch, so it runs out of room sooner */
+@media (max-width: 1080px) {
+  .has-menu .lab .topbar .nav { display: none; }
+  .has-menu .lab .topbar .menu-btn { display: inline-flex; }
+  .has-menu .lab .topbar .brand { margin-right: auto; }
+}
+@media (max-width: 480px) { .lab .menu-btn { padding-inline: 0.6rem; } .lab .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 360px) { .lab .topbar .share-btn { display: none; } }
+@media print { .menu-btn, .site-menu { display: none !important; } }
+
+/* controls: at least 28px tall with a mouse, 36px under a finger */
+.seg button, .tog, .share-btn, .menu-btn, #theme-toggle { min-height: 1.75rem; }
+@media (pointer: coarse) { .seg button, .tog, .share-btn, .menu-btn { min-height: 2.25rem; } }
+
+/* the lab's last step: answers stay shut until the reader has guessed */
+.q-card.sealed .q-answer { color: var(--muted); }
+.q-reveal, .q-key { margin: 0.9rem 0 0; color: var(--muted); font: 0.86rem/1.5 var(--sans); }
+
+/* tables keep readable columns and scroll sideways instead of squeezing a cell to one word a line */
+table.items td:nth-child(2) { min-width: 13rem; }
+table.items td:nth-child(3) code { font-size: 0.72rem; }
+@media (max-width: 900px) {
+  table.verdicts td:nth-child(2), table.verdicts td:nth-child(4) { min-width: 13rem; }
+  table.booktabs.hyp td:nth-child(n+2) { min-width: 11rem; }
+  .paper-body .table-wrap.wide table.booktabs td:nth-child(n+2):not(.num) { min-width: 8rem; }
+}
+
+/* code inside a link sits on a grey chip: use the darker text colour so it stays readable */
+a code { color: var(--ink); }
